@@ -426,6 +426,14 @@ html[data-mode=light] .rk{color:var(--accent)}
 
 /* v34: one clear look for every Titan Challenge result capsule (black + gold) */
 .b-adv,.b-same,.b-dem,.b-gold{background:#1d1a0b!important;color:#f5b942!important;border:1px solid #8a6a1c!important;font-weight:800;text-shadow:none;white-space:nowrap}
+
+/* ===== v35: pink-outline / black Done buttons, equal activity columns, narrower player column ===== */
+:root{--namew:92px}
+.dtbl tbody td:first-child,.dtbl thead tr:first-child th:first-child{width:var(--namew,92px);min-width:var(--namew,92px);max-width:var(--namew,92px);padding:6px 5px}
+.dtbl thead tr:nth-child(2) th,.dtbl tbody td:not(:first-child):not(.cnt){width:84px;min-width:84px;max-width:84px;padding:4px 3px}
+.dtbl .tg{width:72px!important;height:32px;border-radius:10px;background:#fff0f3!important;color:#111!important;border:2px solid #e0405f!important;text-shadow:none!important;box-shadow:none!important;font-size:17px;font-weight:800}
+.dtbl .tg.on{background:linear-gradient(180deg,#2a3346,#0f141d)!important;color:#fff!important;border:2px solid #0b0f17!important;font-size:14px;box-shadow:0 2px 5px rgba(0,0,0,.35)!important}
+.dtbl .tg.sm{width:72px!important}
 </style>
 </head>
 <body>
@@ -446,7 +454,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v34</div>
+<div id="verTag">v35</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -586,16 +594,16 @@ function render(){
 /* Keyboard Next / Tab goes DOWN the column instead of right */
 function setTabOrder(){}
 /* ============ VIEWS ============ */
-function tg(on,attrs,txt){return `<button class="tg ${on?'on':''}" ${attrs}>${on?'✓':(txt||'✕')}</button>`}
+function tg(on,attrs,txt,lbl){return `<button class="tg ${on?'on':''}" ${attrs}>${on?(lbl?'✓ Done':'✓'):(txt||'✕')}</button>`}
 function vDaily(){
-  const lab=k=>DAILY.find(d=>d[0]===k)[1];
+  const lab=k=>k==='mission'?'DM':DAILY.find(d=>d[0]===k)[1];
   const span=g=>g.cols.length+(g.all?1:0);
   let h=`<p class="hint">Click a button to flip it: <b style="color:#ff9a9a">red = not done</b> → <b style="color:#7dffa8">green = done</b>. Click again to undo. Each group has its own “All” button that marks every activity of that group.</p>
-  <div class="wrap"><table><thead><tr><th rowspan="2">Player</th>${DAILY_GROUPS.map(g=>`<th colspan="${span(g)}" style="background:${g.color};color:#10131a;text-align:left"><span style="position:sticky;left:calc(var(--namew,110px) + 10px);display:inline-block;white-space:nowrap">${g.label}</span></th>`).join('')}<th rowspan="2">Progress</th></tr>
+  <div class="wrap"><table class="dtbl"><thead><tr><th rowspan="2">Player</th>${DAILY_GROUPS.map(g=>`<th colspan="${span(g)}" style="background:${g.color};color:#10131a;text-align:left"><span style="position:sticky;left:calc(var(--namew,110px) + 10px);display:inline-block;white-space:nowrap">${g.label}</span></th>`).join('')}<th rowspan="2">Progress</th></tr>
   <tr>${DAILY_GROUPS.map(g=>g.cols.map(([k,c])=>`<th style="background:${c};color:#10131a">${lab(k)}</th>`).join('')+(g.all?`<th style="background:${g.color};color:#10131a">All</th>`:'')).join('')}</tr></thead><tbody>`;
   S.players.forEach((p,i)=>{
     const n=DAILY.filter(([k])=>p.daily[k]).length;
-    h+=`<tr><td><span class="rk">#${i+1}</span> ${esc(p.name)}</td>${DAILY_GROUPS.map((g,gi)=>g.cols.map(([k,c])=>`<td style="background:${c}">${tg(p.daily[k],`data-tg="${p.id}|daily|${k}"`)}</td>`).join('')+(g.all?`<td style="background:${g.color}"><button class="tg sm ${g.cols.every(([k])=>p.daily[k])?'on':''}" data-allg="${p.id}|${gi}">All</button></td>`:'')).join('')}
+    h+=`<tr><td><span class="rk">#${i+1}</span> ${esc(p.name)}</td>${DAILY_GROUPS.map((g,gi)=>g.cols.map(([k,c])=>`<td style="background:${c}">${tg(p.daily[k],`data-tg="${p.id}|daily|${k}"`,'',1)}</td>`).join('')+(g.all?`<td style="background:${g.color}"><button class="tg sm ${g.cols.every(([k])=>p.daily[k])?'on':''}" data-allg="${p.id}|${gi}">All</button></td>`:'')).join('')}
     <td class="cnt ${n===DAILY.length?'full':''}">${n}/${DAILY.length}</td></tr>`;
   });
   return h+'</tbody></table></div>';
@@ -863,7 +871,7 @@ function buyBar(p){
     <div>= <b>${fmt(selPk*si.c.q)}</b> ${selPk*si.c.q===1?'item':'items'} for <b>${fmt(selPk*si.c.cost)}</b> pts</div>
     <div class="bbbtns"><button class="buy" data-buy="1">✅ Purchase</button><button data-cancelsel="1">✕</button></div></div>`;
   }else h+='<span class="cnt">👆 Tap an item tile to select it, then press Purchase.</span>';
-  if(last)h+=`<div class="bblast cnt">Last purchase: ${fmt(last.units)} × ${esc(last.name)} (${fmt(last.cost)} pts) <button data-undo="1">↩ Undo</button></div>`;
+  if(last)h+=`<div class="bblast cnt">Last purchase: ${fmt(last.units)} × ${esc(last.name)} (${fmt(last.cost)} pts)</div>`;
   return h+'</div>';
 }
 const ICON_RULES=[[['main gun'],'🔫','#ef4444'],[['wing gun'],'✈️','#3b82f6'],[['missile'],'🚀','#f97316'],[['armor','armour','shield'],'🛡️','#22c55e'],[['badge'],'🎖️','#eab308'],[['drone'],'🛰️','#2dd4bf'],[['pilot'],'🪖','#38bdf8'],[['alloy','plate'],'🔩','#94a3b8'],[['chip'],'💾','#f472b6'],[['rhenite','rare earth'],'🪨','#d4a017'],[['technology'],'🔬','#06b6d4'],[['shard'],'💎','#a78bfa'],[['gun'],'🔫','#ef4444'],[['coin','gold','cash'],'🪙','#facc15']];
@@ -1542,9 +1550,9 @@ document.getElementById('fileImp').addEventListener('change',e=>{
 let rz=null;
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.rsz');if(!h)return;e.preventDefault();rz={x:e.clientX,w:h.parentElement.getBoundingClientRect().width};try{h.setPointerCapture(e.pointerId)}catch(_){}});
 document.addEventListener('pointermove',e=>{if(!rz)return;const w=Math.max(70,Math.min(280,Math.round(rz.w+e.clientX-rz.x)));document.documentElement.style.setProperty('--namew',w+'px')});
-const endRz=()=>{if(!rz)return;rz=null;try{localStorage.setItem(KEY+'_namew',document.documentElement.style.getPropertyValue('--namew'))}catch(_){}};
+const endRz=()=>{if(!rz)return;rz=null;try{localStorage.setItem(KEY+'_namew2',document.documentElement.style.getPropertyValue('--namew'))}catch(_){}};
 document.addEventListener('pointerup',endRz);document.addEventListener('pointercancel',endRz);
-try{const w=localStorage.getItem(KEY+'_namew');if(w)document.documentElement.style.setProperty('--namew',w)}catch(_){}
+try{const w=localStorage.getItem(KEY+'_namew2');if(w)document.documentElement.style.setProperty('--namew',w)}catch(_){}
 
 /* ============ ACTIONS ============ */
 function movePlayer(id,to){
