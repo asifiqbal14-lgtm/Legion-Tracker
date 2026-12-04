@@ -325,16 +325,119 @@ html.ui-c #view input:not([type=checkbox]):not([type=file]):not([type=color]):no
 #uiPop label select{width:62%}
 #uiPop label.chk{justify-content:flex-start}
 #uiPop small{color:var(--muted);line-height:1.35}
+
+/* ================= EVENTS & FORECAST + THEMES (v34) ================= */
+.evtab{display:flex;flex-direction:column;gap:12px;padding-bottom:30px}
+.evp{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.evp h3,.evc h3{margin:0 0 8px;font-size:15px}
+.evhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.evhead h3{margin:0;min-width:150px;text-align:center}
+.evhead select{max-width:260px}
+.evnxrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.evnx{flex:none;min-width:92px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:14px;padding:6px 10px;display:flex;flex-direction:column;gap:1px}
+.evnx b{color:var(--c);font-size:12px}.evnx span{font-weight:700}.evnx small{color:var(--muted)}
+.evcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.evdow{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:2px}
+.evday{min-height:76px;border:1px solid var(--line);border-radius:12px;padding:4px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.evday.blank{background:none;border-color:transparent}
+.evday.today{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.evdn{font-size:12px;font-weight:700;color:var(--muted)}
+.evday small{color:var(--muted);font-size:10px}
+.evchip{display:block;font-size:10.5px;font-weight:700;line-height:1.2;padding:2px 5px;border-radius:7px;background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff;border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evchip.proj{background:transparent;border:1px dashed var(--c);border-left:3px dashed var(--c)}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.evc{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:8px}
+.evcalc{display:flex;flex-direction:column;gap:6px}
+.evcd{color:var(--muted);font-size:12.5px}
+.evst{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.3px;padding:3px 10px;border-radius:999px;border:1px solid}
+.evst.ok{background:rgba(34,197,94,.18);color:#7dffa8;border-color:rgba(34,197,94,.55)}
+.evst.mid{background:rgba(245,185,66,.16);color:#ffd27a;border-color:rgba(245,185,66,.55)}
+.evst.bad{background:rgba(239,68,68,.18);color:#ff9a9a;border-color:rgba(239,68,68,.55)}
+.evmet{font-weight:700}
+.evgood{margin:0;color:#7dffa8}.evbad{margin:0;color:#ff9a9a}
+.evcov{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.evcov div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.evcov small{display:block;color:var(--muted);font-size:11px}.evcov b{font-size:16px}
+.evcov b.ok{color:#7dffa8}.evcov b.bad{color:#ff9a9a}
+.evshop{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:baseline;background:rgba(255,255,255,.05);border-radius:10px;padding:5px 9px;font-size:13px}
+.evshop small{color:var(--muted)}.evshop>small{grid-column:1/-1}
+.evform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.evform label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.evform input,.evform select,.evp input[type=date]{width:100%}
+.evnote{font-size:12px;color:var(--muted);line-height:1.4}.evnote.warn{color:#ffd27a}
+.evlk{font-size:11px}.evlk.ok{color:#7dffa8}.evlk.bad{color:#ff9a9a}
+.evrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.evtgrow{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.evtgl{flex:1;min-width:130px;background:linear-gradient(180deg,#f87171,#b91c1c)!important;color:#fff;font-weight:700;border-color:rgba(255,255,255,.3)!important}
+.evtgl.on{background:linear-gradient(180deg,#3fdc78,#12853f)!important}
+.evscroll{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:6px;max-width:100%}
+.evtbl th,.evtbl td{white-space:normal;text-align:left;vertical-align:top;min-width:96px}
+.evtbl td.evpn{min-width:110px;white-space:nowrap}
+.evtbl input{min-width:120px;width:100%}
+.evsm{font-size:11px;color:var(--muted);margin-top:3px}
+.evlinkbtn{background:none!important;border:none!important;box-shadow:none!important;color:var(--accent);font-weight:800;padding:2px 0;text-align:left}
+@media (max-width:640px){.evday{min-height:58px}.evchip{font-size:9px;padding:1px 3px}.evgrid{grid-template-columns:1fr}}
+#themePop{position:fixed;top:70px;right:14px;z-index:300;width:280px;max-width:calc(100vw - 28px);background:rgba(16,22,42,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#themePop h4{margin:0 0 10px}
+.thgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.thbtn{display:flex;align-items:center;gap:8px;text-align:left;border-radius:14px;padding:8px 10px}
+.thbtn i{width:22px;height:22px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--g1),var(--g2)),var(--a);border:2px solid var(--a)}
+.thbtn.on{border-color:var(--a);box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 45%,transparent)}
+#btnInstall[hidden]{display:none}
+
+/* ===== v34 fixes: compact boxes, compact Done buttons, version tag, light themes ===== */
+.tg{min-width:0!important;width:38px;height:30px;padding:0!important;font-size:16px;line-height:1;text-align:center}
+td:has(>button.tg){padding:4px 3px}
+#verTag{flex:none;text-align:center;font-size:9px;line-height:12px;padding:0 0 2px;color:var(--muted);opacity:.35;pointer-events:none}
+.evform{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))!important;gap:6px!important}
+.evform label.evwide{grid-column:span 2}
+.evform input,.evform select{padding:4px 8px!important;min-height:0}
+.evform input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.evform input::-webkit-inner-spin-button,.evform input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.evform label{font-size:11px}
+html[data-mode=light]{--bg:#f4f6fb;--panel:rgba(255,255,255,.78);--panel2:rgba(255,255,255,.96);--line:rgba(30,40,70,.18);--text:#161c2d;--muted:#566075;--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.92);--solid:#ffffff;--solid2:#eef1f8;--shadow:0 8px 22px rgba(40,50,80,.14);--red-bg:#fde4e4;--green-bg:#dcf5e3}
+html[data-theme-sand],html[data-mode=light]{color-scheme:light}
+html[data-mode=light] header{background:rgba(255,255,255,.8);box-shadow:0 6px 18px rgba(40,50,80,.12)}
+html[data-mode=light] header h1{background:none;color:var(--text);-webkit-text-fill-color:var(--text)}
+html[data-mode=light] nav button:not(.on){color:var(--text);background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.6));text-shadow:none;box-shadow:0 4px 12px rgba(40,50,80,.14)}
+html[data-mode=light] nav button:hover,html[data-mode=light] nav button.on{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+html[data-mode=light] button:not(.tg):not(.evtgl):not(.btn-accent):not(.stile):not([data-tab]){color:var(--text);background:linear-gradient(180deg,#fff,#eef1f8);box-shadow:0 1px 3px rgba(40,50,80,.15)}
+html[data-mode=light] button:not(.tg):not(.evtgl):not(.btn-accent):not(.stile):not([data-tab]):hover{background:linear-gradient(180deg,#fff,#e2e8f5);border-color:var(--accent)}
+html[data-mode=light] .btn-accent{color:#fff}
+html[data-mode=light] .tg,html[data-mode=light] .evtgl{color:#fff}
+html[data-mode=light] th{background:#e6eaf4;color:var(--text)}
+html[data-mode=light] td{color:var(--text)}
+html[data-mode=light] .wrap,html[data-mode=light] .evp,html[data-mode=light] .evc{background:rgba(255,255,255,.72)}
+html[data-mode=light] tbody td:first-child,html[data-mode=light] thead tr:first-child th:first-child{background:#e9edf7;color:var(--text)}
+html[data-mode=light] tbody tr:hover td:first-child{background:#dde3f2}
+.evst{border-radius:12px;text-align:center;line-height:1.25}
+html[data-mode=light] .card,html[data-mode=light] .calc,html[data-mode=light] .icard,html[data-mode=light] .pdet,html[data-mode=light] .igroup{background:rgba(255,255,255,.82)!important;color:var(--text)}
+html[data-mode=light] .card input,html[data-mode=light] .card select{color:#000}
+html[data-mode=light] .buybar{background:rgba(255,255,255,.9);color:var(--text);box-shadow:0 8px 20px rgba(40,50,80,.2)}
+html[data-mode=light] .banner{background:#fff3cf;border-color:#e3c36b;color:#6b4e00}
+html[data-mode=light] #uiPop,html[data-mode=light] #themePop,html[data-mode=light] #navpad{background:rgba(255,255,255,.95);color:var(--text)}
+html[data-mode=light] .evshop,html[data-mode=light] .evcov div{background:rgba(30,40,70,.06)}
+html[data-mode=light] .evst.ok,html[data-mode=light] .evgood,html[data-mode=light] .evlk.ok,html[data-mode=light] .evcov b.ok{color:#0f7a35}
+html[data-mode=light] .evst.mid,html[data-mode=light] .evnote.warn{color:#8a5a00}
+html[data-mode=light] .evst.bad,html[data-mode=light] .evbad,html[data-mode=light] .evlk.bad,html[data-mode=light] .evcov b.bad{color:#b42318}
+html[data-mode=light] .evchip,html[data-mode=light] .evnx b{color:var(--text)}
+html[data-mode=light] .hint,html[data-mode=light] .cnt{color:var(--muted)}
+html[data-mode=light] .rk{color:var(--accent)}
+
+/* v34: one clear look for every Titan Challenge result capsule (black + gold) */
+.b-adv,.b-same,.b-dem,.b-gold{background:#1d1a0b!important;color:#f5b942!important;border:1px solid #8a6a1c!important;font-weight:800;text-shadow:none;white-space:nowrap}
 </style>
 </head>
 <body>
 <header>
-  <h1>⚔ Legion Daily Activity Tracker <small style="color:#7dffa8;font-weight:400">v32</small></h1>
+  <h1>⚔ Legion Daily Activity Tracker</h1>
   <span class="date" id="dateLbl"></span>
   <span class="sp"></span>
   <button id="btnDay" title="Reset all daily Done buttons to red">🌅 New Day</button>
   <button id="btnWeek" title="Move Current Week damage to Previous Week">📅 New Week</button>
   <button id="btnSeason" title="Start a new 3-month season: everyone back to Bronze">🌋 New Season</button>
+  <button id="btnTheme" onclick="cycleTheme()" title="Tap to switch to the next colour theme">🎨 Theme</button>
+  <button id="btnInstall" title="Install this app on your phone or PC">📲 Install</button>
   <button id="btnUi" title="Change the font, size and colour of the boxes you type in">Aa Text</button>
   <button id="btnCsv">⬇ Excel (CSV)</button>
   <button id="btnExp">💾 Backup</button>
@@ -343,6 +446,7 @@ html.ui-c #view input:not([type=checkbox]):not([type=file]):not([type=color]):no
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
+<div id="verTag">v34</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -380,6 +484,7 @@ function defaultShops(){
 }
 function migrate(){
   if(!S.ui)S.ui={font:'',size:15,bold:true,color:''};
+  if(typeof evEnsure==='function')evEnsure();
   if(!S.shops)S.shops=[];
   if(S.focus==null)S.focus='';
   if(S.focusMonth==null)S.focusMonth='';
@@ -456,7 +561,7 @@ function av(name,sz){const t=String(name||'?').trim();const ch=(t.match(/[A-Za-z
 const SHOP_EMO={titan:'🤖',star:'⭐',planet:'🪐',battle:'⚔️',recycle:'♻️'};
 const SHOP_EMO_FALL=['🛍️','🏪','💠','🎁'];
 function shopEmo(sh){return SHOP_EMO[sh.id]||SHOP_EMO_FALL[Math.max(0,S.shops.indexOf(sh))%SHOP_EMO_FALL.length]}
-const TABS=[['daily','✅ Daily Tasks','#22c55e'],['players','👤 Players & Power','#4f9cff'],['legion','🐉 Legion Hunt','#a78bfa'],['season','🌋 Titan Challenge','#fb923c'],['targets','🎯 Legion Targets','#f472b6'],['shops','🛒 Shops & Resources','#2dd4bf'],['pms','🧑‍✈️ Pilots (PMS)','#38bdf8']];
+const TABS=[['daily','✅ Daily Tasks','#22c55e'],['players','👤 Players & Power','#4f9cff'],['legion','🐉 Legion Hunt','#a78bfa'],['season','🌋 Titan Challenge','#fb923c'],['targets','🎯 Legion Targets','#f472b6'],['shops','🛒 Shops & Resources','#2dd4bf'],['events','📅 Events & Forecast','#facc15'],['pms','🧑‍✈️ Pilots (PMS)','#38bdf8']];
 let tab=(()=>{try{return localStorage.getItem(KEY+'_tab')||'daily'}catch(e){return 'daily'}})();
 if(!TABS.some(t=>t[0]===tab))tab='daily';
 
@@ -469,7 +574,7 @@ function render(){
   const v=document.getElementById('view');
   const oldW=v.querySelector('.wrap'),sx=oldW?oldW.scrollLeft:0,sy=oldW?oldW.scrollTop:0,mt=v.scrollTop,sameTab=v.dataset.shown===tab;
   const banner=S.date!==todayStr()?`<div class="banner">📆 The day has changed since your last session (${S.date}). <button class="btn-accent" id="bnDay">Start new day (reset Done buttons)</button> <button id="bnKeep">Keep as is</button></div>`:'';
-  v.innerHTML=banner+({daily:vDaily,players:vPlayers,legion:vLegion,season:vSeason,targets:vTargets,pms:vPms,gear:vGear,shops:vShops,tier:vTier}[tab])();
+  v.innerHTML=banner+({daily:vDaily,players:vPlayers,legion:vLegion,season:vSeason,targets:vTargets,pms:vPms,gear:vGear,shops:vShops,events:vEvents,tier:vTier}[tab])();
   v.dataset.shown=tab;
   if(tab==='pms')pmsApplyQ();
   if(tab==='targets')mountBoard();
@@ -481,7 +586,7 @@ function render(){
 /* Keyboard Next / Tab goes DOWN the column instead of right */
 function setTabOrder(){}
 /* ============ VIEWS ============ */
-function tg(on,attrs,txt){return `<button class="tg ${on?'on':''}" ${attrs}>${on?'✓ Done':(txt||'✕')}</button>`}
+function tg(on,attrs,txt){return `<button class="tg ${on?'on':''}" ${attrs}>${on?'✓':(txt||'✕')}</button>`}
 function vDaily(){
   const lab=k=>DAILY.find(d=>d[0]===k)[1];
   const span=g=>g.cols.length+(g.all?1:0);
@@ -870,7 +975,7 @@ const EVO={
  R:{unlock:{shards:30},steps:[{badges:30},{badges:60},{badges:120,shards:45},{badges:180,shards:90},{badges:300,shards:135,blue:200},{badges:900,shards:180,blue:400},{badges:1350,purple:900,blue:800}]}
 };
 const UPG={
- SR:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gExp',50],['gExp',100],['gExp',125],['gExp',150]],
+ SR:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gAdv',200],['gExp',100],['gExp',125],['gExp',150]],
  R:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gAdv',200],['gExp',100],['gExp',125],['gExp',150]]
 };
 const RESN={badges:'Pilot Badges',gold:'Golden Pieces',purple:'Purple Pieces',blue:'Blue Pieces',shards:'Pilot Shards',gBasic:'Basic Guides',gStd:'Standard Guides',gAdv:'Advanced Guides',gExp:'Expert Guides'};
@@ -1160,8 +1265,8 @@ function tierOutcome(tier,rank){
 function resultBadge(p){
   const r=tierOutcome(p.tcTier,p.tcRank);if(!r)return '<span class="cnt">—</span>';
   const got=r.out==='Advance'&&r.pts&&p.rewards&&p.rewards[p.tcTier];
-  return `<span class="badge ${bcls(r.out)}">${r.out==='Advance'?'⬆ '+r.change:r.out==='Unchanged'?'＝ Unchanged':'⬇ Demotion'}</span>`+
-    (got?' <span class="cnt" title="Tier rewards are paid one time only">🎁 already received · no reward</span>':(r.out==='Advance'&&r.pts?` <span class="cnt">${r.pts.toLocaleString()} pts</span>`:''));
+  if(r.out==='Advance'&&r.pts&&!got)return `<span class="badge b-gold" title="${esc(r.change)}">🎁 ${r.pts.toLocaleString()}</span>`;
+  return `<span class="badge b-gold" title="${got?'Tier reward already received · ':''}${esc(r.out)}">${r.out==='Advance'?'⬆ '+r.change:r.out==='Unchanged'?'＝ Unchanged':'⬇ Demotion'}</span>`;
 }
 function getPath(p,parts){let o=p;for(let i=0;i<parts.length-1;i++)o=o[parts[i]];return [o,parts[parts.length-1]]}
 
@@ -1354,7 +1459,7 @@ function placePad(){
 }
 function showPad(el){
   const p=document.getElementById('navpad');if(!p)return;
-  const on=isTouchy()&&el.tagName==='INPUT'&&el.closest('#view table');
+  const on=isTouchy()&&el.tagName==='INPUT'&&el.closest('#view table, #view .evtab');
   p.hidden=!on;if(on)placePad();
 }
 if(window.visualViewport){visualViewport.addEventListener('resize',placePad);visualViewport.addEventListener('scroll',placePad)}
@@ -1364,7 +1469,7 @@ document.getElementById('navpad').addEventListener('pointerdown',e=>{
   const el=document.activeElement;if(!el||el.tagName!=='INPUT')return;
   const d=b.dataset.nv;
   if(d==='done'){el.blur();return}
-  navMove(el,d);
+  evPadMove(el,d);
 });
 /* ===== text style for the boxes you type in (font / size / bold / colour) ===== */
 function applyUi(){
@@ -1384,7 +1489,7 @@ function toggleUi(){
   p=document.createElement('div');p.id='uiPop';
   p.innerHTML=`<h4>Aa  Text in the boxes you type in</h4>
    <label>Font <select id="uiFont">${UI_FONTS.map(f=>`<option value="${esc(f[0])}" ${f[0]===(u.font||'')?'selected':''}>${f[1]}</option>`).join('')}</select></label>
-   <label>Size <select id="uiSize">${[12,13,14,15,16,18,20,22].map(n=>`<option ${n===(u.size||15)?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Size <select id="uiSize">${[8,9,10,11,12,13,14,15,16,18,20,22].map(n=>`<option ${n===(u.size||15)?'selected':''}>${n}</option>`).join('')}</select></label>
    <label>Colour <select id="uiColor">${UI_COLORS.map(f=>`<option value="${f[0]}" ${f[0]===(u.color||'')?'selected':''}>${f[1]}</option>`).join('')}</select></label>
    <label class="chk"><input type="checkbox" id="uiBold" ${u.bold===false?'':'checked'}> Bold</label>
    <small>Any colour other than Auto also turns the boxes white so the text stays readable. Applies to every tab.</small>
@@ -1485,7 +1590,476 @@ function exportCsv(){
   dl('Legion_Report_'+todayStr()+'.csv','text/csv;charset=utf-8','﻿'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n'));
 }
 
-load();applyUi();render();
+/* ================= EVENTS & FORECAST (v34) ================= */
+const EV_DEFS=[
+  {key:'drone',name:'Drone Event Week',short:'Drone',fn:1,color:'#9ca3af',cadence:28},
+  {key:'wormhole',name:'Wormhole Relic',short:'Wormhole',fn:1,color:'#84cc16',cadence:null},
+  {key:'gear',name:'Gear Set & Sentinel Event Week',short:'Gear Set',fn:1,color:'#fb923c',cadence:28},
+  {key:'fortress',name:'Fortress Defense',short:'Fortress',fn:1,color:'#c8b46b',cadence:14},
+  {key:'deepspace',name:'Deepspace Treasure',short:'Deepspace',fn:0,color:'#a78bfa',cadence:null},
+  {key:'mech',name:'Mech Spirit Event Week',short:'Mech Spirit',fn:1,color:'#5eead4',cadence:28},
+  {key:'legionclash',name:'Legion Clash',short:'Legion Clash',fn:1,color:'#f472b6',cadence:null},
+  {key:'pilot',name:'Pilot Event Week',short:'Pilot',fn:1,color:'#fde047',cadence:28},
+  {key:'christmas',name:'Christmas Carnival',short:'Christmas',fn:0,color:'#ef4444',cadence:null}
+];
+const evDef=k=>EV_DEFS.find(d=>d.key===k)||{key:'custom',name:'Custom event',short:'Custom',fn:0,color:'#94a3b8',cadence:null};
+/* which shop item each material is bought as (editable in the tab) */
+const EV_LINKS=[['rhenites','Rhenites'],['modifiedChips','Modified Chips'],['titanKeys','Titan Keys'],['diamonds','Diamonds'],['mechTickets','Mech Spirit Tickets'],['pilotTickets','Pilot Tickets']];
+const evKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ').replace(/s$/,'');
+function evInfer(name){
+  const n=String(name||'').toLowerCase();
+  if(n.includes('drone'))return 'drone';if(n.includes('wormhole'))return 'wormhole';
+  if(n.includes('gear set')||n.includes('sentinel'))return 'gear';if(n.includes('fortress'))return 'fortress';
+  if(n.includes('deepspace')||n.includes('deep space'))return 'deepspace';if(n.includes('mech spirit'))return 'mech';
+  if(n.includes('legion clash'))return 'legionclash';if(n.includes('pilot'))return 'pilot';
+  if(n.includes('christmas')||n.includes('carnival'))return 'christmas';return 'custom';
+}
+const EV_NOV=[['Drone Event Week','2026-11-03','2026-11-09','drone'],['Wormhole Relic','2026-11-08','2026-11-12','wormhole'],['Gear Set & Sentinel Event Week','2026-11-10','2026-11-16','gear'],['Fortress Defense (1st)','2026-11-11','2026-11-13','fortress'],['Deepspace Treasure','2026-11-16','2026-11-18','deepspace'],['Mech Spirit Event Week','2026-11-17','2026-11-23','mech'],['Legion Clash','2026-11-22','2026-11-26','legionclash'],['Pilot Event Week','2026-11-24','2026-11-30','pilot'],['Fortress Defense (2nd)','2026-11-25','2026-11-27','fortress']];
+const EV_DEC=[['Drone Event Week','2026-12-01','2026-12-05','drone'],['Wormhole Relic','2026-12-06','2026-12-09','wormhole'],['Gear Set & Sentinel Event Week','2026-12-06','2026-12-14','gear'],['Fortress Defense (1st)','2026-12-09','2026-12-11','fortress'],['Deepspace Treasure','2026-12-14','2026-12-16','deepspace'],['Mech Spirit Event Week','2026-12-15','2026-12-21','mech'],['Legion Clash','2026-12-20','2026-12-23','legionclash'],['Pilot Event Week','2026-12-22','2026-12-26','pilot'],['Christmas Carnival','2026-12-23','2026-12-31','christmas'],['Fortress Defense (2nd)','2026-12-23','2026-12-25','fortress'],['Drone Event Week','2026-12-29','2026-12-31','drone']];
+function evEnsure(){
+  if(!S.eventPlan||typeof S.eventPlan!=='object')S.eventPlan={};
+  const e=S.eventPlan;
+  if(!Array.isArray(e.events))e.events=[];
+  if(!e.res)e.res={};
+  if(!e.links)e.links={};
+  EV_LINKS.forEach(([k,d])=>{if(!e.links[k])e.links[k]=d});
+  if(!e.month)e.month=todayStr().slice(0,7);
+  if(!e.player)e.player='all';
+  if(!e.wDay)e.wDay=1;
+  if(!Array.isArray(e.pdfCand))e.pdfCand=[];
+  if(!e.seeded){
+    e.seeded=true;
+    [[EV_NOV,'2026-11','November 2026 schedule'],[EV_DEC,'2026-12','December 2026 schedule']].forEach(([rows,m,src])=>rows.forEach(([name,start,end,kind])=>{
+      if(!e.events.some(x=>x.kind===kind&&x.start===start))e.events.push({id:'s'+m+kind+start,name,start,end,kind,source:src});
+    }));
+  }
+}
+const evD=s=>{if(!s)return null;const a=s.split('-').map(Number);return a.length===3&&a.every(Number.isFinite)?new Date(a[0],a[1]-1,a[2]):null};
+const evS=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const evAdd=(s,n)=>{const d=evD(s);if(!d)return '';d.setDate(d.getDate()+n);return evS(d)};
+const evDiff=(a,b)=>{const x=evD(a),y=evD(b);return x&&y?Math.round((y-x)/86400000):null};
+const evF=(s,o)=>{const d=evD(s);return d?d.toLocaleDateString(undefined,o||{day:'numeric',month:'short'}):'—'};
+function evForecasts(){
+  const out=[];
+  EV_DEFS.forEach(def=>{
+    if(!def.cadence)return;
+    const list=S.eventPlan.events.filter(e=>e.kind===def.key&&e.start).sort((a,b)=>a.start.localeCompare(b.start));
+    if(!list.length)return;
+    let next=evAdd(list[list.length-1].start,def.cadence),guard=0;
+    while(next&&next<=todayStr()&&guard++<60)next=evAdd(next,def.cadence);
+    if(next)out.push({kind:def.key,name:def.name,date:next});
+  });
+  return out.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function evNext(kind){
+  const today=todayStr(),up=S.eventPlan.events.filter(e=>e.kind===kind&&e.start&&e.start>=today).sort((a,b)=>a.start.localeCompare(b.start));
+  if(kind==='pilot'&&up.length&&evDiff(today,up[0].start)<=1){
+    if(up[1])return {date:up[1].start,proj:false};
+    const f=evForecasts().find(x=>x.kind===kind);return {date:f?f.date:evAdd(up[0].start,28),proj:true};
+  }
+  if(up.length)return {date:up[0].start,proj:false};
+  const f=evForecasts().find(x=>x.kind===kind);
+  return f?{date:f.date,proj:true}:{date:'',proj:false};
+}
+function evRelevant(kind){
+  const today=todayStr(),list=S.eventPlan.events.filter(e=>e.kind===kind&&e.start).sort((a,b)=>a.start.localeCompare(b.start));
+  const act=list.filter(e=>e.start<=today&&(!e.end||e.end>=today));
+  if(act.length)return act[act.length-1];
+  const up=list.filter(e=>e.start>=today);
+  return up.length?up[0]:(list.length?list[list.length-1]:null);
+}
+function evCountdown(kind){
+  const ev=evRelevant(kind),today=todayStr();
+  if(ev&&ev.start<=today&&(!ev.end||ev.end>=today))return `🟢 Active now · ends ${evF(ev.end||ev.start)}`;
+  const n=evNext(kind);
+  if(!n.date)return 'Next date not known yet';
+  const d=Math.max(0,evDiff(today,n.date));
+  return `${n.proj?'🔮 Forecast ':'📅 '}${evF(n.date,{weekday:'short',day:'numeric',month:'short'})} · ${d===0?'today':d+' day'+(d===1?'':'s')+' left'}`;
+}
+function evDaysLeft(kind){const n=evNext(kind);return n.date?Math.max(0,evDiff(todayStr(),n.date)):0}
+
+/* ---- per-player data ---- */
+function evRes(pid){
+  const d={drone:{rhenites:'',modifiedChips:'',dailyRhenites:'',dailyModifiedChips:''},
+    gear:{titanKeys:'',eventKeys:15,diamonds:'',dailyTitanKeys:'',dailyDiamonds:''},
+    mech:{tickets:'',dailyTickets:''},pilot:{tickets:'',dailySaving:''},
+    fortress:{att:{}},wormhole:{partner:'',rec:{}},clash:{done:{}}};
+  const r=S.eventPlan.res,c=r[pid]||(r[pid]={});
+  Object.keys(d).forEach(k=>{c[k]=Object.assign({},d[k],c[k]||{})});
+  return c;
+}
+const evN=v=>+v||0;
+function evFort(pid){
+  const x=evRes(pid).fortress,ev=evRelevant('fortress'),n=evNext('fortress');
+  const key=ev?ev.id:'f-'+n.date;
+  if(!Array.isArray(x.att[key]))x.att[key]=[false,false];
+  return {key,v:x.att[key]};
+}
+function evWRec(pid,day){
+  const x=evRes(pid).wormhole,ev=evRelevant('wormhole'),key=ev?ev.id:'w-default';
+  if(!x.rec[key])x.rec[key]={};
+  if(!x.rec[key][day])x.rec[key][day]={my:false,pa:false,stage:''};
+  return x.rec[key][day];
+}
+function evClashDates(){
+  const ev=evRelevant('legionclash');
+  if(!ev||!ev.start)return [todayStr()];
+  const span=Math.max(0,Math.min(13,evDiff(ev.start,ev.end||ev.start)||0));
+  return Array.from({length:span+1},(_,i)=>evAdd(ev.start,i));
+}
+function evClashDate(){
+  const ds=evClashDates(),s=S.eventPlan.clashDate||'';
+  return ds.includes(s)?s:ds.includes(todayStr())?todayStr():ds[0];
+}
+
+/* ---- shop coverage: how much of the shortage the shops can buy ---- */
+function evShopPlan(p,needs,gap){
+  const pool={};S.shops.forEach(sh=>pool[sh.id]=+((p.points||{})[sh.id])||0);
+  let rem=gap,covered=0;const rows=[],missing=[];
+  needs.forEach(nd=>{
+    const name=S.eventPlan.links[nd.link]||nd.name,k=evKey(name);let found=0;
+    S.shops.forEach(sh=>sh.items.forEach(it=>{
+      if(!(+it.cost>0)||evKey(it.name)!==k)return;
+      found++;
+      const c=calc(it,pool[sh.id],boughtOf(p,sh,it));
+      let packs=0;
+      if(rem>1e-6){const want=Math.ceil(rem/nd.per-1e-6);packs=Math.min(c.packs,Math.ceil(want/c.q))}
+      const units=packs*c.q,spent=packs*c.cost;
+      pool[sh.id]-=spent;rem-=units*nd.per;covered+=units*nd.per;
+      rows.push({sh,name:it.name,units,can:c.units,c,short:Math.max(0,c.cost-(pool[sh.id]+spent))});
+    }));
+    if(!found)missing.push(name);
+  });
+  return {rows,missing,covered:Math.min(gap,covered),left:Math.max(0,Math.ceil(rem-1e-6))};
+}
+const EV_CFG={
+  drone:{target:8000,unit:'points',needs:[{link:'modifiedChips',name:'Modified Chips',per:2},{link:'rhenites',name:'Rhenites',per:1}],
+    cur:r=>evN(r.rhenites)+2*evN(r.modifiedChips),gain:r=>evN(r.dailyRhenites)+2*evN(r.dailyModifiedChips)},
+  mech:{target:400,unit:'tickets',needs:[{link:'mechTickets',name:'Mech Spirit Tickets',per:1}],cur:r=>evN(r.tickets),gain:r=>evN(r.dailyTickets)},
+  pilot:{target:246,unit:'tickets',needs:[{link:'pilotTickets',name:'Pilot Tickets',per:1}],cur:r=>evN(r.tickets),gain:r=>evN(r.dailySaving)}
+};
+/* Gear Set works in spins: 1 key = 1 spin, 260 diamonds = 1 spin, 50 spins guaranteed */
+function evStatus(pid,kind){
+  const p=P(pid),R=evRes(pid),days=evDaysLeft(kind),cd=evCountdown(kind);
+  const o={kind,cd,ready:false,track:false,shop:false,label:'NEEDS SETUP',summary:'',cur:0,proj:0,target:0,gap:0,unit:'',plan:null};
+  if(kind==='drone'||kind==='mech'||kind==='pilot'){
+    const c=EV_CFG[kind],r=R[kind];
+    o.cur=c.cur(r);o.proj=o.cur+c.gain(r)*days;o.target=c.target;o.unit=c.unit;
+    o.gap=Math.max(0,c.target-o.proj);o.plan=evShopPlan(p,c.needs,o.gap);
+  }else if(kind==='gear'){
+    const r=R.gear,keys=evN(r.titanKeys)+evN(r.eventKeys),dia=evN(r.diamonds);
+    const keysF=keys+evN(r.dailyTitanKeys)*days,diaF=dia+evN(r.dailyDiamonds)*days;
+    o.cur=Math.min(50,keys+Math.floor(dia/260));o.proj=Math.min(50,keysF+Math.floor(diaF/260));o.target=50;o.unit='spins';
+    o.gap=Math.max(0,50-o.proj);
+    o.plan=evShopPlan(p,[{link:'titanKeys',name:'Titan Keys',per:1},{link:'diamonds',name:'Diamonds',per:1/260}],o.gap);
+  }else if(kind==='fortress'){
+    const f=evFort(pid),d=f.v.filter(Boolean).length;
+    o.ready=d===2;o.track=d===1;o.label=`${d}/2 ATTEMPTS DONE`;o.summary=`${d} of 2 attempts completed`;return o;
+  }else if(kind==='wormhole'){
+    const day=+S.eventPlan.wDay||1,x=evWRec(pid,day),st=Math.max(0,Math.min(12,evN(x.stage)));
+    o.ready=st>=12;o.track=!!(x.my&&x.pa);o.label=o.ready?'STAGE 12 REACHED':`STAGE ${st}/12`;
+    o.summary=`Day ${day} · You ${x.my?'done':'pending'} · Partner ${x.pa?'done':'pending'}`;return o;
+  }else if(kind==='clash'||kind==='legionclash'){
+    const dt=evClashDate(),done=!!evRes(pid).clash.done[dt];
+    o.ready=done;o.label=done?'12/12 ATTACKS DONE':'12 ATTACKS NOT DONE';o.summary=evF(dt)+(done?' quota completed':' quota pending');return o;
+  }
+  const pl=o.plan;
+  o.ready=o.cur>=o.target;
+  o.track=!o.ready&&o.gap===0;
+  o.shop=!o.ready&&o.gap>0&&pl.left===0;
+  o.label=o.ready?'READY NOW':o.track?'ON COURSE':o.shop?'SHOPS CAN COVER':`SHORT ${pl.left.toLocaleString()} AFTER SHOPS`;
+  o.summary=`${o.cur.toLocaleString()} now → ${o.proj.toLocaleString()} projected / ${o.target.toLocaleString()} ${o.unit}`+(o.gap>0?` · shops cover ${pl.covered.toLocaleString()}`:'');
+  return o;
+}
+const evCls=s=>s.ready||s.track?'ok':s.shop?'mid':(s.plan?'bad':'mid');
+
+/* ---- rendering ---- */
+const evPick=(pid,group,key,label,val,type)=>`<label class="${type==='text'?'evwide':''}">${label}<input type="${type||'number'}" ${(type||'number')==='number'?'min="0" step="1" inputmode="numeric"':''} data-evp="${pid}|${group}|${key}" value="${esc(val==null?'':val)}"></label>`;
+function evShopBlock(s){
+  const pl=s.plan;if(!pl||s.gap<=0&&!pl.rows.length)return '';
+  const rows=pl.rows.map(r=>{
+    const t=r.units>0?`${fmt(r.c.cost)} pts per ${r.c.q>1?fmt(r.c.q)+'-item pack':'item'}`:r.can>0?'not needed':`need ${fmt(r.short)} more pts`;
+    return `<div class="evshop"><span>${shopEmo(r.sh)} ${esc(r.sh.name.replace(/ Shop$/,''))}<small> · ${esc(r.name)}</small></span><b>×${fmt(r.units)}</b><small>${t}</small></div>`;
+  }).join('');
+  const miss=pl.missing.length?`<div class="evnote warn">Not in any shop price list yet: ${pl.missing.map(esc).join(', ')}. Add it in Shops &amp; Resources (or fix the name in “Shop item links”).</div>`:'';
+  return `<div class="evcov"><div><small>Shortage</small><b>${fmt(s.gap)}</b></div><div><small>Buyable in shops</small><b>${fmt(pl.covered)}</b></div><div><small>Still short</small><b class="${pl.left?'bad':'ok'}">${fmt(pl.left)}</b></div></div>${rows}${miss}`;
+}
+function evCalc(pid,kind){
+  const s=evStatus(pid,kind);
+  let h=`<div class="evcd">${esc(s.cd)}</div><span class="evst ${evCls(s)}">${esc(s.label)}</span>`;
+  if(s.plan){
+    h+=`<div class="evmet">${s.cur.toLocaleString()} now → ${s.proj.toLocaleString()} projected / ${s.target.toLocaleString()} ${s.unit}</div>${barHtml(s.target?s.proj/s.target*100:0)}`;
+    h+=s.gap===0?`<p class="evgood">On course — no shop purchases needed.</p>`:s.plan.left===0?`<p class="evgood">Shops can cover the full shortage of ${fmt(s.gap)} ${s.unit}.</p>`:`<p class="evbad">Still short ${fmt(s.plan.left)} ${s.unit} after using the shops.</p>`;
+    h+=evShopBlock(s);
+  }
+  return h;
+}
+function evCard(pid,kind){
+  const R=evRes(pid),title={drone:'🚁 Drone Event · 8,000 points',gear:'⚙️ Gear Set · 50-spin guarantee',mech:'🤖 Mech Spirit · 400 tickets',pilot:'🧑‍✈️ Pilot Event · 246 tickets',fortress:'🛡 Fortress Defense · 2 attempts',wormhole:'🌀 Wormhole Relic · reach Stage 12',clash:'⚔️ Legion Clash · 12 attacks'}[kind];
+  const tg=(done,attr,label)=>`<button type="button" class="evtgl ${done?'on':''}" ${attr}>${done?'✓ DONE':'○ NOT DONE'} · ${label}</button>`;
+  let f='',note='';
+  if(kind==='drone'){const r=R.drone;
+    f=evPick(pid,'drone','rhenites','Current Rhenites',r.rhenites)+evPick(pid,'drone','modifiedChips','Current Modified Chips',r.modifiedChips)+evPick(pid,'drone','dailyRhenites','Rhenites gained per day',r.dailyRhenites)+evPick(pid,'drone','dailyModifiedChips','Modified Chips gained per day',r.dailyModifiedChips);
+    note='1 Rhenite = 1 point · 1 Modified Chip = 2 points. Shops buy Modified Chips first (2 points each), then Rhenites.';
+  }else if(kind==='gear'){const r=R.gear;
+    f=evPick(pid,'gear','titanKeys','Current Titan Keys',r.titanKeys)+evPick(pid,'gear','eventKeys','Keys expected from event',r.eventKeys)+evPick(pid,'gear','diamonds','Current Diamonds',r.diamonds)+evPick(pid,'gear','dailyTitanKeys','Keys gained per day',r.dailyTitanKeys)+evPick(pid,'gear','dailyDiamonds','Diamonds gained per day',r.dailyDiamonds);
+    note='1 key = 1 spin · 260 diamonds = 1 paid spin. Shops buy Titan Keys first, then Diamonds.';
+  }else if(kind==='mech'){const r=R.mech;
+    f=evPick(pid,'mech','tickets','Current Mech Spirit Tickets',r.tickets)+evPick(pid,'mech','dailyTickets','Tickets gained per day',r.dailyTickets);
+    note='400 tickets give the SSR selectable shard chest.';
+  }else if(kind==='pilot'){const r=R.pilot;
+    f=evPick(pid,'pilot','tickets','Current Pilot Tickets',r.tickets)+evPick(pid,'pilot','dailySaving','Tickets saved per day',r.dailySaving);
+    note='246 tickets are needed at the start of the next Pilot Event.';
+  }else if(kind==='fortress'){const a=evFort(pid);
+    f=`<div class="evtgrow">${tg(a.v[0],`data-ev="fort|${pid}|0"`,'Attempt 1')}${tg(a.v[1],`data-ev="fort|${pid}|1"`,'Attempt 2')}</div>`;
+  }else if(kind==='wormhole'){const day=+S.eventPlan.wDay||1,x=evWRec(pid,day),w=R.wormhole;
+    f=`<label class="evwide">Event day<select id="evWDay">${[1,2,3].map(d=>`<option value="${d}" ${d===day?'selected':''}>Day ${d}</option>`).join('')}</select></label>`+
+      evPick(pid,'wormhole','partner','Partner name',w.partner,'text')+evPick(pid,'wormhole','stage'+day,`Stage at end of Day ${day} (0–12)`,x.stage)+
+      `<div class="evtgrow">${tg(x.my,`data-ev="wh|${pid}|${day}|my"`,'Your turn')}${tg(x.pa,`data-ev="wh|${pid}|${day}|pa"`,'Partner turn')}</div>`;
+  }else{const ds=evClashDates(),dt=evClashDate(),done=!!R.clash.done[dt];
+    f=`<label class="evwide">Event day<select id="evClashDay">${ds.map(d=>`<option value="${d}" ${d===dt?'selected':''}>${evF(d,{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label><div class="evtgrow">${tg(done,`data-ev="clash|${pid}|${dt}"`,'12 attacks quota')}</div>`;
+  }
+  const calcKind=kind==='clash'?'legionclash':kind;
+  return `<section class="evc"><h3>${title}</h3><div class="evcalc" data-evk="${kind}" data-evpid="${pid}">${evCalc(pid,calcKind)}</div><div class="evform">${f}</div>${note?`<div class="evnote">${note}</div>`:''}</section>`;
+}
+function evOverview(){
+  const ks=['drone','gear','mech','pilot','fortress','wormhole','legionclash'];
+  const head=ks.map(k=>`<th>${esc(evDef(k).short)}<br><small>${esc(evCountdown(k))}</small></th>`).join('');
+  const rows=S.players.map(p=>`<tr><td class="evpn"><button class="evlinkbtn" data-ev="pick|${p.id}">${esc(p.name)}</button></td>${ks.map(k=>{const s=evStatus(p.id,k);return `<td><span class="evst ${evCls(s)}">${esc(s.label)}</span><div class="evsm">${esc(s.summary)}</div></td>`}).join('')}</tr>`).join('');
+  return `<section class="evp"><h3>👥 All players · event readiness</h3><div class="evnote">Tap a player to open their inventory. Each player's stock is separate; “after shops” uses that player's own shop points.</div><div class="evscroll"><table class="evtbl"><thead><tr><th>Player</th>${head}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+function evPlayersHtml(){
+  const sel=S.eventPlan.player;
+  if(sel==='all'||!P(sel))return evOverview();
+  return `<section class="evp"><h3>📦 ${esc(P(sel).name)} · individual event tracker</h3><div class="evnote">Everything is saved per player. Each event is calculated on its own — shop points are not reserved between events.</div></section><div class="evgrid">${['drone','gear','mech','pilot','fortress','wormhole','clash'].map(k=>evCard(sel,k)).join('')}</div>`;
+}
+function evMonthLabel(m){const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+function evCalendar(m){
+  const [y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),off=new Date(y,mo-1,1).getDay(),fc=evForecasts(),c=[];
+  for(let i=0;i<off;i++)c.push('<div class="evday blank"></div>');
+  for(let d=1;d<=n;d++){
+    const ds=evS(new Date(y,mo-1,d));
+    const hits=S.eventPlan.events.filter(e=>e.start&&e.end&&e.start<=ds&&e.end>=ds).map(e=>({e,proj:false}));
+    fc.filter(f=>f.date===ds).forEach(f=>hits.push({e:{name:f.name,kind:f.kind,start:f.date,end:f.date},proj:true}));
+    const chips=hits.slice(0,3).map(({e,proj})=>{const k=e.kind||evInfer(e.name),df=evDef(k);return `<span class="evchip ${proj?'proj':''}" style="--c:${df.color}" title="${proj?'Forecast · ':''}${esc(e.name)} · ${evF(e.start)}–${evF(e.end)}">${esc(df.key==='custom'?e.name:df.short)}</span>`}).join('');
+    c.push(`<div class="evday ${ds===todayStr()?'today':''}"><div class="evdn">${d}</div>${chips}${hits.length>3?`<small>+${hits.length-3}</small>`:''}</div>`);
+  }
+  while(c.length%7)c.push('<div class="evday blank"></div>');
+  return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="evdow">${x}</div>`).join('')+c.join('');
+}
+function evNextStrip(){
+  const list=EV_DEFS.map(d=>{const n=evNext(d.key);return {d,n}}).filter(x=>x.n.date).sort((a,b)=>a.n.date.localeCompare(b.n.date));
+  return list.map(({d,n})=>{const k=Math.max(0,evDiff(todayStr(),n.date));return `<div class="evnx" style="--c:${d.color}"><b>${esc(d.short)}</b><span>${n.proj?'🔮 ':''}${evF(n.date)}</span><small>${k===0?'today':k+' d'}</small></div>`}).join('')||'<span class="evnote">No dates yet.</span>';
+}
+function evTop(){
+  return `<section class="evp"><h3>⏭ Next events</h3><div class="evnxrow">${evNextStrip()}</div>
+  <div class="evnote">🔮 = forecast: projected from the last known start using each event's usual cycle (Drone/Gear/Mech/Pilot 28 days, Fortress 14 days).</div></section>`;
+}
+function evLinksHtml(){
+  const names=allItemNames();
+  const rows=EV_LINKS.map(([k,def])=>{
+    const nm=S.eventPlan.links[k]||def,key=evKey(nm);let n=0;
+    S.shops.forEach(sh=>sh.items.forEach(it=>{if(+it.cost>0&&evKey(it.name)===key)n++}));
+    return `<label class="evwide">${esc(def)} is sold in shops as<input type="text" list="evNames" data-evlink="${k}" value="${esc(nm)}"><small class="evlk ${n?'ok':'bad'}">${n?`✓ found in ${n} shop price list${n>1?'s':''}`:'✕ not in any shop yet'}</small></label>`;
+  }).join('');
+  return `<section class="evp"><h3>🔗 Shop item links</h3><div class="evnote">The event tracker looks for these item names in your shop price lists (Shops &amp; Resources) to work out what each player can still buy. Change a name if you named the item differently in a shop.</div><datalist id="evNames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="evform">${rows}</div></section>`;
+}
+function evEventRows(m){
+  const [y,mo]=m.split('-').map(Number),lo=m+'-01',hi=evS(new Date(y,mo,0));
+  const list=S.eventPlan.events.filter(e=>e.start&&e.start<=hi&&(e.end||e.start)>=lo).sort((a,b)=>a.start.localeCompare(b.start));
+  if(!list.length)return '<tr><td colspan="5" class="cnt">No events saved for this month yet.</td></tr>';
+  return list.map(e=>`<tr><td><input type="text" data-evedit="${e.id}|name" value="${esc(e.name)}"></td><td><input type="date" data-evedit="${e.id}|start" value="${esc(e.start||'')}"></td><td><input type="date" data-evedit="${e.id}|end" value="${esc(e.end||'')}"></td><td class="evsm">${esc(e.source||'Manual')}</td><td><button class="rm" data-ev="del|${e.id}" title="Delete">✕</button></td></tr>`).join('');
+}
+function evPdfHtml(){
+  const e=S.eventPlan,rows=e.pdfCand||[];
+  return `<section class="evp"><h3>📄 Upload monthly schedule PDF</h3><div class="evnote">Choose the game's PDF schedule. Event names and start/end dates are read from its text (needs internet the first time to load the PDF reader). Artisan Project is ignored.</div>
+  <div class="evform"><label class="evwide">PDF file<input type="file" id="evPdf" accept="application/pdf,.pdf"></label><label>Schedule year<input type="number" id="evPdfYear" min="2020" max="2100" value="${esc(e.pdfYear||new Date().getFullYear())}"></label></div>
+  <div class="evnote" id="evPdfStatus">${esc(e.pdfStatus||'No PDF uploaded. You can also type dates below.')}</div>
+  ${rows.length?`<div class="evscroll"><table class="evtbl"><thead><tr><th>Event</th><th>Start</th><th>End</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${evF(r.start,{day:'numeric',month:'short',year:'numeric'})}</td><td>${evF(r.end,{day:'numeric',month:'short',year:'numeric'})}</td></tr>`).join('')}</tbody></table></div><div class="evrow"><button class="btn-accent" data-ev="pdfimport">Import ${rows.length} dates</button><button data-ev="pdfclear">Clear</button></div>`:''}</section>`;
+}
+function vEvents(){
+  evEnsure();
+  const e=S.eventPlan,opts='<option value="all">All players</option>'+S.players.map(p=>`<option value="${p.id}" ${e.player===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+  return `<div class="evtab">
+  <div id="evTop">${evTop()}</div>
+  <section class="evp"><div class="evhead"><h3 style="margin:0">👤 Player</h3><select id="evPlayerSel">${opts}</select></div></section>
+  <div id="evPlayers">${evPlayersHtml()}</div>
+  ${evLinksHtml()}
+  <section class="evp"><h3>＋ Add or update an event</h3><div class="evnote">Pick a listed event, or choose “Custom” and type a name. If the same event already starts on that date it is updated.</div>
+   <div class="evform"><label class="evwide">Event<select id="evNewKind">${EV_DEFS.map(d=>`<option value="${d.key}">${esc(d.name)}</option>`).join('')}<option value="custom">Custom event…</option></select></label>
+   <label class="evwide">Custom name<input type="text" id="evNewName" placeholder="only for Custom"></label><label class="evwide">Start<input type="date" id="evNewStart"></label><label class="evwide">End<input type="date" id="evNewEnd"></label></div>
+   <div class="evrow"><button class="btn-accent" data-ev="addev">Save event dates</button></div></section>
+  ${evPdfHtml()}</div>`;
+}
+function evRefreshCalc(){
+  document.querySelectorAll('#view .evcalc').forEach(el=>{const k=el.dataset.evk;el.innerHTML=evCalc(el.dataset.evpid,k==='clash'?'legionclash':k)});
+  const o=document.querySelector('#evPlayers .evtbl');if(o&&S.eventPlan.player==='all'){document.getElementById('evPlayers').innerHTML=evPlayersHtml()}
+}
+function evRefreshDates(){
+  const t=document.getElementById('evTop');if(t)t.innerHTML=evTop();
+  const r=document.getElementById('evRows');if(r&&!r.contains(document.activeElement))r.innerHTML=evEventRows(S.eventPlan.month);
+  evRefreshCalc();
+}
+function evSetField(el){
+  const [pid,g,k]=el.dataset.evp.split('|'),R=evRes(pid);
+  let v=el.value;if(el.type==='number')v=v===''?'':Math.max(0,Number(v)||0);
+  if(g==='wormhole'&&k.startsWith('stage')){evWRec(pid,k.slice(5)).stage=v===''?'':Math.min(12,Number(v)||0)}else R[g][k]=v;
+  save();
+}
+async function evLoadPdfJs(){
+  if(window.pdfjsLib)return window.pdfjsLib;
+  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=()=>no(new Error('Could not load the PDF reader — check your internet connection.'));document.head.appendChild(s)});
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  return window.pdfjsLib;
+}
+function evPdfLines(items){
+  const parts=items.filter(x=>x.str&&x.str.trim()).map(x=>({s:x.str.trim(),x:x.transform?x.transform[4]:0,y:x.transform?x.transform[5]:0}));
+  parts.sort((a,b)=>(b.y-a.y)||(a.x-b.x));
+  const lines=[];parts.forEach(p=>{let l=lines.find(x=>Math.abs(x.y-p.y)<=2.5);if(!l){l={y:p.y,p:[]};lines.push(l)}l.p.push(p)});
+  return lines.sort((a,b)=>b.y-a.y).map(l=>l.p.sort((a,b)=>a.x-b.x).map(x=>x.s).join(' ')).join('\n');
+}
+function evParseSchedule(raw,yearHint){
+  const full=String(raw||'').replace(/ /g,' ');
+  const sec=(full.match(/1\.\s*Chronological Event Schedule([\s\S]*?)(?:2\.\s*Summary by Event Type|$)/i)||[])[1]||full;
+  const ym=full.match(/\b(20\d{2})\b/),year=+(ym&&ym[1]||yearHint||new Date().getFullYear());
+  const MON='(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+  const DAY='(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)',DT=`(?:${DAY},?\\s*)?${MON}\\s+\\d{1,2}`;
+  const nameAlt='Gear Set\\s*&\\s*Sentinel Event Week|Drone Event Week|Wormhole Relic|Fortress Defense|Deepspace Treasure|Mech Spirit Event Week|Legion Clash|Pilot Event Week|Christmas Carnival|Artisan Project';
+  const re=new RegExp(`(${nameAlt})\\s+(${DT})\\s+(${DT})`,'gi'),flat=sec.replace(/\s+/g,' ');
+  const mm={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const pd=t=>{const m=String(t).match(new RegExp(`(${MON})\\s+(\\d{1,2})`,'i'));return m?`${year}-${String(mm[m[1].slice(0,3).toLowerCase()]).padStart(2,'0')}-${String(+m[2]).padStart(2,'0')}`:''};
+  const out=[];let skipped=0,m;
+  while((m=re.exec(flat))!==null){
+    const name=m[1].replace(/\s+/g,' ').trim();
+    if(/artisan/i.test(name)){skipped++;continue}
+    const start=pd(m[2]);let end=pd(m[3]);if(!start||!end)continue;
+    if(end<start){const d=evD(end);d.setFullYear(d.getFullYear()+1);end=evS(d)}
+    out.push({name,start,end,kind:evInfer(name)});
+  }
+  return {events:out,skipped,year};
+}
+async function evReadPdf(file){
+  const e=S.eventPlan;
+  if(!file||!(/pdf/i.test(file.type)||/\.pdf$/i.test(file.name))){toast('Please choose a PDF file');return}
+  const st=document.getElementById('evPdfStatus'),say=t=>{e.pdfStatus=t;if(st)st.textContent=t};
+  say('Loading PDF reader…');
+  try{
+    const lib=await evLoadPdfJs(),doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let raw='';
+    for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),c=await pg.getTextContent();raw+=evPdfLines(c.items)+'\n'}
+    const r=evParseSchedule(raw,+document.getElementById('evPdfYear').value||undefined);
+    e.pdfCand=r.events;e.pdfYear=r.year;
+    say(r.events.length?`Found ${r.events.length} event dates (${r.skipped} Artisan Project skipped). Check them, then import.`:'PDF opened but no schedule rows were found — it may be a scanned image. Type the dates below instead.');
+    save();render();
+  }catch(err){say('PDF reading failed: '+(err&&err.message||'unknown error'));save()}
+}
+function evImportPdf(){
+  const e=S.eventPlan,rows=e.pdfCand||[];if(!rows.length)return;
+  const groups={};rows.forEach(r=>{(groups[r.kind+'|'+r.start.slice(0,7)]=groups[r.kind+'|'+r.start.slice(0,7)]||[]).push(r)});
+  Object.keys(groups).forEach(g=>{
+    const [kind,mo]=g.split('|');
+    let old=e.events.filter(x=>x.kind===kind&&(x.start||'').slice(0,7)===mo).sort((a,b)=>a.start.localeCompare(b.start));
+    groups[g].sort((a,b)=>a.start.localeCompare(b.start)).forEach(c=>{
+      let i=old.findIndex(x=>x.start===c.start&&x.end===c.end);if(i<0&&old.length)i=0;
+      if(i>=0){const t=old.splice(i,1)[0];Object.assign(t,{name:c.name,start:c.start,end:c.end,kind:c.kind,source:'PDF import'})}
+      else e.events.push({id:uid(),name:c.name,start:c.start,end:c.end,kind:c.kind,source:'PDF import'});
+    });
+    old.forEach(x=>{e.events=e.events.filter(y=>y.id!==x.id)});
+  });
+  e.month=rows[0].start.slice(0,7);e.pdfCand=[];e.pdfStatus='Imported '+rows.length+' dates.';save();render();toast('Imported');
+}
+function evAct(a,b){
+  const e=S.eventPlan,p=a.split('|'),act=p[0];
+  if(act==='mprev'||act==='mnext'){const d=evD(e.month+'-01');d.setMonth(d.getMonth()+(act==='mnext'?1:-1));e.month=evS(d).slice(0,7);save();render();return}
+  if(act==='mtoday'){e.month=todayStr().slice(0,7);save();render();return}
+  if(act==='pick'){e.player=p[1];save();render();return}
+  if(act==='del'){if(confirm('Delete this event date?')){e.events=e.events.filter(x=>x.id!==p[1]);save();render()}return}
+  if(act==='fort'){const f=evFort(p[1]);f.v[+p[2]]=!f.v[+p[2]];save();render();return}
+  if(act==='wh'){const r=evWRec(p[1],p[2]);r[p[3]]=!r[p[3]];save();render();return}
+  if(act==='clash'){const c=evRes(p[1]).clash.done;c[p[2]]=!c[p[2]];save();render();return}
+  if(act==='pdfimport'){evImportPdf();return}
+  if(act==='pdfclear'){e.pdfCand=[];e.pdfStatus='';save();render();return}
+  if(act==='addev'){
+    const kind=document.getElementById('evNewKind').value,cn=document.getElementById('evNewName').value.trim(),st=document.getElementById('evNewStart').value,en=document.getElementById('evNewEnd').value||st;
+    if(!st){toast('Enter a start date');return}
+    if(en<st){toast('End date is before start');return}
+    if(kind==='custom'&&!cn){toast('Enter a name for the custom event');return}
+    const name=kind==='custom'?cn:evDef(kind).name,ex=e.events.find(x=>x.kind===kind&&(kind==='custom'?x.name===cn&&x.start===st:(x.start===st||(x.start<=en&&(x.end||x.start)>=st))));
+    if(ex){ex.end=en;ex.name=name}else e.events.push({id:uid(),name,start:st,end:en,kind,source:'Manual'});
+    e.month=st.slice(0,7);save();render();toast('Event saved');return;
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.ev)evAct(b.dataset.ev,b)});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.evp){evSetField(el);evRefreshCalc();return}
+  if(el.dataset&&el.dataset.evlink){S.eventPlan.links[el.dataset.evlink]=el.value;save();evRefreshCalc();
+    const lab=el.parentElement.querySelector('.evlk');if(lab){const key=evKey(el.value);let n=0;S.shops.forEach(sh=>sh.items.forEach(it=>{if(+it.cost>0&&evKey(it.name)===key)n++}));lab.className='evlk '+(n?'ok':'bad');lab.textContent=n?`✓ found in ${n} shop price list${n>1?'s':''}`:'✕ not in any shop yet'}
+    return}
+});
+document.addEventListener('change',e=>{
+  const el=e.target,ep=S.eventPlan;
+  if(el.dataset&&el.dataset.evedit){
+    const [id,f]=el.dataset.evedit.split('|'),ev=ep.events.find(x=>x.id===id);if(!ev)return;
+    if(f==='name'){ev.name=el.value;const k=evInfer(el.value);if(k!=='custom')ev.kind=k}else{ev[f]=el.value;if(f==='start'&&ev.end&&ev.end<ev.start)ev.end=ev.start}
+    ev.source='Manual';save();evRefreshDates();return;
+  }
+  if(el.id==='evPlayerSel'){ep.player=el.value;save();render();return}
+  if(el.id==='evWDay'){ep.wDay=+el.value;save();render();return}
+  if(el.id==='evClashDay'){ep.clashDate=el.value;save();render();return}
+  if(el.id==='evPdfYear'){ep.pdfYear=+el.value;save();return}
+  if(el.id==='evPdf'){const f=el.files[0];el.value='';if(f)evReadPdf(f);return}
+});
+/* Enter / arrows / Tab inside the event cards (outside tables) move to the next box */
+function evStep(el,dir){
+  const L=[...document.querySelectorAll('#view .evtab input')].filter(x=>!x.closest('table')&&!/^(checkbox|file|hidden|button)$/.test(x.type)&&x.offsetParent!==null);
+  const i=L.indexOf(el);if(i<0)return false;const n=L[i+dir];if(!n)return false;
+  n.focus();try{n.select()}catch(_){}try{n.scrollIntoView({block:'center'})}catch(_){}return true;
+}
+document.addEventListener('keydown',e=>{
+  const el=e.target;if(el.tagName!=='INPUT'||!el.closest||!el.closest('.evtab')||el.closest('table'))return;
+  if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();if(!evStep(el,e.shiftKey?-1:1)&&e.key==='Enter')el.blur()}
+  else if(e.key==='ArrowUp'){e.preventDefault();evStep(el,-1)}
+},true);
+function evPadMove(el,d){if(el.closest('.evtab')&&!el.closest('table'))return evStep(el,(d==='right'||d==='down')?1:-1);return navMove(el,d)}
+
+/* ================= THEMES & INSTALL ================= */
+const THEMES=[
+  {id:'midnight',name:'Midnight',mode:'dark',acc:'#6aa8ff',g:['rgba(99,102,241,.38)','rgba(236,72,153,.26)','rgba(20,184,166,.26)','rgba(56,189,248,.22)'],a:'#0a0e1d',b:'#070a14'},
+  {id:'graphite',name:'Graphite',mode:'dark',acc:'#94a3b8',g:['rgba(148,163,184,.20)','rgba(100,116,139,.22)','rgba(71,85,105,.26)','rgba(148,163,184,.14)'],a:'#0f1217',b:'#0a0c10'},
+  {id:'sunset',name:'Sunset',mode:'dark',acc:'#fb923c',g:['rgba(249,115,22,.36)','rgba(244,63,94,.30)','rgba(234,179,8,.22)','rgba(236,72,153,.24)'],a:'#1c0d10',b:'#12080a'},
+  {id:'dark',name:'Dark',mode:'dark',acc:'#7dd3fc',g:['transparent','transparent','transparent','transparent'],a:'#000',b:'#000'},
+  {id:'sand',name:'Sand',mode:'light',acc:'#b7791f',g:['rgba(217,170,90,.35)','rgba(244,200,140,.40)','rgba(190,150,90,.25)','rgba(255,225,170,.45)'],a:'#f7efde',b:'#eadcc0'},
+  {id:'light',name:'Light',mode:'light',acc:'#2563eb',g:['rgba(99,140,255,.20)','rgba(160,190,255,.25)','rgba(180,200,240,.25)','rgba(120,160,255,.15)'],a:'#f6f8fd',b:'#e7ecf6'}
+];
+function applyTheme(){
+  const t=THEMES.find(x=>x.id===S.theme)||THEMES[0];
+  let st=document.getElementById('themeCss');if(!st){st=document.createElement('style');st.id='themeCss';document.head.appendChild(st)}
+  const g=t.g;
+  document.documentElement.dataset.mode=t.mode;
+  st.textContent=`:root{--accent:${t.acc}}
+body::before{background:radial-gradient(520px 420px at 12% 8%,${g[0]},transparent 70%),radial-gradient(560px 460px at 92% 14%,${g[1]},transparent 70%),radial-gradient(620px 520px at 78% 96%,${g[2]},transparent 70%),radial-gradient(520px 420px at 6% 88%,${g[3]},transparent 70%),linear-gradient(160deg,${t.a},${t.b} 60%)!important}
+html,body{background:${t.b}!important}`;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.b;
+  const b=document.getElementById('btnTheme');if(b)b.textContent='🎨 '+t.name;
+}
+function cycleTheme(){
+  const i=Math.max(0,THEMES.findIndex(x=>x.id===S.theme));
+  S.theme=THEMES[(i+1)%THEMES.length].id;save();applyTheme();
+}
+let evInstallEv=null;
+const evStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();evInstallEv=e});
+window.addEventListener('appinstalled',()=>{evInstallEv=null;const b=document.getElementById('btnInstall');if(b)b.hidden=true});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='btnInstall'){
+    if(evInstallEv){evInstallEv.prompt();evInstallEv.userChoice.finally(()=>{evInstallEv=null});return}
+    if(/iphone|ipad|ipod/i.test(navigator.userAgent))alert('To install on iPhone/iPad: tap the Share button in Safari, then “Add to Home Screen”.');
+    else alert('To install: open the browser menu (⋮ or the install icon in the address bar) and choose “Install app” or “Add to Home screen”.\n\n(Installing only works when the page is opened from its web address, e.g. your GitHub Pages link.)');
+  }
+});
+
+load();applyUi();applyTheme();(function(){const b=document.getElementById("btnInstall");if(b&&evStandalone())b.hidden=true})();render();
 /* installable + works offline + ask the browser to keep saved data */
 if(location.protocol.startsWith('http')){
   if('serviceWorker' in navigator)navigator.serviceWorker.register('legion-sw.js').catch(()=>{});
