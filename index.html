@@ -434,6 +434,16 @@ html[data-mode=light] .rk{color:var(--accent)}
 .dtbl .tg{width:72px!important;height:32px;border-radius:10px;background:#fff0f3!important;color:#111!important;border:2px solid #e0405f!important;text-shadow:none!important;box-shadow:none!important;font-size:17px;font-weight:800}
 .dtbl .tg.on{background:linear-gradient(180deg,#2a3346,#0f141d)!important;color:#fff!important;border:2px solid #0b0f17!important;font-size:14px;box-shadow:0 2px 5px rgba(0,0,0,.35)!important}
 .dtbl .tg.sm{width:72px!important}
+
+/* ===== v36: no floating arrow pad, no floating purchase bar, compact price-list boxes ===== */
+#navpad{display:none!important}
+.buybar{position:static!important;top:auto!important;z-index:1!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.ptbl input{height:28px!important;padding:2px 3px!important;border-radius:9px!important;font-size:13px!important;box-shadow:none!important;width:48px!important;min-width:0!important}
+.ptbl input.it{width:100%!important;min-width:90px;text-align:left}
+.ptbl input.icn{width:34px!important}
+.ptbl th,.ptbl td{padding:4px 3px!important}
+.ptbl tbody td:first-child,.ptbl thead tr:first-child th:first-child{width:96px;min-width:96px;max-width:96px}
+.ptbl .rm{padding:2px 6px}
 </style>
 </head>
 <body>
@@ -454,10 +464,10 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v35</div>
+<div id="verTag">v36</div>
 <div class="toast" id="toast">Saved</div>
 
-<div id="navpad" hidden><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
+<div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
 <script>
 /* ============ CONFIG ============ */
 const DAILY=[['mission','Mission Daily'],['lh','LH'],['tc','TC'],['camp','Camp'],['assist','Play Assist'],['endless','Endless'],['drone','Drone'],['sentinel','Sentinel'],['md','MD'],['chips','Chips'],['tasking','Tasking']];
@@ -944,7 +954,7 @@ function vShops(){
   if(shopView==='prices'){
     const shop=shopById(shopSel);
     h+=shopPills()+`<div class="pills"><button class="btn-accent" data-additem="${shop.id}">＋ Add item to ${esc(shop.name)}</button></div><p class="hint">Price list of <b>${esc(shop.name)}</b>: <b>Qty</b> = how many items you get per purchase (e.g. 125 plates), <b>Cost</b> = points for that purchase, <b>Icon</b> = optional emoji for the item (leave empty for the automatic one), <b>Stock</b> = most items each player can buy per month (leave empty if unlimited); press 🗓 New Month to restock. Same list for every player.</p>
-    <div class="wrap"><table><thead><tr><th>Item</th><th>Icon</th><th>Qty</th><th>Cost</th><th>Stock</th><th></th></tr></thead><tbody>`;
+    <div class="wrap"><table class="ptbl"><thead><tr><th>Item</th><th>Icon</th><th>Qty</th><th>Cost</th><th>Stock</th><th></th></tr></thead><tbody>`;
     const nb=(it,f,v)=>`<td><input type="text" inputmode="decimal" enterkeyhint="enter" data-num="1" value="${val(v)}" data-item="${shop.id}|${it.id}|${f}" style="width:80px"></td>`;
     shop.items.forEach(it=>{h+=`<tr><td><input type="text" class="it" value="${esc(it.name)}" data-item="${shop.id}|${it.id}|name" placeholder="Item name"></td>
       <td><input type="text" class="icn" value="${esc(it.icon||'')}" placeholder="${esc(itemIcon(it.name).emoji)}" data-item="${shop.id}|${it.id}|icon"></td>
@@ -1468,7 +1478,7 @@ function placePad(){
 function showPad(el){
   const p=document.getElementById('navpad');if(!p)return;
   const on=isTouchy()&&el.tagName==='INPUT'&&el.closest('#view table, #view .evtab');
-  p.hidden=!on;if(on)placePad();
+  p.hidden=true;
 }
 if(window.visualViewport){visualViewport.addEventListener('resize',placePad);visualViewport.addEventListener('scroll',placePad)}
 document.getElementById('navpad').addEventListener('pointerdown',e=>{
