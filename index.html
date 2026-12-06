@@ -452,6 +452,20 @@ html[data-mode=light] .rk{color:var(--accent)}
 .evdet .evform{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
 .evdet .evform label{font-size:10px!important;line-height:1.15}
 .evdet .evform input,.evdet .evform select{height:26px!important;padding:1px 4px!important;font-size:13px!important;border-radius:9px!important;min-width:0}
+
+/* ===== v38 ===== */
+.evshopdet>summary{cursor:pointer;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(120,140,200,.14);list-style:none;display:inline-block;margin:6px 0}
+.evshopdet>summary::-webkit-details-marker{display:none}
+.evform{grid-template-columns:repeat(auto-fill,104px)!important;gap:6px!important}
+.evform input,.evform select{height:34px!important;padding:3px 6px!important;font-size:15px!important;border-radius:14px!important}
+.evform label{font-size:11px!important}
+/* Daily Done / Not-done buttons: half width, glossy */
+.dtbl thead tr:nth-child(2) th,.dtbl tbody td:not(:first-child):not(.cnt){width:54px!important;min-width:54px!important;max-width:54px!important;padding:4px 2px!important}
+.dtbl .tg,.dtbl .tg.sm{position:relative;overflow:hidden;width:38px!important;height:32px;padding:0!important;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border-radius:10px}
+.dtbl .tg::after{content:"";position:absolute;left:2px;right:2px;top:1px;height:46%;border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.08));pointer-events:none}
+.dtbl .tg:not(.on){font-size:22px!important;font-weight:900!important;-webkit-text-stroke:1.2px #111;color:#111!important;background:linear-gradient(180deg,#fff7f9 0%,#ffd3dc 100%)!important;border:2px solid #e0405f!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -3px 5px rgba(224,64,95,.25),0 1px 3px rgba(224,64,95,.45)!important}
+.dtbl .tg.on{font-size:9.5px!important;font-weight:800;color:#fff!important;text-shadow:0 0 5px rgba(255,255,255,.75)!important;background:linear-gradient(180deg,#3b4660 0%,#171d2a 48%,#05070c 100%)!important;border:2px solid #8ea0c8!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -3px 5px rgba(0,0,0,.6),0 1px 4px rgba(0,0,0,.5)!important}
+.dtbl .tg.on::first-line{font-size:15px;line-height:1}
 </style>
 </head>
 <body>
@@ -472,7 +486,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v37</div>
+<div id="verTag">v38</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -612,7 +626,7 @@ function render(){
 /* Keyboard Next / Tab goes DOWN the column instead of right */
 function setTabOrder(){}
 /* ============ VIEWS ============ */
-function tg(on,attrs,txt,lbl){return `<button class="tg ${on?'on':''}" ${attrs}>${on?(lbl?'✓ Done':'✓'):(txt||'✕')}</button>`}
+function tg(on,attrs,txt,lbl){return `<button class="tg ${on?'on':''}" ${attrs}>${on?(lbl?'✓<br>Done':'✓'):(txt||'✕')}</button>`}
 function vDaily(){
   const lab=k=>k==='mission'?'DM':DAILY.find(d=>d[0]===k)[1];
   const span=g=>g.cols.length+(g.all?1:0);
@@ -1425,8 +1439,8 @@ document.addEventListener('focusin',e=>{
   setTimeout(()=>{try{el.scrollIntoView({block:'center',inline:'nearest'})}catch(_){}},350);
 });
 
-window.evOpen=window.evOpen||{};
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('evdet'))window.evOpen[d.dataset.evo]=d.open},true);
+window.evOpen=window.evOpen||{};window.evShopOpen=false;
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('evshopdet'))window.evShopOpen=d.open},true);
 /* ===== fast navigation: Enter = down, Tab = right, arrows on phone ===== */
 const NAV_SEL='input:not([data-rank]):not([type=checkbox]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden])';
 function gridOf(el){
@@ -1811,7 +1825,7 @@ function evShopBlock(s){
     return `<div class="evshop"><span>${shopEmo(r.sh)} ${esc(r.sh.name.replace(/ Shop$/,''))}<small> · ${esc(r.name)}</small></span><b>×${fmt(r.units)}</b><small>${t}</small></div>`;
   }).join('');
   const miss=pl.missing.length?`<div class="evnote warn">Not in any shop price list yet: ${pl.missing.map(esc).join(', ')}. Add it in Shops &amp; Resources (or fix the name in “Shop item links”).</div>`:'';
-  return `<div class="evcov"><div><small>Shortage</small><b>${fmt(s.gap)}</b></div><div><small>Buyable in shops</small><b>${fmt(pl.covered)}</b></div><div><small>Still short</small><b class="${pl.left?'bad':'ok'}">${fmt(pl.left)}</b></div></div>${rows}${miss}`;
+  return `<div class="evcov"><div><small>Shortage</small><b>${fmt(s.gap)}</b></div><div><small>Buyable in shops</small><b>${fmt(pl.covered)}</b></div><div><small>Still short</small><b class="${pl.left?'bad':'ok'}">${fmt(pl.left)}</b></div></div>${rows?`<details class="evshopdet" ${window.evShopOpen?'open':''}><summary>🛒 Check shop calculation</summary>${rows}</details>`:''}${miss}`;
 }
 function evCalc(pid,kind){
   const s=evStatus(pid,kind);
@@ -1849,7 +1863,7 @@ function evCard(pid,kind){
     f=`<label class="evwide">Event day<select id="evClashDay">${ds.map(d=>`<option value="${d}" ${d===dt?'selected':''}>${evF(d,{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label><div class="evtgrow">${tg(done,`data-ev="clash|${pid}|${dt}"`,'12 attacks quota')}</div>`;
   }
   const calcKind=kind==='clash'?'legionclash':kind;
-  return `<section class="evc"><h3>${title}</h3><div class="evcalc" data-evk="${kind}" data-evpid="${pid}">${evCalc(pid,calcKind)}</div><details class="evdet" data-evo="${kind}|${pid}" ${(window.evOpen||{})[kind+"|"+pid]?"open":""}><summary>⚙ Enter amounts</summary><div class="evform">${f}</div>${note?`<div class="evnote">${note}</div>`:''}</details></section>`;
+  return `<section class="evc"><h3>${title}</h3><div class="evcalc" data-evk="${kind}" data-evpid="${pid}">${evCalc(pid,calcKind)}</div><div class="evform">${f}</div>${note?`<div class="evnote">${note}</div>`:''}</section>`;
 }
 function evOverview(){
   const ks=['drone','gear','mech','pilot','fortress','wormhole','legionclash'];
