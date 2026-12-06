@@ -444,6 +444,14 @@ html[data-mode=light] .rk{color:var(--accent)}
 .ptbl th,.ptbl td{padding:4px 3px!important}
 .ptbl tbody td:first-child,.ptbl thead tr:first-child th:first-child{width:96px;min-width:96px;max-width:96px}
 .ptbl .rm{padding:2px 6px}
+
+/* ===== v37: collapsible event inputs, smaller boxes (3 per row) ===== */
+.evdet>summary{cursor:pointer;font-weight:700;font-size:13px;padding:6px 10px;border-radius:12px;background:rgba(120,140,200,.14);list-style:none;display:inline-block;margin-top:6px}
+.evdet>summary::-webkit-details-marker{display:none}
+.evdet[open]>summary{margin-bottom:8px}
+.evdet .evform{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+.evdet .evform label{font-size:10px!important;line-height:1.15}
+.evdet .evform input,.evdet .evform select{height:26px!important;padding:1px 4px!important;font-size:13px!important;border-radius:9px!important;min-width:0}
 </style>
 </head>
 <body>
@@ -464,7 +472,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v36</div>
+<div id="verTag">v37</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1416,6 +1424,9 @@ document.addEventListener('focusin',e=>{
   if(el.tagName==='INPUT'){const v0=el.value;const sel=()=>{if(document.activeElement===el&&el.value===v0){try{el.select()}catch(_){}}};setTimeout(sel,0);setTimeout(sel,120)}
   setTimeout(()=>{try{el.scrollIntoView({block:'center',inline:'nearest'})}catch(_){}},350);
 });
+
+window.evOpen=window.evOpen||{};
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('evdet'))window.evOpen[d.dataset.evo]=d.open},true);
 /* ===== fast navigation: Enter = down, Tab = right, arrows on phone ===== */
 const NAV_SEL='input:not([data-rank]):not([type=checkbox]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden])';
 function gridOf(el){
@@ -1838,7 +1849,7 @@ function evCard(pid,kind){
     f=`<label class="evwide">Event day<select id="evClashDay">${ds.map(d=>`<option value="${d}" ${d===dt?'selected':''}>${evF(d,{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label><div class="evtgrow">${tg(done,`data-ev="clash|${pid}|${dt}"`,'12 attacks quota')}</div>`;
   }
   const calcKind=kind==='clash'?'legionclash':kind;
-  return `<section class="evc"><h3>${title}</h3><div class="evcalc" data-evk="${kind}" data-evpid="${pid}">${evCalc(pid,calcKind)}</div><div class="evform">${f}</div>${note?`<div class="evnote">${note}</div>`:''}</section>`;
+  return `<section class="evc"><h3>${title}</h3><div class="evcalc" data-evk="${kind}" data-evpid="${pid}">${evCalc(pid,calcKind)}</div><details class="evdet" data-evo="${kind}|${pid}" ${(window.evOpen||{})[kind+"|"+pid]?"open":""}><summary>⚙ Enter amounts</summary><div class="evform">${f}</div>${note?`<div class="evnote">${note}</div>`:''}</details></section>`;
 }
 function evOverview(){
   const ks=['drone','gear','mech','pilot','fortress','wormhole','legionclash'];
