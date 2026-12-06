@@ -179,10 +179,12 @@ td input.icn{width:56px;text-align:center}
 .rar{font-size:10px;font-weight:800;padding:0 5px;border-radius:5px;background:#0006;margin-left:4px}
 .r-N{--bc:#64748b}.r-R{--bc:#2563eb}.r-SR{--bc:#9333ea}.r-SSR{--bc:#d97706}
 .pshr{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px}.pshr input{width:70px;text-align:right}
-.pdet{scroll-margin-top:8px;background:var(--panel);border:2px solid var(--bc);border-radius:12px;padding:12px;margin-bottom:12px}
+.pdet{scroll-margin-top:235px;background:var(--panel);border:2px solid var(--bc);border-radius:12px;padding:12px;margin-bottom:12px}
 .pdet .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .need{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px}
-.need b.ok{color:#fff}.need b.no{color:#ff4d4d}
+.need b.ok{color:#4ade80}.need b.no{color:#f87171}
+.top5{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:12px}
+.top5 button{display:block;width:100%;text-align:left;padding:4px 6px;margin-top:5px;border-radius:8px}
 .rqs{display:flex;flex-wrap:wrap;gap:3px 8px;margin:2px 0 4px;font-size:11.5px;font-weight:700}.rq.ok{color:#fff}.rq.no{color:#ff4d4d}
 .fstock{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 14px;margin-top:10px}
 .top5{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:12px}
@@ -467,6 +469,127 @@ html[data-mode=light] .rk{color:var(--accent)}
 .dtbl .tg.on{font-size:9.5px!important;font-weight:800;color:#fff!important;text-shadow:0 0 5px rgba(255,255,255,.75)!important;background:linear-gradient(180deg,#3b4660 0%,#171d2a 48%,#05070c 100%)!important;border:2px solid #8ea0c8!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -3px 5px rgba(0,0,0,.6),0 1px 4px rgba(0,0,0,.5)!important}
 .dtbl .tg.on::first-line{font-size:15px;line-height:1}
 </style>
+<style id="pms-v38">
+.pms-focus-shell{
+  background:var(--panel);
+  border:2px solid #8b5cf6;
+  border-radius:14px;
+  padding:12px;
+  margin:0 0 12px;
+  box-shadow:0 4px 14px rgba(109,40,217,.10);
+}
+.pms-focus-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-bottom:9px;
+}
+.pms-focus-heading strong{font-size:16px}
+.pms-focus-heading select{width:min(100%,390px);min-width:220px;font-weight:700}
+.pms-focus-empty{
+  border:1px dashed #8b5cf6;border-radius:10px;padding:13px;
+  background:rgba(124,58,237,.07);color:var(--muted);font-size:13px;
+}
+.pms-pilot-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.pms-attr-chip,.pms-skill-chip{
+  display:inline-flex;align-items:center;max-width:100%;border-radius:9px;
+  padding:7px 10px;font-size:12.5px;line-height:1.35;font-weight:800;
+  white-space:normal;overflow-wrap:anywhere;
+}
+.pms-attr-chip{background:#6d28d9;color:#fff;border:1px solid #8b5cf6}
+.pms-skill-chip{background:linear-gradient(135deg,#4c1d95,#6d28d9);color:#fff;border:1px solid #a78bfa}
+.pms-status-controls{display:flex;align-items:end;gap:7px;flex-wrap:wrap}
+.pms-status-controls label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:800;color:var(--muted)}
+.pms-status-controls select{min-width:92px;width:auto}
+.pms-current-status{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.pms-current-status span{display:inline-flex;gap:5px;align-items:center;padding:5px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:800}
+.pms-criteria-pending{margin-top:7px;padding:8px 10px;border-radius:8px;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.45);color:var(--text);font-size:12px;font-weight:700}
+.pms-inv-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.pms-inv-toolbar strong{font-size:14px}
+.pms-inv-toolbar button{font-weight:800}
+.pms-inv[hidden]{display:none!important}
+@media(max-width:600px){
+ .pms-focus-heading{align-items:stretch}
+ .pms-focus-heading select{width:100%;min-width:0}
+ .pms-status-controls{width:100%}
+ .pms-status-controls label{flex:1;min-width:105px}
+ .pms-status-controls select{width:100%}
+}
+
+
+</style>
+<style id="pms-custom-pilot-builder">
+.pms-builder{display:grid;gap:9px;margin:10px 0 14px}
+.pms-admin{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(15,23,42,.05)}
+.pms-admin>summary{cursor:pointer;list-style:none;padding:13px 15px;font-weight:900;color:var(--text);display:flex;align-items:center;gap:8px}
+.pms-admin>summary::-webkit-details-marker{display:none}
+.pms-admin>summary:after{content:"＋";margin-left:auto;color:var(--accent);font-size:18px}
+.pms-admin[open]>summary:after{content:"－"}
+.pms-admin-body{padding:12px 14px 15px;border-top:1px solid var(--line)}
+.pms-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.pms-admin-grid label,.pms-crit-rarity{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:var(--muted)}
+.pms-admin-grid input,.pms-admin-grid select,.pms-crit-rarity select,.pms-crit-row input{width:100%;min-width:0;box-sizing:border-box}
+.pms-admin-note{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0}
+.pms-criteria-editor{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.pms-criteria-group{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);min-width:0}
+.pms-criteria-group h4{margin:0 0 8px;font-size:13px;color:var(--text)}
+.pms-crit-row{display:flex;flex-direction:column;gap:4px;margin:7px 0;font-size:11px;font-weight:800;color:var(--muted)}
+.pms-crit-row input{font-size:12px;padding:8px 9px}
+.pms-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pms-admin-actions button{min-height:40px}
+@media(max-width:520px){.pms-admin-grid{grid-template-columns:1fr 1fr}.pms-criteria-editor{grid-template-columns:1fr}.pms-admin-grid label{font-size:11px}}
+</style>
+
+<style id="pms-b15-shard-sync">
+/* B15: Pilot Focus shard input, collapsible alphabetical inventory and keyboard-friendly rows */
+.pms-focus-shards-label{flex:1 1 100%!important;max-width:340px;color:var(--muted);font-weight:900!important}
+.pms-focus-shards-label input{width:100%!important;min-width:120px;min-height:46px;border:2px solid #8b5cf6!important;background:var(--panel);color:var(--text);font-size:18px;font-weight:900;text-align:center}
+.pms-focus-shards-label input:focus{outline:3px solid #8b5cf655;outline-offset:2px}
+.pms-shard-inventory{margin:14px 0 18px;background:var(--panel);border:2px solid var(--line);border-radius:17px;box-shadow:0 7px 22px rgba(15,23,42,.07);overflow:hidden}
+.pms-shard-inventory>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:16px 17px;color:var(--text);font-size:15px;font-weight:900}
+.pms-shard-inventory>details>summary::marker{color:var(--accent)}
+.pms-shard-hint{font-weight:700;font-size:11px;color:var(--muted);white-space:nowrap}
+.pms-shard-count{display:inline-block;background:var(--accent);color:white;padding:2px 8px;border-radius:99px;font-size:12px}
+.pms-shard-content{padding:10px 14px 14px;border-top:1px solid var(--line)}
+.pms-shard-note{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
+#pmsQ{display:block;width:100%;max-width:420px;text-align:left;margin:0 0 12px;font-weight:700}
+.pms-shard-rows{display:flex;flex-direction:column;gap:6px}
+.pms-shard-row{display:grid;grid-template-columns:minmax(0,1fr) 48px 100px;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:7px 10px;min-height:57px}
+.pms-shard-row[hidden]{display:none!important}
+.pms-shard-jump{border:none!important;background:transparent!important;box-shadow:none!important;padding:5px 2px!important;font-weight:850;text-align:left;color:var(--text)!important;min-width:0;overflow-wrap:anywhere}
+.pms-shard-jump:hover{text-decoration:underline;color:var(--accent)!important}
+.pms-shard-rarity{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:var(--bc);color:white;font-size:11px;font-weight:900;padding:5px 4px}
+.pms-shard-row input[data-pms]{width:100%;min-width:0;font-size:16px;font-weight:900;min-height:40px;text-align:center;background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.pms-shard-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.12)}
+@media(max-width:550px){.pms-shard-content{padding:10px 8px 12px}.pms-shard-row{grid-template-columns:minmax(0,1fr) 40px 90px;gap:5px;padding:6px 8px}.pms-shard-jump{font-size:13px}.pms-focus-shards-label{max-width:100%}}
+
+/* B18: fixed-position navigation controls and dynamic shop catalogue */
+.cursor-nav-dock{position:sticky;top:0;z-index:38;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:0 0 12px;border:1px solid #cbdcf0;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 8px 20px rgba(22,54,98,.12);backdrop-filter:blur(12px)}
+.cursor-nav-dock>span{margin-right:auto;color:#58718e;font-size:12px;font-weight:900;letter-spacing:.02em}
+.cursor-nav-dock button{min-height:42px;padding:8px 15px;border:1px solid #b8cce7;border-radius:12px;background:linear-gradient(180deg,#fff,#edf5ff);color:#17365a;font-size:14px;font-weight:900;box-shadow:0 3px 8px rgba(15,45,85,.08);touch-action:manipulation}
+.cursor-nav-dock button:active{transform:scale(.97);background:#dcecff}
+.shop-admin-card{margin-bottom:12px}
+.shop-admin-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.shop-admin-form label{display:flex;flex-direction:column;gap:5px;flex:1 1 180px;min-width:150px;color:var(--muted);font-size:12px;font-weight:850}
+.shop-admin-form input,.shop-admin-form select{width:100%!important;min-height:43px}
+.shop-admin-form button{min-height:43px;white-space:nowrap}
+.shop-admin-table{max-height:360px;overflow:auto}
+.shop-admin-table td{white-space:normal;text-align:left;vertical-align:middle}
+.shop-manager-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.shop-manager-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:12px;font-weight:850}
+.shop-manager-chip .shop-svg{width:22px;height:22px}
+.shop-add-existing{margin:12px 0;padding:12px!important}
+.ev-shop-coverage{border:1px solid #cfe0f2;border-radius:14px;background:#f5f9ff;padding:10px;margin:10px 0}
+.ev-shop-coverage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.ev-shop-coverage-grid>div{display:flex;flex-direction:column;gap:3px;padding:8px 6px;border-radius:10px;background:#fff;border:1px solid #dbe7f4;text-align:center;min-width:0}
+.ev-shop-coverage-grid small{font-size:10px;color:#617894;font-weight:800;line-height:1.2}
+.ev-shop-coverage-grid b{font-size:19px;color:#163a61;font-weight:950;font-variant-numeric:tabular-nums}
+.ev-shop-breakdown{margin-top:9px;padding-top:8px;border-top:1px solid #d7e5f4}
+.ev-shop-breakdown summary{cursor:pointer;font-size:12px;font-weight:900;color:#24507f}
+.ev-shop-source-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:7px 3px;border-bottom:1px solid #e1eaf5;font-size:12px}
+.ev-shop-source-row b{font-size:14px;color:#16834a}
+.ev-shop-source-row small{grid-column:1/-1;color:#71849c;font-size:10px;font-weight:700}
+@media(max-width:520px){.cursor-nav-dock{justify-content:space-between;padding:7px;gap:6px}.cursor-nav-dock>span{flex:1 1 100%;font-size:11px}.cursor-nav-dock button{flex:1 1 0;padding:8px 6px;font-size:13px}.shop-admin-form{display:grid;grid-template-columns:1fr}.shop-admin-form label{min-width:0}.shop-admin-form button{width:100%}.ev-shop-coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
 </head>
 <body>
 <header>
@@ -486,7 +609,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v38</div>
+<div id="verTag">v39</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1008,54 +1131,149 @@ function vTier(){
 
 
 /* ============ PILOT MANAGEMENT SYSTEM ============ */
-const PILOTS=[["Achilles","N","ED+PDB","Attack On Strong Foes Increase",0,6,5],["Ariadne","N","EDB+ED","Damage Against Players Increase",0,6,7],["Axel","N","ED+PD","Damage Cause By Ground And Sea Enemies Increase",0,6,7],["Balder","N","PDB+ED","Wingun Attack Increase",5,6,7],["CuChulainn","N","PD+PDB","Stars Output In Idle Rewards Increse",0,6,7],["Duibhne","N","PDB+EDB","Attack On Strong Foes Increase",5,6,5],["Eir","N","EDB+PDB","Damage Cause By Players Reduce",0,6,7],["Flora","N","PD+ED","Attack On Normal Enemies",5,6,4],["Halen","N","PD+PDB","Maingun Attack Increase",0,7,7],["Haley","N","PD+PDB","Armor Hp Increase",5,6,7],["Hayes","N","EDB+PD","Damage Against Ground And See Enimies Increase",50,6,6],["Indra","N","EDB+ED","Attack On Bosses",25,6,7],["Juliet","N","EDB+ED","Attack On Normal Enemies",0,6,4],["Kaguya","N","EDB+PD","Attack On Bosses",0,6,7],["Pandora","N","EDB+PD","Missile Attack Increasre",0,6,7],["Pudge","N","PD+ED","Stars Output In Bombarding Increase",0,6,5],["Ame-no-Uzume","R","PD+ED","Damage Cause By Aerial Enimies Reduce",240,5,7],["Amun","R","EDB+ED","Attack On Normal Enemies",135,5,5],["Aphrodite","R","EDB+PD","Damage Against Strong Foes Inrease",145,6,6],["Beelphegor","R","EDB+ED","Damage Cause By Bosses Reduced",155,5,7],["Daedalus","R","PDB+EDB","Damage Against Bosses",190,5,7],["Darren","R","ED+PD","Wingun Crit Damage Reduction Increase",260,5,7],["Epona","R","EDB+ED","Damage Cause By Aerial + Players Reduce",156,6,7],["Evelyn","R","EDB+PD","Missile Crit Damage Reduction Increase",30,5,7],["Fiona","R","PDB+ED","Maingun Crit Rate Increase",105,4,7],["Gary","R","PDB+EDB","Wingun Crit Rate Increase",115,5,7],["Grace","R","PD+PDB","Missile Crit Rate Increase",180,5,7],["Guinvere","R","PDB+EDB","Maingun Attack Increase",210,5,7],["Gulveig","R","PDB+EDB","Damage Against Players",130,5,7],["Gunnlod","R","PDB+PD","Wingun Attack Increase",90,6,7],["Hebe","R","EDB+ED","Armor Hp Increase",10,6,7],["Hecate","R","PDB+PD","Damage Against Normal Enimies Increase",134,6,7],["Janus","R","PDB+ED","Damage Against Bosses",170,5,7],["Jason","R","PDB+EDB","Damage Against Aerial + Players Increases",120,7,10],["Jeanne D'Arc","R","ED+PD","Damage Cause By Players Reduce",137,5,7],["Kali","R","PDB+EDB","Damage Against Normal Enimies Increase",230,5,6],["Lora","R","EDB+ED","Maingun Crit Damage Reduction Increase",50,5,7],["Lucifer","R","EDB+ED","Missile Attack Increasre",100,6,7],["Minerva","R","PDB+ED","Damage Against Strong Foes Inrease",120,6,7],["Morgana","R","PDB+ED","Attack On Strong Foes Increase",50,6,7],["Nuada","R","EDB+PD","Attack On Bosses",420,5,7],["Paris","R","PD+EDB","Damage Cause By Strong Foes Reduce",300,5,5],["Tyche","R","PDB+PD","Damage Against Aerial Enimies Increase",260,5,7],["Valkyrie","R","PD+ED","Armor Hp Increase",117,7,8],["Vesta","R","PDB+PD","Stars Output In Bombarding Increase",240,5,4],["Vulcan","R","PD+ED","Damage Caused By Normal Enimies Reduced",190,5,5],["Aiden","SR","EDB+PDB","Maingun Crit Damage Increase",45,4,10],["Artemis","SR","PD+ED","Hit Rate Increase",30,5,10],["Athena","SR","EDB+ED","Crit Resistance Increase",50,3,7],["Bellona","SR","EDB+ED","Missile Attack Increasre",105,3,8],["Beryl","SR","EDB+PD","Maingun Crit Resistance Increase",40,4,8],["Brunhild","SR","PDB+ED","Maingun Base Attack Increase",140,4,7],["Cassius","SR","PDB+ED","Wingun Crit Resistance Increases",50,3,7],["Chloe","SR","ED+PD","Missile Crit Resistance Increase",95,3,8],["Clotho","SR","EDB+ED","Missile Base Attack+",0,5,8],["Damira","SR","EDB+ED","Wingun Crit Damage Increase",70,3,7],["Elise","SR","PDB+PD","Missile Crit Damage Increase",75,4,10],["Freya","SR","PD+PDB","Dodge Rate Increase",35,5,8],["Hanzo","SR","PDB+EDB","Crit Rate Increase",20,6,10],["Hel","SR","PDB+EDB","Damage Against Aerial + Players Increases",55,5,7],["Hephaestus","SR","PDB+EDB","Damage Against Players Increase",270,7,10],["Heracles","SR","PDB+EDB","Maingun Attack Increase",50,4,7],["Hestia","SR","PDB+ED","Crit Damage Increase",110,5,7],["Irene","SR","PDB+EDB","Maingun Damage Increase",20,4,8],["Lancelot","SR","EDB+PD","Crit Damage Reduction Increase",80,5,8],["Morrigan","SR","PDB+PD","Wingun Damage Increase",95,3,7],["Mwindo","SR","PD+ED","Damage Caused By Aerial + Players Reduce",115,4,7],["Nymph","SR","PD+ED","Damage Caused By Missile Reduced",25,5,8],["Oya","SR","ED+PDB","Armor Hp Increase",65,3,8],["Shango","SR","ED+PDB","Damage Caused By Maingun Reduced",10,4,9],["Siegfried","SR","EDB+PD","Wingun Base Attack Increase",65,4,9],["Sif","SR","EDB+PD","Damage Against Ground And See Enimies Increase",90,4,7],["Skuld","SR","PD+ED","Damage Caused By Players Reduced",360,6,10],["Spes","SR","PD+ED","Damage Caused By Ground And See Enimies Increase",20,4,7],["Susanoo","SR","PDB+PD","Armor Base Hp+",60,4,7],["Thetis","SR","EDB+PD","Damage Cause By Wingun Reduced",90,3,7],["Vesna","SR","PDB+PD","Wingun Attack Increase",10,5,7],["Vivian","SR","EDB+ED","Missile Damage Increase",30,4,9],["Lillian Ray","SR","PDB+EDB","Damage Against Aerial + Players Increases",10,2,5],["Viko Dream","SR","PD+ED","Damage Caused By Aerial + Players Reduce",0,2,6],["Dean Laser","SR","PDB+ED","Healing Enhancement",0,2,7],["Auraeon","SSR","PDB+PD","Armor Base Hp+",0,2,3],["Elandir","SSR","PDB+ED","Armor Base Hp+",0,2,6],["Leonalra","SSR","ED+EDB","Armor Base Hp+",0,2,7],["Saraphina","SSR","EDB+PD","Armor Base Hp+",0,0,0],["Rosalind","SSR","PDB+PD","Sentinel Enhancement",20,0,0]]; // [name,rarity,attr,skill,shards(Maverick),star(7=Awakened),upgrade]
+let PILOTS=[["Achilles","N","ED+PDB","Attack On Strong Foes Increase",0,6,5],["Ariadne","N","EDB+ED","Damage Against Players Increase",0,6,7],["Axel","N","ED+PD","Damage Cause By Ground And Sea Enemies Increase",0,6,7],["Balder","N","PDB+ED","Wingun Attack Increase",5,6,7],["CuChulainn","N","PD+PDB","Stars Output In Idle Rewards Increse",0,6,7],["Duibhne","N","PDB+EDB","Attack On Strong Foes Increase",5,6,5],["Eir","N","EDB+PDB","Damage Cause By Players Reduce",0,6,7],["Flora","N","PD+ED","Attack On Normal Enemies",5,6,4],["Halen","N","PD+PDB","Maingun Attack Increase",0,7,7],["Haley","N","PD+PDB","Armor Hp Increase",5,6,7],["Hayes","N","EDB+PD","Damage Against Ground And See Enimies Increase",50,6,6],["Indra","N","EDB+ED","Attack On Bosses",25,6,7],["Juliet","N","EDB+ED","Attack On Normal Enemies",0,6,4],["Kaguya","N","EDB+PD","Attack On Bosses",0,6,7],["Pandora","N","EDB+PD","Missile Attack Increasre",0,6,7],["Pudge","N","PD+ED","Stars Output In Bombarding Increase",0,6,5],["Ame-no-Uzume","R","PD+ED","Damage Cause By Aerial Enimies Reduce",240,5,7],["Amun","R","EDB+ED","Attack On Normal Enemies",135,5,5],["Aphrodite","R","EDB+PD","Damage Against Strong Foes Inrease",145,6,6],["Beelphegor","R","EDB+ED","Damage Cause By Bosses Reduced",155,5,7],["Daedalus","R","PDB+EDB","Damage Against Bosses",190,5,7],["Darren","R","ED+PD","Wingun Crit Damage Reduction Increase",260,5,7],["Epona","R","EDB+ED","Damage Cause By Aerial + Players Reduce",156,6,7],["Evelyn","R","EDB+PD","Missile Crit Damage Reduction Increase",30,5,7],["Fiona","R","PDB+ED","Maingun Crit Rate Increase",105,4,7],["Gary","R","PDB+EDB","Wingun Crit Rate Increase",115,5,7],["Grace","R","PD+PDB","Missile Crit Rate Increase",180,5,7],["Guinvere","R","PDB+EDB","Maingun Attack Increase",210,5,7],["Gulveig","R","PDB+EDB","Damage Against Players",130,5,7],["Gunnlod","R","PDB+PD","Wingun Attack Increase",90,6,7],["Hebe","R","EDB+ED","Armor Hp Increase",10,6,7],["Hecate","R","PDB+PD","Damage Against Normal Enimies Increase",134,6,7],["Janus","R","PDB+ED","Damage Against Bosses",170,5,7],["Jason","R","PDB+EDB","Damage Against Aerial + Players Increases",120,7,10],["Jeanne D'Arc","R","ED+PD","Damage Cause By Players Reduce",137,5,7],["Kali","R","PDB+EDB","Damage Against Normal Enimies Increase",230,5,6],["Lora","R","EDB+ED","Maingun Crit Damage Reduction Increase",50,5,7],["Lucifer","R","EDB+ED","Missile Attack Increasre",100,6,7],["Minerva","R","PDB+ED","Damage Against Strong Foes Inrease",120,6,7],["Morgana","R","PDB+ED","Attack On Strong Foes Increase",50,6,7],["Nuada","R","EDB+PD","Attack On Bosses",420,5,7],["Paris","R","PD+EDB","Damage Cause By Strong Foes Reduce",300,5,5],["Tyche","R","PDB+PD","Damage Against Aerial Enimies Increase",260,5,7],["Valkyrie","R","PD+ED","Armor Hp Increase",117,7,8],["Vesta","R","PDB+PD","Stars Output In Bombarding Increase",240,5,4],["Vulcan","R","PD+ED","Damage Caused By Normal Enimies Reduced",190,5,5],["Aiden","SR","EDB+PDB","Maingun Crit Damage Increase",45,4,10],["Artemis","SR","PD+ED","Hit Rate Increase",30,5,10],["Athena","SR","EDB+ED","Crit Resistance Increase",50,3,7],["Bellona","SR","EDB+ED","Missile Attack Increasre",105,3,8],["Beryl","SR","EDB+PD","Maingun Crit Resistance Increase",40,4,8],["Brunhild","SR","PDB+ED","Maingun Base Attack Increase",140,4,7],["Cassius","SR","PDB+ED","Wingun Crit Resistance Increases",50,3,7],["Chloe","SR","ED+PD","Missile Crit Resistance Increase",95,3,8],["Clotho","SR","EDB+ED","Missile Base Attack+",0,5,8],["Damira","SR","EDB+ED","Wingun Crit Damage Increase",70,3,7],["Elise","SR","PDB+PD","Missile Crit Damage Increase",75,4,10],["Freya","SR","PD+PDB","Dodge Rate Increase",35,5,8],["Hanzo","SR","PDB+EDB","Crit Rate Increase",20,6,10],["Hel","SR","PDB+EDB","Damage Against Aerial + Players Increases",55,5,7],["Hephaestus","SR","PDB+EDB","Damage Against Players Increase",270,7,10],["Heracles","SR","PDB+EDB","Maingun Attack Increase",50,4,7],["Hestia","SR","PDB+ED","Crit Damage Increase",110,5,7],["Irene","SR","PDB+EDB","Maingun Damage Increase",20,4,8],["Lancelot","SR","EDB+PD","Crit Damage Reduction Increase",80,5,8],["Morrigan","SR","PDB+PD","Wingun Damage Increase",95,3,7],["Mwindo","SR","PD+ED","Damage Caused By Aerial + Players Reduce",115,4,7],["Nymph","SR","PD+ED","Damage Caused By Missile Reduced",25,5,8],["Oya","SR","ED+PDB","Armor Hp Increase",65,3,8],["Shango","SR","ED+PDB","Damage Caused By Maingun Reduced",10,4,9],["Siegfried","SR","EDB+PD","Wingun Base Attack Increase",65,4,9],["Sif","SR","EDB+PD","Damage Against Ground And See Enimies Increase",90,4,7],["Skuld","SR","PD+ED","Damage Caused By Players Reduced",360,6,0],["Spes","SR","PD+ED","Damage Caused By Ground And See Enimies Increase",20,4,7],["Susanoo","SR","PDB+PD","Armor Base Hp+",60,4,7],["Thetis","SR","EDB+PD","Damage Cause By Wingun Reduced",90,3,7],["Vesna","SR","PDB+PD","Wingun Attack Increase",10,5,7],["Vivian","SR","EDB+ED","Missile Damage Increase",30,4,9],["Lillian Ray","SR","PDB+EDB","Damage Against Aerial + Players Increases",10,2,5],["Viko Dream","SR","PD+ED","Damage Caused By Aerial + Players Reduce",0,2,6],["Dean Laser","SR","PDB+ED","Healing Enhancement",0,2,7],["Auraeon","SSR","PDB+PD","Armor Base Hp+",0,2,3],["Elandir","SSR","PDB+ED","Armor Base Hp+",0,2,6],["Leonalra","SSR","ED+EDB","Armor Base Hp+",0,2,7],["Saraphina","SSR","EDB+PD","Armor Base Hp+",0,0,0],["Rosalind","SSR","PDB+PD","Sentinel Enhancement",20,0,0]]; // [name,rarity,attr,skill,shards(Maverick),star(7=Awakened),upgrade]
+const BUILTIN_PILOTS=PILOTS.slice();
+function syncCustomPilots(){
+  const extras=Array.isArray(S.customPilots)?S.customPilots:[];
+  const seen=new Set(BUILTIN_PILOTS.map(a=>String(a[0]).toLowerCase()));
+  const valid=extras.filter(a=>{
+    if(!Array.isArray(a)||a.length<7)return false;
+    const name=String(a[0]||'').trim(),rarity=String(a[1]||'');
+    if(!name||!['SSR','SR','R','N'].includes(rarity)||seen.has(name.toLowerCase()))return false;
+    seen.add(name.toLowerCase());
+    return true;
+  });
+  PILOTS=BUILTIN_PILOTS.concat(valid);
+}
+function getPilotCriteria(rarity){
+  const saved=S.pilotCriteriaOverrides&&S.pilotCriteriaOverrides[rarity];
+  return {
+    evo:saved&&saved.evo?saved.evo:EVO[rarity],
+    upg:saved&&Array.isArray(saved.upg)?saved.upg:UPG[rarity]
+  };
+}
+function pmsCriteriaEntries(step){
+  if(!step)return [];
+  if(Array.isArray(step))return Array.isArray(step[0])?step:[step];
+  return Object.entries(step);
+}
+function pmsCriteriaText(step){
+  return pmsCriteriaEntries(step).map(([k,v])=>k+'='+v).join(', ');
+}
+function parsePmsCriteriaText(text){
+  const raw=String(text||'').trim();
+  if(!raw)return null;
+  const allowed=new Set(['badges','shards','gold','purple','blue','gBasic','gStd','gAdv','gExp']);
+  const out={};
+  for(const part of raw.split(/[;,]/)){
+    const m=part.trim().match(/^([A-Za-z][A-Za-z0-9]*)\s*=\s*(\d+)$/);
+    if(!m||!allowed.has(m[1]))throw new Error('Invalid criteria item "'+part.trim()+'". Use resource=amount, for example badges=50, shards=75.');
+    const n=Number(m[2]);
+    if(!Number.isSafeInteger(n)||n<=0)throw new Error('Every criteria amount must be a positive whole number.');
+    out[m[1]]=n;
+  }
+  return out;
+}
+function pmsCriteriaEditorHtml(){
+  const rarity=pmsCriteriaRarity||'SSR',cfg=getPilotCriteria(rarity),evo=cfg.evo||{},steps=evo.steps||[],upg=cfg.upg||[];
+  const field=(label,key,value,placeholder)=>`<label class="pms-crit-row"><span>${label}</span><input type="text" data-pms-crit="${key}" value="${esc(pmsCriteriaText(value))}" placeholder="${placeholder||'leave blank if not used'}"></label>`;
+  const evoRows=Array.from({length:7},(_,i)=>field(i===6?'Awakening / 7th evolution':`Evolution to ${i+1}★`,'evo'+i,steps[i],'badges=50, shards=75'));
+  const upRows=Array.from({length:10},(_,i)=>field(`Upgrade to Lv ${i+1}`,'upg'+i,upg[i],'gAdv=100'));
+  return `<section class="pms-builder">
+    <details class="pms-admin">
+      <summary>＋ Add New Pilot</summary>
+      <div class="pms-admin-body">
+        <div class="pms-admin-grid">
+          <label>Pilot Name<input id="pmsNewName" maxlength="40" placeholder="Enter new pilot name"></label>
+          <label>Rarity<select id="pmsNewRarity">${['SSR','SR','R','N'].map(r=>`<option value="${r}">${r}</option>`).join('')}</select></label>
+          <label>Basic Attributes<input id="pmsNewAttr" maxlength="60" placeholder="e.g. PDB+ED"></label>
+          <label>Passive Skill<input id="pmsNewSkill" maxlength="140" placeholder="Enter passive skill"></label>
+          <label>Current Pilot Shards<input id="pmsNewShards" type="number" min="0" step="1" value="0"></label>
+          <label>Current Stars<select id="pmsNewStars">${[-1,0,1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===-1?'selected':''}>${v<0?'🔒 Locked':v===7?'🌟 Awakened':v+' ★'}</option>`).join('')}</select></label>
+          <label>Current Upgrade<select id="pmsNewUpgrade">${Array.from({length:11},(_,i)=>`<option value="${i}">Lv ${i}</option>`).join('')}</select></label>
+        </div>
+        <p class="pms-admin-note">The new pilot will automatically inherit the saved evolution and upgrade criteria for its rarity. It will appear in Pilot Focus and all rarity filters.</p>
+        <button type="button" class="btn-accent" id="pmsAddPilot">＋ Add Pilot to PMS</button>
+      </div>
+    </details>
+    <details class="pms-admin">
+      <summary>⚙ Manage Shared Evolution & Upgrade Criteria</summary>
+      <div class="pms-admin-body">
+        <label class="pms-crit-rarity">Edit criteria for rarity
+          <select id="pmsCriteriaRarity">${['SSR','SR','R','N'].map(r=>`<option value="${r}" ${r===rarity?'selected':''}>${r}</option>`).join('')}</select>
+        </label>
+        <p class="pms-admin-note">Save a rarity template once. It applies to every pilot of that rarity, including pilots you add later. Leave a stage blank when its cost is not known or not applicable. Resource format: badges=50, shards=75. Valid keys: badges, shards, gold, purple, blue, gBasic, gStd, gAdv, gExp.</p>
+        <div class="pms-criteria-editor">
+          <div class="pms-criteria-group"><h4>🔓 Unlock requirement</h4>${field('Unlock pilot','unlock',evo.unlock,'shards=50')}</div>
+          <div class="pms-criteria-group"><h4>⭐ Evolution requirements</h4>${evoRows.join('')}</div>
+          <div class="pms-criteria-group"><h4>⬆ Upgrade requirements</h4>${upRows.join('')}</div>
+        </div>
+        <div class="pms-admin-actions"><button type="button" class="btn-accent" id="pmsSaveCriteria">Save ${rarity} Criteria Template</button><button type="button" class="btn-secondary" id="pmsResetCriteria">Restore built-in ${rarity} criteria</button></div>
+      </div>
+    </details>
+  </section>`;
+}
+
 const GUIDE=[['gBasic','Basic'],['gStd','Standard'],['gAdv','Advanced'],['gExp','Expert']];
 const EVO={
- SR:{unlock:{shards:40},steps:[{badges:40},{badges:80},{badges:160,shards:60},{badges:300,shards:120},{badges:500,shards:180,purple:200},{badges:1200,shards:240,purple:400},{badges:1800,gold:800,purple:800,blue:1500}]},
- R:{unlock:{shards:30},steps:[{badges:30},{badges:60},{badges:120,shards:45},{badges:180,shards:90},{badges:300,shards:135,blue:200},{badges:900,shards:180,blue:400},{badges:1350,purple:900,blue:800}]}
+ SR:{unlock:{shards:40},steps:[{badges:40},{badges:80},{badges:160,shards:60},{badges:300,shards:120},{badges:500,shards:180,purple:200},{badges:1200,shards:240,purple:400},{badges:1800,gold:800,purple:800,blue:1200}]},
+ R:{unlock:{shards:30},steps:[{badges:30},{badges:60},{badges:120,shards:45},{badges:180,shards:90},{badges:300,shards:135,blue:200},{badges:900,shards:180,blue:400},{badges:1350,purple:900,blue:800}]},
+ SSR:{unlock:{shards:50},steps:[{badges:50},{badges:100},{badges:200,shards:75}]},
+ N:{steps:[{badges:20},{badges:40},{badges:80,shards:30},{badges:120,shards:60},{badges:200,shards:90},{badges:600,shards:120}]}
 };
 const UPG={
  SR:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gAdv',200],['gExp',100],['gExp',125],['gExp',150]],
- R:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gAdv',200],['gExp',100],['gExp',125],['gExp',150]]
+ R:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gAdv',200],['gExp',100],['gExp',125],['gExp',150]],
+ SSR:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gAdv',200],['gExp',100]],
+ N:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gExp',50],['gExp',100],['gExp',125],['gExp',150]]
 };
 const RESN={badges:'Pilot Badges',gold:'Golden Pieces',purple:'Purple Pieces',blue:'Blue Pieces',shards:'Pilot Shards',gBasic:'Basic Guides',gStd:'Standard Guides',gAdv:'Advanced Guides',gExp:'Expert Guides'};
-let pmsSkill='',pmsShowAll=false,pmsPid='',pmsFil='ALL',pmsSort='evo',pmsQ='';
+let pmsPid='',pmsSel='',pmsFil='ALL',pmsSort='evo',pmsQ='',pmsCriteriaRarity='SSR';
+let pmsInvHidden=false;
+try{pmsInvHidden=localStorage.getItem(KEY+'_pmsInvHidden')==='1'}catch(e){}
+let pmsShardListOpen=true;
+try{const q=localStorage.getItem(KEY+'_pmsShardListOpen');if(q!==null)pmsShardListOpen=q==='1'}catch(e){}
 const nz=v=>(+v||0);
 function getPms(pid){
   let m=S.pms[pid];
   if(!m){
-    m=S.pms[pid]={inv:{badges:0,gold:0,purple:0,blue:0,gBasic:0,gStd:0,gAdv:0,gExp:0},focus:'',p:{}};
+    m=S.pms[pid]={inv:{badges:0,gold:0,purple:0,blue:0,gBasic:0,gStd:0,gAdv:0,gExp:0,srChest:0,selSR:0,selR:0,selN:0},p:{}};
     const pl=P(pid);
-    if(pl&&/maverick/i.test(pl.name)){seedMaverick(m);m._seeded=true}
+    if(pl&&/maverick/i.test(pl.name))PILOTS.forEach(a=>{m.p[a[0]]={s:a[4],st:a[1]==='SSR'?-1:a[5],up:a[6]}});
   }
   if(!m.inv)m.inv={};
-  Object.keys({badges:1,gold:1,purple:1,blue:1,gBasic:1,gStd:1,gAdv:1,gExp:1}).forEach(k=>{if(m.inv[k]==null)m.inv[k]=0});
-  [['selSR','gold'],['selR','purple'],['selN','blue']].forEach(([o,n])=>{if(m.inv[o]!=null){m.inv[n]=Math.max(nz(m.inv[n]),nz(m.inv[o]));delete m.inv[o]}});
-  if(m.focus==null)m.focus='';
+  Object.keys({badges:1,gold:1,purple:1,blue:1,gBasic:1,gStd:1,gAdv:1,gExp:1,srChest:1,selSR:1,selR:1,selN:1}).forEach(k=>{if(m.inv[k]==null)m.inv[k]=0});
   if(!m.p)m.p={};
-  if(!m._seeded){m._seeded=true;const pl=P(pid);
-    if(pl&&/^\s*maverick\s*$/i.test(pl.name)&&PILOTS.reduce((t,a)=>{const x=m.p[a[0]]||{};return t+nz(x.s)+nz(x.st)+nz(x.up)},0)===0)seedMaverick(m)}
   return m;
 }
-function seedMaverick(m){PILOTS.forEach(a=>{m.p[a[0]]={s:a[4],st:a[5],up:a[6]}})}
-function restoreMaverick(){
-  const m=getPms(pmsPid);
-  if(!confirm('Restore the original Maverick pilot data (shards, stars, upgrade levels for all pilots) for this player? Current pilot shards/stars/levels will be overwritten. Empty inventory boxes will be filled with the counts from your Skuld screenshot (946 badges, 665 golden, 800 purple, 113 blue).'))return;
-  seedMaverick(m);
-  [['badges',946],['gold',665],['purple',800],['blue',113]].forEach(([k,v])=>{if(!nz(m.inv[k]))m.inv[k]=v});
-  m._seeded=true;save();render();
+function pst(m,a){
+  if(!m.p[a[0]])m.p[a[0]]={s:0,st:a[1]==='SSR'?-1:0,up:0};
+  const s=m.p[a[0]];
+  if(s.s==null)s.s=0;
+  if(s.st==null)s.st=a[1]==='SSR'?-1:0;
+  if(s.up==null)s.up=0;
+  return s;
 }
-function pst(m,a){return m.p[a[0]]||(m.p[a[0]]={s:0,st:0,up:0})}
-function evoNeed(a,st){ // returns [[res,need]] or null (maxed / no data)
-  const E=EVO[a[1]];if(!E||st>=7)return null;
-  const o=st<0?E.unlock:E.steps[st];return Object.entries(o);
+function evoNeed(a,st){ // returns [[res,need]] or null when criteria are not supplied / status is maxed
+  const E=getPilotCriteria(a[1]).evo;if(!E||st>=7)return null;
+  if(st<0){return E.unlock?Object.entries(E.unlock):null;}
+  const o=E.steps&&E.steps[st];return o?Object.entries(o):null;
 }
-function upNeed(a,up){const U=UPG[a[1]];if(!U||up>=10)return null;return [U[up]]}
-function resHave(m,s,k){return k==='shards'?nz(s.s):nz(m.inv[k])}
-function prog(m,s,need){
+function upNeed(a,up){
+  const U=getPilotCriteria(a[1]).upg;if(!U||up>=10||!U[up])return null;
+  const step=U[up];return Array.isArray(step)?(Array.isArray(step[0])?step:[step]):Object.entries(step);
+}
+function resHave(m,s,k,rarity){
+  if(k!=='shards')return nz(m.inv[k]);
+  const own=nz(s.s);
+  if(rarity==='SR')return own+nz(m.inv.selSR)+(nz(m.inv.srChest)*5);
+  if(rarity==='R'||rarity==='N')return own+nz(m.inv['sel'+rarity]);
+  return own;
+}
+function prog(m,s,need,rarity){
   if(!need||!need.length)return null;
   let sum=0,ok=true;
-  need.forEach(([k,n])=>{const h=resHave(m,s,k);sum+=Math.min(1,h/n);if(h<n)ok=false});
+  need.forEach(([k,n])=>{const h=resHave(m,s,k,rarity);sum+=Math.min(1,h/n);if(h<n)ok=false});
   return {pct:sum/need.length,ok};
 }
 function pbar(p,label,cls){
@@ -1065,123 +1283,165 @@ function pbar(p,label,cls){
 }
 function starTxt(st){return st>=7?'🌟 Awakened':st<0?'🔒 Locked':'★'.repeat(st)+'☆'.repeat(6-st)}
 function pmsRows(m){
-  return PILOTS.map(a=>{const s=pst(m,a);return {a,s,evo:prog(m,s,evoNeed(a,s.st)),upg:prog(m,s,upNeed(a,s.up))}});
+  return PILOTS.map(a=>{const s=pst(m,a);return {a,s,evo:prog(m,s,evoNeed(a,s.st),a[1]),upg:prog(m,s,upNeed(a,s.up),a[1])}});
 }
 function pmsTop(m){
   const rows=pmsRows(m);
   const mk=(key,title,cls)=>{
-    const l=rows.filter(r=>r[key]&&r[key].pct>0).sort((x,y)=>(y[key].ok-x[key].ok)||(y[key].pct-x[key].pct)).slice(0,5);
-    return `<div class="icard" style="--bc:${key==='evo'?'#38bdf8':'#f472b6'}"><h4>${title}</h4>${l.length?l.map(r=>`<button class="r-${r.a[1]}" data-pmssel="${esc(r.a[0])}" style="border-color:var(--bc)"><b>${esc(r.a[0])}</b> <span class="rar">${r.a[1]}</span> <small style="display:inline">${key==='evo'?starTxt(r.s.st)+' → next':'Lv '+r.s.up+' → '+(r.s.up+1)}</small>${pbar(r[key],'',cls)}${chips(m,r.s,key==='evo'?evoNeed(r.a,r.s.st):upNeed(r.a,r.s.up))}</button>`).join(''):'<small>No data yet</small>'}</div>`};
-  return `<div class="top5">${mk('evo','⭐ Closest to EVOLVE','')}${mk('upg','⬆ Closest to UPGRADE','up')}</div>`;
+    const l=rows.filter(r=>r[key]).sort((x,y)=>(y[key].ok-x[key].ok)||(y[key].pct-x[key].pct)).slice(0,5);
+    return `<div class="icard" style="--bc:${key==='evo'?'#38bdf8':'#f472b6'}"><h4>${title}</h4>${l.length?l.map(r=>`<button class="r-${r.a[1]}" data-pmssel="${esc(r.a[0])}" style="border-color:var(--bc)"><b>${esc(r.a[0])}</b> <span class="rar">${r.a[1]}</span> <small style="display:inline">${key==='evo'?(r.s.st<0?'🔒 Locked → Unlock':starTxt(r.s.st)+' → next'):'Lv '+r.s.up+' → '+(r.s.up+1)}</small>${pbar(r[key],'',cls)}</button>`).join(''):'<small>No data</small>'}</div>`};
+  return `<div class="top5">${mk('evo','⭐ Closest to EVOLVE / UNLOCK','')}${mk('upg','⬆ Closest to UPGRADE','up')}</div>`;
 }
-const RIC={badges:'🎖',shards:'🧩',gold:'🟡',purple:'🟣',blue:'🔵',gBasic:'📗',gStd:'📘',gAdv:'📙',gExp:'📕'};
-const selKey=a=>a[1]==='SR'?'gold':a[1]==='R'?'purple':a[1]==='N'?'blue':'';
-function stateTxt(kind,a,s){
-  if(kind==='evo'){if(!EVO[a[1]])return 'no data';if(s.st>=7)return '✔ MAX'}
-  else{if(!UPG[a[1]])return 'no data';if(s.up>=10)return '✔ MAX'}
-  return '';
+function needList(m,s,need,rarity){
+  if(!need)return '<small>Nothing further to spend (maxed, or no cost data for this rarity).</small>';
+  return need.map(([k,n])=>{const h=resHave(m,s,k,rarity),label=(k==='shards'&&rarity==='SR')?'Pilot Shards (owned + SR selectable)':RESN[k];return `<div class="need"><span>${label}</span><b class="${h>=n?'ok':'no'}">${h.toLocaleString()} / ${n.toLocaleString()}</b></div>`+pbar({pct:Math.min(1,h/n),ok:h>=n},'')}).join('');
 }
-function needList(m,s,need,state){
-  if(!need)return '<small>'+(state==='✔ MAX'?'✔ Fully maxed':'No cost data for this rarity.')+'</small>';
-  return need.map(([k,n])=>{const h=resHave(m,s,k);return `<div class="need"><span>${RIC[k]||''} ${RESN[k]}</span><b class="${h>=n?'ok':'no'}">${h.toLocaleString()} / ${n.toLocaleString()}</b></div>`+pbar({pct:Math.min(1,h/n),ok:h>=n},'')}).join('');
+function pmsFocusOptions(){
+  return ['SSR','SR','R','N'].map(rarity=>{
+    const list=PILOTS.filter(a=>a[1]===rarity).sort((a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base'}));
+    return `<optgroup label="${rarity} · ${list.length} pilots">${list.map(a=>`<option value="${esc(a[0])}" ${a[0]===pmsSel?'selected':''}>${esc(a[0])}</option>`).join('')}</optgroup>`;
+  }).join('');
 }
-function chips(m,s,need){
-  if(!need)return '';
-  return '<div class="rqs">'+need.map(([k,n])=>{const h=resHave(m,s,k);return `<span class="rq ${h>=n?'ok':'no'}">${RIC[k]||''} ${h.toLocaleString()}/${n.toLocaleString()}</span>`}).join('')+'</div>';
+function pmsMissingCriteria(a,s,kind){
+  if(kind==='evo'){
+    if(a[1]==='SSR'&&s.st>=3&&s.st<7)return `Next SSR evolution to ${s.st+1}★ is not configured yet. The 4★ requirement was not supplied.`;
+    if(a[1]==='N'&&s.st>=6&&s.st<7)return 'N Pilot Awakening requirement was not supplied yet.';
+    if(s.st>=7)return 'This pilot is already awakened.';
+    if(s.st<0)return 'Unlock criteria have not been configured for this rarity. Add them in Manage Shared Criteria.';
+    return 'Evolution criteria are not configured for this stage. Add them in Manage Shared Criteria.';
+  }
+  if(a[1]==='SSR'&&s.up>=8&&s.up<10)return `SSR Upgrade ${s.up+1} requirement was not supplied yet.`;
+  if(s.up>=10)return 'This pilot is already at Upgrade 10.';
+  return 'Upgrade criteria are not configured for this level. Add them in Manage Shared Criteria.';
 }
-function cardBars(m,a,s){
-  const en=evoNeed(a,s.st),un=upNeed(a,s.up),se=stateTxt('evo',a,s),su=stateTxt('upg',a,s);
-  return pbar(prog(m,s,en),'Evolve'+(se?' '+se:''),'')+chips(m,s,en)+pbar(prog(m,s,un),'Upgrade'+(su?' '+su:''),'up')+chips(m,s,un);
-}
-function pmsFocusLive(m){
-  const a=PILOTS.find(x=>x[0]===m.focus);if(!a)return '';
-  const s=pst(m,a),en=evoNeed(a,s.st),un=upNeed(a,s.up),ep=prog(m,s,en),up=prog(m,s,un);
-  const evoLbl=en?(s.st<0?'Unlock':s.st>=6?'Awaken':'Evolve to '+(s.st+1)+' ★'):'';
-  const sk=selKey(a),sel=sk?nz(m.inv[sk]):0,sn={gold:'Golden pieces',purple:'Purple pieces',blue:'Blue pieces'}[sk];
-  return `<div class="cols" style="margin-top:12px">
-    <div><b>⭐ Evolve${en?' – next: '+evoLbl:''}</b><div style="margin:4px 0">${starTxt(s.st)}</div>${needList(m,s,en,stateTxt('evo',a,s))}
-      ${en?`<div style="margin-top:8px"><button class="btn-accent" data-pmsdo="evo" ${ep&&ep.ok?'':'disabled'}>${evoLbl} now</button></div>`:''}</div>
-    <div><b>⬆ Upgrade${un?' – next: Lv '+(s.up+1):''}</b><div style="margin:4px 0">Level ${s.up} / 10</div>${needList(m,s,un,stateTxt('upg',a,s))}
-      ${un?`<div style="margin-top:8px"><button class="btn-accent" data-pmsdo="upg" ${up&&up.ok?'':'disabled'}>Upgrade to Lv ${s.up+1} now</button></div>`:''}</div>
-   </div>
-   ${sk?`<div style="margin-top:10px"><small>${sn} in stock: <b>${sel}</b></small> <button data-pmsuse="1" ${sel>0?'':'disabled'}>Convert → ${esc(a[0])} shards</button> <input id="pmsUseQty" data-num="1" type="text" inputmode="decimal" placeholder="qty" style="width:70px"></div>`:''}`;
-}
-function pmsFocusBox(m){
-  const a=PILOTS.find(x=>x[0]===m.focus);
-  const opts=['SSR','SR','R','N'].map(r=>`<optgroup label="${r}">${PILOTS.filter(x=>x[1]===r).map(x=>`<option value="${esc(x[0])}" ${x[0]===m.focus?'selected':''}>${esc(x[0])}</option>`).join('')}</optgroup>`).join('');
-  const sel=`<select id="pmsFocusSel" style="width:auto;min-width:150px"><option value="">— choose pilot —</option>${opts}</select>`;
-  if(!a)return `<div id="pmsFocus" class="pdet" style="--bc:#38bdf8"><b>🎯 Focus Pilot</b> ${sel}<br><small style="color:var(--muted)">Pick a pilot (or tap any pilot card below) to watch his Evolve and Upgrade live.</small></div>`;
-  const s=pst(m,a),en=evoNeed(a,s.st),un=upNeed(a,s.up);
+function pmsDetail(m){
+  const a=PILOTS.find(x=>x[0]===pmsSel);
+  if(!a)return '<div id="pmsDet" class="pms-focus-empty">Choose a pilot from the category-wise list to view its Stars, Upgrade level, attributes, passive skill and resource requirements.</div>';
+  const s=pst(m,a),en=evoNeed(a,s.st),un=upNeed(a,s.up),ep=prog(m,s,en,a[1]),up=prog(m,s,un,a[1]);
+  const sel=a[1]==='SR'?(nz(m.inv.selSR)+nz(m.inv.srChest)*5):nz(m.inv['sel'+a[1]]);
   const stOpts=[-1,0,1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===s.st?'selected':''}>${v<0?'🔒 Locked':v>=7?'🌟 Awakened':v+' ★'}</option>`).join('');
   const lvOpts=[0,1,2,3,4,5,6,7,8,9,10].map(v=>`<option value="${v}" ${v===s.up?'selected':''}>Lv ${v}</option>`).join('');
-  const keys=[];[...(en||[]),...(un||[])].forEach(([k])=>{if(!keys.includes(k))keys.push(k)});
-  const inputs=keys.map(k=>`<div class="irow"><span>${RIC[k]||''} ${RESN[k]}</span><input data-pms="${k==='shards'?'sh|'+esc(a[0]):'inv|'+k}" data-num="1" type="text" inputmode="decimal" value="${val(k==='shards'?(s.s||''):(m.inv[k]||''))}" placeholder="0"></div>`).join('');
-  return `<div id="pmsFocus" class="pdet r-${a[1]}"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b style="font-size:13px;color:var(--muted)">🎯 FOCUS PILOT</b><br><b style="font-size:18px">${esc(a[0])}</b> <span class="rar" style="background:var(--bc)">${a[1]}</span><br><small style="color:var(--muted)">${esc(a[2])} · ${esc(a[3])}</small></div>
-   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${sel}<select data-pmsst="${esc(a[0])}">${stOpts}</select><select data-pmslv="${esc(a[0])}">${lvOpts}</select><button data-pmsclose="1">✕</button></div></div>
-   ${inputs?`<div class="fstock">${inputs}</div>`:''}
-   <div id="fLive">${pmsFocusLive(m)}</div></div>`;
+  const evoLbl=en?(s.st<0?'Unlock':s.st>=6?'Awakening':'Evolve to '+(s.st+1)+' ★'):'';
+  const evoBody=en?`${needList(m,s,en,a[1])}${ep&&ep.ok?`<div style="margin-top:8px"><button class="btn-accent" data-pmsdo="evo">${evoLbl} now</button></div>`:''}`:`<div class="pms-criteria-pending">${esc(pmsMissingCriteria(a,s,'evo'))}</div>`;
+  const upBody=un?`${needList(m,s,un,a[1])}${up&&up.ok?`<div style="margin-top:8px"><button class="btn-accent" data-pmsdo="upg">Upgrade to Lv ${s.up+1} now</button></div>`:''}`:`<div class="pms-criteria-pending">${esc(pmsMissingCriteria(a,s,'upg'))}</div>`;
+  return `<div id="pmsDet" class="pdet r-${a[1]}">
+    <div class="pms-focus-headrow">
+      <div><b style="font-size:19px">${esc(a[0])}</b> <span class="rar" style="background:var(--bc)">${a[1]}</span>
+        <div class="pms-pilot-meta"><span class="pms-attr-chip"><b>Basic Attributes · ${esc(a[2])}</b></span><span class="pms-skill-chip"><b>Passive Skill · ${esc(a[3])}</b></span></div>
+      </div>
+      <div class="pms-status-controls">
+        <label>Stars<select data-pmsst="${esc(a[0])}">${stOpts}</select></label>
+        <label>Upgrade<select data-pmslv="${esc(a[0])}">${lvOpts}</select></label>
+         <label class="pms-focus-shards-label">💎 Pilot Shards
+           <input id="pmsFocusShards" data-pms="sh|${esc(a[0])}" data-num="1" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${nz(s.s)}" aria-label="${esc(a[0])} pilot shards">
+         </label>
+        <button data-pmsclose="1">✕ Clear focus</button>
+      </div>
+    </div>
+    <div class="pms-current-status"><span>⭐ Current Stars: ${starTxt(s.st)}</span><span>⬆ Current Upgrade: Lv ${s.up}/10</span><span>💎 Pilot Shards: ${nz(s.s)}</span></div>
+    ${a[1]==='SSR'&&s.st===0?`<div class="pms-criteria-pending" style="margin-top:8px">SSR unlock reminder: this record is currently set to 0★ (already unlocked). If this pilot is still locked, change Stars to 🔒 Locked. The unlock requirement is 50 shards of this specific pilot.</div>`:''}
+    <div class="cols" style="margin-top:10px">
+      <div><b>⭐ Evolve${en?' – next: '+evoLbl:''}</b><div style="margin:4px 0">${starTxt(s.st)}</div>${evoBody}</div>
+      <div><b>⬆ Upgrade${un?' – next: Lv '+(s.up+1):''}</b><div style="margin:4px 0">Level ${s.up} / 10</div>${upBody}</div>
+    </div>
+    ${a[1]==='SR'?`<div class="pms-sr-selectable" style="margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)"><b>🧩 SR Selectable Shards</b><div style="margin:4px 0 8px"><small>Available: <b>${sel}</b> shards · ${nz(m.inv.selSR)} loose + ${nz(m.inv.srChest)} chests × 5</small></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="pmsUseQty" data-num="1" type="text" inputmode="decimal" placeholder="shards to use" style="width:120px"><button data-pmsuse="1" ${sel>0?'':'disabled'}>Use SR shards → ${esc(a[0])}</button></div><small>Each chest supplies 5 shards. The calculator automatically includes unopened chests in SR evolve readiness.</small></div>`:''}
+   </div>`;
+}
+/* B15: one alphabetical shard inventory for every rarity, including custom pilots. */
+function pmsShardListHtml(m){
+  const sorted=PILOTS.slice().sort((a,b)=>a[0].localeCompare(b[0],undefined,{sensitivity:'base'}));
+  return `<section class="pms-shard-inventory" aria-label="Alphabetical pilot shard inventory">
+    <details id="pmsShardList" ${pmsShardListOpen?'open':''}>
+      <summary><span>🧬 All Pilots · Shard Inventory <span class="pms-shard-count">${sorted.length}</span></span><span class="pms-shard-hint">Tap to show / hide</span></summary>
+      <div class="pms-shard-content">
+        <p class="pms-shard-note">A–Z across SSR, SR, R and N. Shard quantities here and in Pilot Focus are the same saved value. Press Enter to move down to the next pilot.</p>
+        <input id="pmsQ" type="text" placeholder="Search any pilot..." value="${esc(pmsQ)}" aria-label="Search pilots by name" autocomplete="off">
+        <div class="pms-shard-rows">${sorted.map(a=>{
+          const state=pst(m,a);
+          return `<div class="pms-shard-row" data-nm="${esc(a[0].toLowerCase())}">
+            <button type="button" class="pms-shard-jump" data-pmssel="${esc(a[0])}" title="Open ${esc(a[0])} in Pilot Focus">${esc(a[0])}</button>
+            <span class="pms-shard-rarity r-${a[1]}">${a[1]}</span>
+            <input data-pms="sh|${esc(a[0])}" data-num="1" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" aria-label="${esc(a[0])} shard quantity" value="${nz(state.s)}">
+          </div>`;
+        }).join('')}</div>
+      </div>
+    </details>
+  </section>`;
 }
 function vPms(){
+  syncCustomPilots();
   if(!S.players.some(p=>p.id===pmsPid))pmsPid=(S.players[0]||{}).id||'';
   const p=P(pmsPid);if(!p)return '<div class="calc">Add a player first.</div>';
   const m=getPms(pmsPid),I=(k,l)=>`<div class="irow"><span>${l}</span><input data-pms="inv|${k}" data-num="1" type="text" inputmode="decimal" value="${val(m.inv[k]||'')}" placeholder="0"></div>`;
-  let h=`<div class="calc"><b>Player:</b> <select id="pmsPlayer" style="min-width:170px">${S.players.map((q,i)=>`<option value="${q.id}" ${q.id===pmsPid?'selected':''}>#${i+1} ${esc(q.name)}</option>`).join('')}</select>
-   <span style="color:var(--muted);font-size:12.5px">Pilot shards & inventory below belong to this player only.</span> <button data-pmsrestore="1" title="Re-load the original Maverick pilot data">↺ Restore Maverick data</button>
-   <button class="btn-accent" data-pmsxl="1" title="Upload an Excel (.xlsx) or CSV pilot sheet for this player">📥 Upload pilot Excel</button>
-   <button data-pmscsv="1" title="Download this player's pilot sheet as CSV (same columns, can be edited and uploaded back)">⬇ Pilot sheet</button>
-   <input type="file" id="pmsXlsx" accept=".xlsx,.csv" hidden></div>
-   <div id="pmsFocusWrap">${pmsFocusBox(m)}</div>
-   <div class="pms-inv">
-    <div class="icard" style="--bc:#facc15"><h4>🎖 Pilot Badges</h4>${I('badges','Badges')}</div>
-    <div class="icard" style="--bc:#c084fc"><h4>💎 Pieces</h4>${I('gold','🟡 Golden (SR selectable)')}${I('purple','🟣 Purple (R selectable)')}${I('blue','🔵 Blue (N selectable)')}</div>
+  let h=`<div class="calc pms-player-filter"><b>Player Filter:</b> <select id="pmsPlayer" style="min-width:170px">${S.players.map((q,i)=>`<option value="${q.id}" ${q.id===pmsPid?'selected':''}>#${i+1} ${esc(q.name)}</option>`).join('')}</select><span style="color:var(--muted);font-size:12.5px">Pilot status and inventory below belong to this player.</span></div>
+   ${pmsCriteriaEditorHtml()}
+   <section class="pms-focus-shell">
+     <div class="pms-focus-heading"><strong>🎯 Pilot Focus</strong><select id="pmsFocus" aria-label="Select pilot by rarity and alphabetical name"><option value="">Select a pilot · SSR → SR → R → N</option>${pmsFocusOptions()}</select></div>
+     <div id="pmsDetBox">${pmsDetail(m)}</div>
+   </section>
+   <div class="pms-inv-toolbar"><strong>📦 Player Resource Inventory</strong><button type="button" data-pms-inv-toggle="1" aria-expanded="${!pmsInvHidden}">${pmsInvHidden?'＋ Show inventory boxes':'－ Hide inventory boxes'}</button></div>
+   <div class="pms-inv" ${pmsInvHidden?'hidden':''}>
+    <div class="icard" style="--bc:#facc15"><h4>🎖 Pilot Badges & SR Selectable</h4>${I('badges','Pilot Badges')}${I('srChest','SR Selectable Shard Chests (5 shards each)')}</div>
+    <div class="icard" style="--bc:#c084fc"><h4>💎 Pieces</h4>${I('gold','🟡 Golden')}${I('purple','🟣 Purple')}${I('blue','🔵 Blue')}</div>
     <div class="icard" style="--bc:#4ade80"><h4>📘 Training Guides</h4>${GUIDE.map(g=>I(g[0],g[1])).join('')}</div>
    </div>
    <div id="pmsTopBox">${pmsTop(m)}</div>`;
-  const skills=[...new Set(PILOTS.map(a=>a[3]))].sort(),cnt={};
-  PILOTS.forEach(a=>{cnt[a[3]]=(cnt[a[3]]||0)+1});
-  h+=`<div class="calc"><b>✨ Passive skill:</b> <select id="pmsSkillSel" style="min-width:240px;max-width:100%;width:auto"><option value="">— choose a passive skill —</option>${skills.map(k=>`<option value="${esc(k)}" ${k===pmsSkill?'selected':''}>${esc(k)} (${cnt[k]})</option>`).join('')}</select></div>`;
-  if(pmsSkill){
-    const rr=pmsRows(m).filter(r=>r.a[3]===pmsSkill).sort((x,y)=>((y.upg?y.upg.pct+(y.upg.ok?1:0):-1)-(x.upg?x.upg.pct+(x.upg.ok?1:0):-1)));
-    h+=`<p class="hint" style="display:block">Pilots with <b>${esc(pmsSkill)}</b> (nearest upgrade first). Tap a pilot to open him in Focus Pilot.</p><div class="pgrid2">${rr.map(r=>pcardHtml(m,r)).join('')}</div>`;
-  }
-  if(!pmsShowAll)return h+'<p><button data-pmsall="1">📋 Show all pilots</button> <small style="color:var(--muted)">All other pilots stay hidden; only the 5 closest to evolve / upgrade are shown above.</small></p>';
-  h+='<p><button data-pmsall="1">🙈 Hide all pilots</button></p><div id="pmsAll">';
-  const fl=['ALL','SSR','SR','R','N'];
-  h+=`<div class="calc"><span class="pills">${fl.map(f=>`<button data-pmsfil="${f}" class="${f===pmsFil?'on':''}">${f==='ALL'?'All 86':f}</button>`).join('')}</span>
-   <select id="pmsSort"><option value="evo" ${pmsSort==='evo'?'selected':''}>Sort: nearest evolve</option><option value="upg" ${pmsSort==='upg'?'selected':''}>Sort: nearest upgrade</option><option value="name" ${pmsSort==='name'?'selected':''}>Sort: name</option><option value="sh" ${pmsSort==='sh'?'selected':''}>Sort: most shards</option></select>
-   <input id="pmsQ" type="text" placeholder="Search pilot…" value="${esc(pmsQ)}" style="width:150px"></div>`;
-  let rows=pmsRows(m).filter(r=>pmsFil==='ALL'||r.a[1]===pmsFil);
-  const sc=r=>pmsSort==='evo'?(r.evo?r.evo.pct+(r.evo.ok?1:0):-1):pmsSort==='upg'?(r.upg?r.upg.pct+(r.upg.ok?1:0):-1):pmsSort==='sh'?nz(r.s.s):0;
-  if(pmsSort==='name')rows.sort((x,y)=>x.a[0].localeCompare(y.a[0]));else rows.sort((x,y)=>sc(y)-sc(x));
-  h+=`<div class="pgrid2">`+rows.map(r=>pcardHtml(m,r)).join('')+`</div></div>`;
+  h+=pmsShardListHtml(m);
+
   return h;
 }
-function pcardHtml(m,r){
-  const a=r.a,s=r.s;
-  return `<div class="pcard r-${a[1]} ${a[0]===m.focus?'sel':''}" data-nm="${esc(a[0].toLowerCase())}" data-key="${esc(a[0])}"><button class="pname" data-pmssel="${esc(a[0])}">${esc(a[0])}<span class="rar">${a[1]}</span> <span style="float:right;font-weight:600;font-size:11px">${esc(a[2])}</span></button>
-    <small>${esc(a[3])}</small><small>${starTxt(s.st)} · Lv ${s.up}/10</small>
-    <div class="pshr">Shards <input data-pms="sh|${esc(a[0])}" data-num="1" type="text" inputmode="decimal" value="${val(s.s||'')}" placeholder="0"></div>
-    <div class="pbars">${cardBars(m,a,s)}</div></div>`;
+function pmsApplyQ(){
+  const q=pmsQ.trim().toLowerCase();
+  document.querySelectorAll('.pms-shard-row').forEach(r=>{r.hidden=!!q&&!r.dataset.nm.includes(q)});
 }
-function pmsApplyQ(){const q=pmsQ.trim().toLowerCase();document.querySelectorAll('#pmsAll .pcard').forEach(c=>{c.style.display=!q||c.dataset.nm.includes(q)?'':'none'})}
 function pmsRefresh(){
-  const m=getPms(pmsPid),t=document.getElementById('pmsTopBox'),l=document.getElementById('fLive');
-  if(t)t.innerHTML=pmsTop(m);if(l)l.innerHTML=pmsFocusLive(m);
-  document.querySelectorAll('.pcard').forEach(c=>{const a=PILOTS.find(x=>x[0]===c.dataset.key),s=pst(m,a),b=c.querySelector('.pbars');if(b)b.innerHTML=cardBars(m,a,s)});
-  document.querySelectorAll('#view [data-pms]').forEach(i=>{
-    if(i===document.activeElement)return;
-    const [g,k]=i.dataset.pms.split('|');let v=0;
-    if(g==='inv')v=m.inv[k];else{const a=PILOTS.find(x=>x[0]===k);if(a)v=pst(m,a).s}
-    i.value=v?v:'';
+  const m=getPms(pmsPid),t=document.getElementById('pmsTopBox'),d=document.getElementById('pmsDetBox');
+  if(t)t.innerHTML=pmsTop(m);
+  if(d){
+    const existing=d.querySelector('#pmsDet');
+    if(existing&&existing.classList.contains('pdet')){
+      const replacement=document.createElement('div');
+      replacement.innerHTML=pmsDetail(m);
+      const updated=replacement.querySelector('#pmsDet');
+      // Calculated requirements change immediately, but active controls stay mounted:
+      for(const selector of ['.pms-current-status','.cols','.pms-sr-selectable']){
+        const old=existing.querySelector(selector),fresh=updated&&updated.querySelector(selector);
+        if(old&&fresh&&!(old.contains(document.activeElement)))old.replaceWith(fresh);
+      }
+    }
+  }
+  // Both data entry points are projections of getPms(pmsPid).p[pilot].s.
+  // Do not rewrite the active element or lose its text selection / mobile keyboard.
+  const active=document.activeElement;
+  document.querySelectorAll('#view input[data-pms^="sh|"]').forEach(input=>{
+    if(input===active)return;
+    const name=input.dataset.pms.slice(3),a=PILOTS.find(p=>p[0]===name);
+    if(a){const amount=String(nz(pst(m,a).s));if(input.value!==amount)input.value=amount}
   });
 }
+function spendPilotShards(m,s,a,amount){
+  let left=amount;
+  const own=Math.min(left,nz(s.s));s.s=nz(s.s)-own;left-=own;
+  if(left<=0)return;
+  const key='sel'+a[1];
+  const loose=Math.min(left,nz(m.inv[key]));m.inv[key]=nz(m.inv[key])-loose;left-=loose;
+  if(left<=0)return;
+  if(a[1]==='SR'){
+    const chestCount=Math.ceil(left/5);
+    if(chestCount>nz(m.inv.srChest))throw new Error('SR selectable chests changed while spending');
+    m.inv.srChest=nz(m.inv.srChest)-chestCount;
+    m.inv.selSR=nz(m.inv.selSR)+(chestCount*5-left);
+    left=0;
+  }
+  if(left>0)throw new Error('Not enough selectable shards');
+}
 function pmsAct(kind){
-  const m=getPms(pmsPid),a=PILOTS.find(x=>x[0]===m.focus);if(!a)return;const s=pst(m,a);
-  const need=kind==='evo'?evoNeed(a,s.st):upNeed(a,s.up);const pr=prog(m,s,need);
+  const a=PILOTS.find(x=>x[0]===pmsSel);if(!a)return;const m=getPms(pmsPid),s=pst(m,a);
+  const need=kind==='evo'?evoNeed(a,s.st):upNeed(a,s.up);const pr=prog(m,s,need,a[1]);
   if(!need||!pr||!pr.ok){toast('Not enough resources');return}
   const txt=need.map(([k,n])=>n+' '+RESN[k]).join(', ');
   if(!confirm((kind==='evo'?'Evolve ':'Upgrade ')+a[0]+'? This spends: '+txt))return;
-  need.forEach(([k,n])=>{if(k==='shards')s.s=nz(s.s)-n;else m.inv[k]=nz(m.inv[k])-n});
+  need.forEach(([k,n])=>{if(k==='shards')spendPilotShards(m,s,a,n);else m.inv[k]=nz(m.inv[k])-n});
   if(kind==='evo')s.st+=1;else s.up+=1;
   save();render();
 }
@@ -1322,19 +1582,65 @@ document.addEventListener('click',e=>{
   if(t.dataset.all){const p=P(t.dataset.all);const allOn=DAILY.every(([k])=>p.daily[k]);DAILY.forEach(([k])=>p.daily[k]=!allOn);save();render();return}
   if(t.dataset.mv){const [id,d]=t.dataset.mv.split('|');movePlayer(id,S.players.indexOf(P(id))+ +d);return}
   if(t.dataset.allg){const [id,gi]=t.dataset.allg.split('|');const p=P(id),keys=DAILY_GROUPS[+gi].cols.map(c=>c[0]);const allOn=keys.every(k=>p.daily[k]);keys.forEach(k=>p.daily[k]=!allOn);save();render();return}
-  if(t.dataset.pmssel){getPms(pmsPid).focus=t.dataset.pmssel;save();render();const d=document.getElementById('pmsFocus');if(d)d.scrollIntoView({block:'start'});return}
-  if(t.dataset.pmsrestore){restoreMaverick();return}
-  if(t.dataset.pmsxl){document.getElementById('pmsXlsx').click();return}
-  if(t.dataset.pmscsv){exportPilotCsv();return}
-  if(t.dataset.pmsall){pmsShowAll=!pmsShowAll;render();return}
-  if(t.dataset.pmsclose){getPms(pmsPid).focus='';save();render();return}
+  if(t.dataset.pmsInvToggle!==undefined){pmsInvHidden=!pmsInvHidden;try{localStorage.setItem(KEY+'_pmsInvHidden',pmsInvHidden?'1':'0')}catch(_){}render();return}
+  if(t.id==='pmsAddPilot'){
+    const name=(document.getElementById('pmsNewName')?.value||'').trim();
+    const rarity=document.getElementById('pmsNewRarity')?.value||'SSR';
+    const attr=(document.getElementById('pmsNewAttr')?.value||'').trim();
+    const skill=(document.getElementById('pmsNewSkill')?.value||'').trim();
+    const shards=Math.max(0,Math.floor(Number(document.getElementById('pmsNewShards')?.value)||0));
+    const st=Number(document.getElementById('pmsNewStars')?.value??(rarity==='SSR'?-1:0));
+    const up=Math.max(0,Math.min(10,Math.floor(Number(document.getElementById('pmsNewUpgrade')?.value)||0)));
+    if(!name){toast('Enter the pilot name');return}
+    if(name.includes('|')){toast('Pilot name cannot contain the | character');return}
+    if(PILOTS.some(a=>a[0].toLowerCase()===name.toLowerCase())){toast('A pilot with this name already exists');return}
+    if(!['SSR','SR','R','N'].includes(rarity)){toast('Select a valid rarity');return}
+    if(!Number.isInteger(st)||st< -1||st>7){toast('Select a valid star status');return}
+    const pilot=[name,rarity,attr||'—',skill||'—',shards,st,up];
+    if(!Array.isArray(S.customPilots))S.customPilots=[];
+    S.customPilots.push(pilot);syncCustomPilots();
+    const m=getPms(pmsPid);m.p[name]={s:shards,st,up};
+    pmsSel=name;save();render();toast(name+' added with '+rarity+' criteria');return;
+  }
+  if(t.id==='pmsSaveCriteria'){
+    const root=t.closest('.pms-admin-body'),rarity=document.getElementById('pmsCriteriaRarity')?.value||pmsCriteriaRarity;
+    try{
+      const read=key=>{const el=root&&root.querySelector('[data-pms-crit="'+key+'"]');return parsePmsCriteriaText(el?el.value:'')};
+      const unlock=read('unlock'),steps=Array.from({length:7},(_,i)=>read('evo'+i));
+      const upg=Array.from({length:10},(_,i)=>read('upg'+i));
+      if(!S.pilotCriteriaOverrides)S.pilotCriteriaOverrides={};
+      S.pilotCriteriaOverrides[rarity]={evo:{unlock,steps},upg};
+      save();render();toast(rarity+' criteria template saved for all '+rarity+' pilots');
+    }catch(err){alert(err.message||'Invalid criteria. Please check the resource keys and amounts.')}
+    return;
+  }
+  if(t.id==='pmsResetCriteria'){
+    const rarity=document.getElementById('pmsCriteriaRarity')?.value||pmsCriteriaRarity;
+    if(!confirm('Restore built-in '+rarity+' criteria? This removes your custom shared template.'))return;
+    if(S.pilotCriteriaOverrides)delete S.pilotCriteriaOverrides[rarity];
+    save();render();toast(rarity+' criteria restored');return;
+  }
+  if(t.dataset.pmssel){pmsSel=t.classList.contains('pms-shard-jump')?t.dataset.pmssel:(pmsSel===t.dataset.pmssel?'':t.dataset.pmssel);render();const d=document.getElementById('pmsDet');if(d)d.scrollIntoView({block:'start'});return}
+  if(t.dataset.pmsclose){pmsSel='';render();return}
   if(t.dataset.pmsfil){pmsFil=t.dataset.pmsfil;render();return}
   if(t.dataset.pmsdo){pmsAct(t.dataset.pmsdo);return}
   if(t.dataset.pmsuse){
-    const m=getPms(pmsPid),a=PILOTS.find(x=>x[0]===m.focus);if(!a)return;const s=pst(m,a),key=selKey(a);if(!key)return;
-    const q=document.getElementById('pmsUseQty'),want=q&&q.value!==''?Math.floor(+q.value):nz(m.inv[key]),n=Math.min(want||0,nz(m.inv[key]));
-    if(n<=0){toast('Enter a quantity');return}
-    m.inv[key]=nz(m.inv[key])-n;s.s=nz(s.s)+n;save();render();return}
+    const a=PILOTS.find(x=>x[0]===pmsSel);if(!a||a[1]!=='SR')return;
+    const m=getPms(pmsPid),s=pst(m,a),q=document.getElementById('pmsUseQty');
+    const available=nz(m.inv.selSR)+nz(m.inv.srChest)*5;
+    const want=q&&q.value!==''?Math.floor(+q.value):available;
+    if(!Number.isFinite(want)||want<=0){toast('Enter a valid shard quantity');return}
+    if(want>available){toast('Only '+available+' SR selectable shards are available');return}
+    const n=want;
+    const fromLoose=Math.min(n,nz(m.inv.selSR));m.inv.selSR=nz(m.inv.selSR)-fromLoose;
+    const remaining=n-fromLoose;
+    if(remaining>0){
+      const chests=Math.ceil(remaining/5);
+      if(chests>nz(m.inv.srChest)){toast('Not enough SR selectable chests');return}
+      m.inv.srChest=nz(m.inv.srChest)-chests;
+      m.inv.selSR=nz(m.inv.selSR)+(chests*5-remaining);
+    }
+    s.s=nz(s.s)+n;save();render();return}
   if(t.dataset.rw){const [id,tier]=t.dataset.rw.split('|');const p=P(id);p.rewards[tier]=!p.rewards[tier];save();render();return}
   if(t.dataset.ptile){const id=t.dataset.ptile;tgSel=tgSel===id?'':id;render();return}
   if(t.dataset.tnone){tgSel='';render();return}
@@ -1440,6 +1746,12 @@ document.addEventListener('focusin',e=>{
 });
 
 window.evOpen=window.evOpen||{};window.evShopOpen=false;
+document.addEventListener('toggle',e=>{
+  if(e.target&&e.target.id==='pmsShardList'){
+    pmsShardListOpen=e.target.open;
+    try{localStorage.setItem(KEY+'_pmsShardListOpen',pmsShardListOpen?'1':'0')}catch(_){}
+  }
+},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('evshopdet'))window.evShopOpen=d.open},true);
 /* ===== fast navigation: Enter = down, Tab = right, arrows on phone ===== */
 const NAV_SEL='input:not([data-rank]):not([type=checkbox]):not([type=file]):not([type=color]):not([type=range]):not([type=hidden])';
@@ -1555,10 +1867,14 @@ document.addEventListener('change',e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='tgXlsx'){const f=el.files[0];el.value='';if(f)tgImportFile(f);return}
-  if(el.id==='pmsPlayer'){pmsPid=el.value;render();return}
-  if(el.id==='pmsXlsx'){const f=el.files[0];el.value='';if(f)importPilotFile(f);return}
-  if(el.id==='pmsSkillSel'){pmsSkill=el.value;render();return}
-  if(el.id==='pmsFocusSel'){getPms(pmsPid).focus=el.value;save();render();return}
+  if(el.id==='pmsPlayer'){pmsPid=el.value;pmsSel='';render();return}
+  if(el.id==='pmsFocus'){pmsSel=el.value||'';render();return}
+  if(el.id==='pmsCriteriaRarity'){pmsCriteriaRarity=el.value||'SSR';render();return}
+  if(el.id==='pmsNewRarity'){
+    const stars=document.getElementById('pmsNewStars');
+    if(stars)stars.value=el.value==='SSR'?-1:0;
+    return;
+  }
   if(el.id==='pmsSort'){pmsSort=el.value;render();return}
   if(el.dataset&&(el.dataset.pmsst||el.dataset.pmslv)){
     const a=PILOTS.find(x=>x[0]===(el.dataset.pmsst||el.dataset.pmslv)),s=pst(getPms(pmsPid),a);
