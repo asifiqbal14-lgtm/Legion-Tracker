@@ -590,6 +590,15 @@ html[data-mode=light] .rk{color:var(--accent)}
 @media(max-width:520px){.cursor-nav-dock{justify-content:space-between;padding:7px;gap:6px}.cursor-nav-dock>span{flex:1 1 100%;font-size:11px}.cursor-nav-dock button{flex:1 1 0;padding:8px 6px;font-size:13px}.shop-admin-form{display:grid;grid-template-columns:1fr}.shop-admin-form label{min-width:0}.shop-admin-form button{width:100%}.ev-shop-coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
+<style id="pms-find">
+.pms-find-chips{display:flex;gap:8px;flex-wrap:wrap}
+.pms-find-chip{min-width:62px;font-weight:900;padding:9px 14px;border-radius:14px;border:2px solid var(--line)}
+.pms-find-chip.on{background:linear-gradient(180deg,#8b5cf6,#5b21b6)!important;color:#fff!important;border-color:#c4b5fd}
+.pms-find-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}
+.pms-find-card{background:var(--panel2,var(--panel));border:2px solid var(--bc);border-radius:14px;padding:8px}
+.pms-find-card small{display:block;color:var(--muted);margin-top:3px}
+.pms-find-name{display:block;width:100%;text-align:left;font-weight:900;background:var(--bc);color:#fff;border:0;border-radius:9px;padding:5px 9px}
+</style>
 </head>
 <body>
 <header>
@@ -609,7 +618,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v39</div>
+<div id="verTag">v40</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1368,6 +1377,42 @@ function pmsShardListHtml(m){
     </details>
   </section>`;
 }
+
+/* ===== PMS: find pilots by attribute / skill ===== */
+let pmsAttrSel=[],pmsSkillF='',pmsSkillKw='',pmsFindOpen=true;
+try{const q=localStorage.getItem(KEY+'_pmsFindOpen');if(q!==null)pmsFindOpen=q==='1'}catch(e){}
+function pmsFindResults(m){
+  const kw=pmsSkillKw.trim().toLowerCase();
+  if(!pmsAttrSel.length&&!pmsSkillF&&!kw)return '<p class="pms-shard-note">Tap one or more attributes, and/or pick a skill, to list the pilots that have them.</p>';
+  const ord={SSR:0,SR:1,R:2,N:3};
+  const rows=pmsRows(getPms(pmsPid)).filter(r=>{
+    const at=String(r.a[2]).toUpperCase().split('+');
+    if(!pmsAttrSel.every(x=>at.includes(x)))return false;
+    if(pmsSkillF&&r.a[3]!==pmsSkillF)return false;
+    if(kw&&!String(r.a[3]).toLowerCase().includes(kw))return false;
+    return true;
+  }).sort((x,y)=>(ord[x.a[1]]-ord[y.a[1]])||x.a[0].localeCompare(y.a[0]));
+  if(!rows.length)return '<p class="pms-shard-note">No pilot matches this filter.</p>';
+  return `<p class="pms-shard-note"><b>${rows.length}</b> pilot${rows.length===1?'':'s'} found. Tap a name to open it in Pilot Focus.</p><div class="pms-find-grid">`+rows.map(r=>{
+    const a=r.a,s=r.s;
+    return `<div class="pms-find-card r-${a[1]}"><button type="button" class="pms-find-name" data-pmsfocus="${esc(a[0])}">${esc(a[0])} <span class="rar">${a[1]}</span></button>
+      <small>${esc(a[2])} · ${esc(a[3])}</small><small>${starTxt(s.st)} · Lv ${s.up}/10 · Shards ${nz(s.s)}</small>
+      ${pbar(r.evo,r.evo?'Evolve':'Evolve · maxed','')}${pbar(r.upg,r.upg?'Upgrade':'Upgrade · maxed','up')}</div>`}).join('')+'</div>';
+}
+function pmsFindHtml(m){
+  const cnt={};PILOTS.forEach(a=>{cnt[a[3]]=(cnt[a[3]]||0)+1});
+  const skills=Object.keys(cnt).sort((x,y)=>x.localeCompare(y));
+  return `<section class="pms-shard-inventory"><details id="pmsFind" ${pmsFindOpen?'open':''}>
+   <summary><span>🔎 Find Pilots by Attribute / Skill</span><span class="pms-shard-hint">Tap to show / hide</span></summary>
+   <div class="pms-shard-content">
+    <p class="pms-shard-note"><b>Basic attributes</b> (pilot must have all you tap):</p>
+    <div class="pms-find-chips">${['EDB','ED','PDB','PD'].map(x=>`<button type="button" class="pms-find-chip ${pmsAttrSel.includes(x)?'on':''}" data-pmsattr="${x}">${x}</button>`).join('')}<button type="button" class="pms-find-chip" data-pmsfindclr="1">✕ Clear</button></div>
+    <p class="pms-shard-note" style="margin-top:10px"><b>Passive skill</b></p>
+    <select id="pmsSkillF" style="width:100%;max-width:420px"><option value="">Any skill</option>${skills.map(k=>`<option value="${esc(k)}" ${k===pmsSkillF?'selected':''}>${esc(k)} (${cnt[k]})</option>`).join('')}</select>
+    <input id="pmsSkillKw" type="text" placeholder="…or type part of a skill, e.g. crit res, hit rate" value="${esc(pmsSkillKw)}" autocomplete="off" style="display:block;width:100%;max-width:420px;margin:8px 0 12px;text-align:left">
+    <div id="pmsFindRes">${pmsFindResults(m)}</div>
+   </div></details></section>`;
+}
 function vPms(){
   syncCustomPilots();
   if(!S.players.some(p=>p.id===pmsPid))pmsPid=(S.players[0]||{}).id||'';
@@ -1387,6 +1432,7 @@ function vPms(){
    </div>
    <div id="pmsTopBox">${pmsTop(m)}</div>`;
   h+=pmsShardListHtml(m);
+  h+=pmsFindHtml(m);
 
   return h;
 }
@@ -1620,6 +1666,9 @@ document.addEventListener('click',e=>{
     if(S.pilotCriteriaOverrides)delete S.pilotCriteriaOverrides[rarity];
     save();render();toast(rarity+' criteria restored');return;
   }
+  if(t.dataset.pmsattr){const x=t.dataset.pmsattr,i=pmsAttrSel.indexOf(x);if(i<0)pmsAttrSel.push(x);else pmsAttrSel.splice(i,1);render();return}
+  if(t.dataset.pmsfindclr){pmsAttrSel=[];pmsSkillF='';pmsSkillKw='';render();return}
+  if(t.dataset.pmsfocus){pmsSel=t.dataset.pmsfocus;render();const d=document.getElementById('pmsDet');if(d)d.scrollIntoView({block:'start'});return}
   if(t.dataset.pmssel){pmsSel=t.classList.contains('pms-shard-jump')?t.dataset.pmssel:(pmsSel===t.dataset.pmssel?'':t.dataset.pmssel);render();const d=document.getElementById('pmsDet');if(d)d.scrollIntoView({block:'start'});return}
   if(t.dataset.pmsclose){pmsSel='';render();return}
   if(t.dataset.pmsfil){pmsFil=t.dataset.pmsfil;render();return}
@@ -1720,6 +1769,7 @@ document.addEventListener('input',e=>{
     save();pmsRefresh();return;
   }
   if(el.id==='pmsQ'){pmsQ=el.value;pmsApplyQ();return}
+  if(el.id==='pmsSkillKw'){pmsSkillKw=el.value;const r=document.getElementById('pmsFindRes');if(r)r.innerHTML=pmsFindResults(getPms(pmsPid));return}
   const d=el.dataset.in;if(!d)return;
   const parts=d.split('|');const p=P(parts[0]);const path=parts.slice(1);
   const [o,k]=getPath(p,path);
@@ -1747,6 +1797,7 @@ document.addEventListener('focusin',e=>{
 
 window.evOpen=window.evOpen||{};window.evShopOpen=false;
 document.addEventListener('toggle',e=>{
+  if(e.target&&e.target.id==='pmsFind'){pmsFindOpen=e.target.open;try{localStorage.setItem(KEY+'_pmsFindOpen',pmsFindOpen?'1':'0')}catch(_){}}
   if(e.target&&e.target.id==='pmsShardList'){
     pmsShardListOpen=e.target.open;
     try{localStorage.setItem(KEY+'_pmsShardListOpen',pmsShardListOpen?'1':'0')}catch(_){}
@@ -1867,6 +1918,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.id==='tgXlsx'){const f=el.files[0];el.value='';if(f)tgImportFile(f);return}
+  if(el.id==='pmsSkillF'){pmsSkillF=el.value;render();return}
   if(el.id==='pmsPlayer'){pmsPid=el.value;pmsSel='';render();return}
   if(el.id==='pmsFocus'){pmsSel=el.value||'';render();return}
   if(el.id==='pmsCriteriaRarity'){pmsCriteriaRarity=el.value||'SSR';render();return}
