@@ -552,14 +552,14 @@ html[data-mode=light] .rk{color:var(--accent)}
 .pms-shard-note{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 12px}
 #pmsQ{display:block;width:100%;max-width:420px;text-align:left;margin:0 0 12px;font-weight:700}
 .pms-shard-rows{display:flex;flex-direction:column;gap:6px}
-.pms-shard-row{display:grid;grid-template-columns:minmax(0,1fr) 48px 100px;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:7px 10px;min-height:57px}
+.pms-shard-row{display:grid;grid-template-columns:minmax(0,1fr) 48px 44px 100px;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:7px 10px;min-height:57px}
 .pms-shard-row[hidden]{display:none!important}
 .pms-shard-jump{border:none!important;background:transparent!important;box-shadow:none!important;padding:5px 2px!important;font-weight:850;text-align:left;color:var(--text)!important;min-width:0;overflow-wrap:anywhere}
 .pms-shard-jump:hover{text-decoration:underline;color:var(--accent)!important}
 .pms-shard-rarity{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:var(--bc);color:white;font-size:11px;font-weight:900;padding:5px 4px}
 .pms-shard-row input[data-pms]{width:100%;min-width:0;font-size:16px;font-weight:900;min-height:40px;text-align:center;background:var(--panel);color:var(--text);border:1px solid var(--line)}
 .pms-shard-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.12)}
-@media(max-width:550px){.pms-shard-content{padding:10px 8px 12px}.pms-shard-row{grid-template-columns:minmax(0,1fr) 40px 90px;gap:5px;padding:6px 8px}.pms-shard-jump{font-size:13px}.pms-focus-shards-label{max-width:100%}}
+@media(max-width:550px){.pms-shard-content{padding:10px 8px 12px}.pms-shard-row{grid-template-columns:minmax(0,1fr) 38px 38px 80px;gap:5px;padding:6px 8px}.pms-shard-jump{font-size:13px}.pms-focus-shards-label{max-width:100%}}
 
 /* B18: fixed-position navigation controls and dynamic shop catalogue */
 .cursor-nav-dock{position:sticky;top:0;z-index:38;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:0 0 12px;border:1px solid #cbdcf0;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 8px 20px rgba(22,54,98,.12);backdrop-filter:blur(12px)}
@@ -598,6 +598,11 @@ html[data-mode=light] .rk{color:var(--accent)}
 .pms-find-card{background:var(--panel2,var(--panel));border:2px solid var(--bc);border-radius:14px;padding:8px}
 .pms-find-card small{display:block;color:var(--muted);margin-top:3px}
 .pms-find-name{display:block;width:100%;text-align:left;font-weight:900;background:var(--bc);color:#fff;border:0;border-radius:9px;padding:5px 9px}
+/* simple filter list + lock button */
+.pms-find-list{display:flex;flex-wrap:wrap;gap:8px}
+.pms-find-list .pms-find-name{width:auto;display:inline-block;padding:8px 14px;border-radius:12px;background:var(--bc)!important;color:#fff!important;border:0}
+.pms-lock{width:100%;min-height:40px;padding:0;font-size:18px;border-radius:12px}
+.pms-lock.on{background:linear-gradient(180deg,#f87171,#b91c1c)!important;border-color:#fecaca!important}
 </style>
 </head>
 <body>
@@ -618,7 +623,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v40</div>
+<div id="verTag">v42</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1292,7 +1297,7 @@ function pbar(p,label,cls){
 }
 function starTxt(st){return st>=7?'🌟 Awakened':st<0?'🔒 Locked':'★'.repeat(st)+'☆'.repeat(6-st)}
 function pmsRows(m){
-  return PILOTS.map(a=>{const s=pst(m,a);return {a,s,evo:prog(m,s,evoNeed(a,s.st),a[1]),upg:prog(m,s,upNeed(a,s.up),a[1])}});
+  return PILOTS.map(a=>{const s=pst(m,a);const lk=s.st<0;return {a,s,locked:lk,evo:lk?null:prog(m,s,evoNeed(a,s.st),a[1]),upg:lk?null:prog(m,s,upNeed(a,s.up),a[1])}});
 }
 function pmsTop(m){
   const rows=pmsRows(m);
@@ -1312,6 +1317,7 @@ function pmsFocusOptions(){
   }).join('');
 }
 function pmsMissingCriteria(a,s,kind){
+  if(kind==='upg'&&s.st<0)return 'This pilot is locked. Unlock it first; upgrades are not available while locked.';
   if(kind==='evo'){
     if(a[1]==='SSR'&&s.st>=3&&s.st<7)return `Next SSR evolution to ${s.st+1}★ is not configured yet. The 4★ requirement was not supplied.`;
     if(a[1]==='N'&&s.st>=6&&s.st<7)return 'N Pilot Awakening requirement was not supplied yet.';
@@ -1326,7 +1332,7 @@ function pmsMissingCriteria(a,s,kind){
 function pmsDetail(m){
   const a=PILOTS.find(x=>x[0]===pmsSel);
   if(!a)return '<div id="pmsDet" class="pms-focus-empty">Choose a pilot from the category-wise list to view its Stars, Upgrade level, attributes, passive skill and resource requirements.</div>';
-  const s=pst(m,a),en=evoNeed(a,s.st),un=upNeed(a,s.up),ep=prog(m,s,en,a[1]),up=prog(m,s,un,a[1]);
+  const s=pst(m,a),en=evoNeed(a,s.st),un=s.st<0?null:upNeed(a,s.up),ep=prog(m,s,en,a[1]),up=prog(m,s,un,a[1]);
   const sel=a[1]==='SR'?(nz(m.inv.selSR)+nz(m.inv.srChest)*5):nz(m.inv['sel'+a[1]]);
   const stOpts=[-1,0,1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===s.st?'selected':''}>${v<0?'🔒 Locked':v>=7?'🌟 Awakened':v+' ★'}</option>`).join('');
   const lvOpts=[0,1,2,3,4,5,6,7,8,9,10].map(v=>`<option value="${v}" ${v===s.up?'selected':''}>Lv ${v}</option>`).join('');
@@ -1370,6 +1376,7 @@ function pmsShardListHtml(m){
           return `<div class="pms-shard-row" data-nm="${esc(a[0].toLowerCase())}">
             <button type="button" class="pms-shard-jump" data-pmssel="${esc(a[0])}" title="Open ${esc(a[0])} in Pilot Focus">${esc(a[0])}</button>
             <span class="pms-shard-rarity r-${a[1]}">${a[1]}</span>
+            <button type="button" class="pms-lock ${state.st<0?'on':''}" data-pmslock="${esc(a[0])}" title="${state.st<0?'Locked - tap to unlock':'Tap to mark as locked'}">${state.st<0?'🔒':'🔓'}</button>
             <input data-pms="sh|${esc(a[0])}" data-num="1" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" aria-label="${esc(a[0])} shard quantity" value="${nz(state.s)}">
           </div>`;
         }).join('')}</div>
@@ -1393,11 +1400,7 @@ function pmsFindResults(m){
     return true;
   }).sort((x,y)=>(ord[x.a[1]]-ord[y.a[1]])||x.a[0].localeCompare(y.a[0]));
   if(!rows.length)return '<p class="pms-shard-note">No pilot matches this filter.</p>';
-  return `<p class="pms-shard-note"><b>${rows.length}</b> pilot${rows.length===1?'':'s'} found. Tap a name to open it in Pilot Focus.</p><div class="pms-find-grid">`+rows.map(r=>{
-    const a=r.a,s=r.s;
-    return `<div class="pms-find-card r-${a[1]}"><button type="button" class="pms-find-name" data-pmsfocus="${esc(a[0])}">${esc(a[0])} <span class="rar">${a[1]}</span></button>
-      <small>${esc(a[2])} · ${esc(a[3])}</small><small>${starTxt(s.st)} · Lv ${s.up}/10 · Shards ${nz(s.s)}</small>
-      ${pbar(r.evo,r.evo?'Evolve':'Evolve · maxed','')}${pbar(r.upg,r.upg?'Upgrade':'Upgrade · maxed','up')}</div>`}).join('')+'</div>';
+  return `<p class="pms-shard-note"><b>${rows.length}</b> pilot${rows.length===1?'':'s'} found. Tap a name to open it in Pilot Focus.</p><div class="pms-find-list">`+rows.map(r=>`<button type="button" class="pms-find-name r-${r.a[1]}" data-pmsfocus="${esc(r.a[0])}">${esc(r.a[0])} <span class="rar">${r.a[1]}</span></button>`).join('')+'</div>';
 }
 function pmsFindHtml(m){
   const cnt={};PILOTS.forEach(a=>{cnt[a[3]]=(cnt[a[3]]||0)+1});
@@ -1426,9 +1429,9 @@ function vPms(){
    </section>
    <div class="pms-inv-toolbar"><strong>📦 Player Resource Inventory</strong><button type="button" data-pms-inv-toggle="1" aria-expanded="${!pmsInvHidden}">${pmsInvHidden?'＋ Show inventory boxes':'－ Hide inventory boxes'}</button></div>
    <div class="pms-inv" ${pmsInvHidden?'hidden':''}>
-    <div class="icard" style="--bc:#facc15"><h4>🎖 Pilot Badges & SR Selectable</h4>${I('badges','Pilot Badges')}${I('srChest','SR Selectable Shard Chests (5 shards each)')}</div>
-    <div class="icard" style="--bc:#c084fc"><h4>💎 Pieces</h4>${I('gold','🟡 Golden')}${I('purple','🟣 Purple')}${I('blue','🔵 Blue')}</div>
-    <div class="icard" style="--bc:#4ade80"><h4>📘 Training Guides</h4>${GUIDE.map(g=>I(g[0],g[1])).join('')}</div>
+    <div class="icard" style="--bc:#38bdf8"><h4>🎖 Pilot Badges & SR Selectable</h4>${I('badges','Pilot Badges')}${I('srChest','SR Selectable Shard Chests (5 shards each)')}
+     <h4 style="margin-top:14px">💎 Pieces</h4>${I('gold','🟡 Golden')}${I('purple','🟣 Purple')}${I('blue','🔵 Blue')}
+     <h4 style="margin-top:14px">📘 Training Guides</h4>${GUIDE.map(g=>I(g[0],g[1])).join('')}</div>
    </div>
    <div id="pmsTopBox">${pmsTop(m)}</div>`;
   h+=pmsShardListHtml(m);
@@ -1483,7 +1486,7 @@ function spendPilotShards(m,s,a,amount){
 }
 function pmsAct(kind){
   const a=PILOTS.find(x=>x[0]===pmsSel);if(!a)return;const m=getPms(pmsPid),s=pst(m,a);
-  const need=kind==='evo'?evoNeed(a,s.st):upNeed(a,s.up);const pr=prog(m,s,need,a[1]);
+  const need=kind==='evo'?evoNeed(a,s.st):(s.st<0?null:upNeed(a,s.up));const pr=prog(m,s,need,a[1]);
   if(!need||!pr||!pr.ok){toast('Not enough resources');return}
   const txt=need.map(([k,n])=>n+' '+RESN[k]).join(', ');
   if(!confirm((kind==='evo'?'Evolve ':'Upgrade ')+a[0]+'? This spends: '+txt))return;
@@ -1666,6 +1669,13 @@ document.addEventListener('click',e=>{
     if(S.pilotCriteriaOverrides)delete S.pilotCriteriaOverrides[rarity];
     save();render();toast(rarity+' criteria restored');return;
   }
+  if(t.dataset.pmslock){
+    const a=PILOTS.find(x=>x[0]===t.dataset.pmslock);
+    if(a){const s=pst(getPms(pmsPid),a);
+      if(s.st<0){s.st=(s.stBeforeLock!=null&&s.stBeforeLock>=0)?s.stBeforeLock:0;delete s.stBeforeLock;toast(a[0]+' unlocked')}
+      else{s.stBeforeLock=s.st;s.st=-1;toast(a[0]+' locked')}
+      save();render();}
+    return}
   if(t.dataset.pmsattr){const x=t.dataset.pmsattr,i=pmsAttrSel.indexOf(x);if(i<0)pmsAttrSel.push(x);else pmsAttrSel.splice(i,1);render();return}
   if(t.dataset.pmsfindclr){pmsAttrSel=[];pmsSkillF='';pmsSkillKw='';render();return}
   if(t.dataset.pmsfocus){pmsSel=t.dataset.pmsfocus;render();const d=document.getElementById('pmsDet');if(d)d.scrollIntoView({block:'start'});return}
@@ -1788,7 +1798,7 @@ document.addEventListener('input',e=>{
 let typT;
 document.addEventListener('focusin',e=>{
   if(!/^(INPUT|SELECT)$/.test(e.target.tagName))return;
-  if(e.target.tagName==='INPUT')e.target.setAttribute('enterkeyhint','enter');
+  if(e.target.tagName==='INPUT')e.target.setAttribute('enterkeyhint',(e.target.dataset&&e.target.dataset.pms)?'next':'enter');
   clearTimeout(typT);document.body.classList.add('typing');
   const el=e.target;showPad(el);
   if(el.tagName==='INPUT'){const v0=el.value;const sel=()=>{if(document.activeElement===el&&el.value===v0){try{el.select()}catch(_){}}};setTimeout(sel,0);setTimeout(sel,120)}
@@ -1856,6 +1866,20 @@ document.addEventListener('keydown',e=>{
   if(el.closest('#view')&&navMove(el,dir)){e.preventDefault();return}
   if(isEnter){e.preventDefault();el.blur()}
 });
+document.addEventListener('keydown',e=>{
+  const el=e.target;
+  if(el.tagName!=='INPUT'||!el.dataset||!el.dataset.pms)return;
+  const isEnter=e.key==='Enter'||e.keyCode===13,up=e.key==='ArrowUp',down=e.key==='ArrowDown';
+  if(!isEnter&&!up&&!down)return;
+  const scope=el.closest('.pms-inv')||el.closest('.pms-shard-rows');
+  if(!scope)return;
+  const list=[...scope.querySelectorAll('input[data-pms]')].filter(x=>!x.closest('[hidden]'));
+  const i=list.indexOf(el);if(i<0)return;
+  e.preventDefault();e.stopPropagation();
+  const n=list[i+((up||(isEnter&&e.shiftKey))?-1:1)];
+  if(n){n.focus();try{n.select()}catch(_){}try{n.scrollIntoView({block:'center'})}catch(_){}}
+  else el.blur();
+},true);
 /* phone: little arrow pad above the keyboard */
 const isTouchy=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=820;
 function placePad(){
@@ -2007,7 +2031,7 @@ const EV_DEFS=[
   {key:'wormhole',name:'Wormhole Relic',short:'Wormhole',fn:1,color:'#84cc16',cadence:null},
   {key:'gear',name:'Gear Set & Sentinel Event Week',short:'Gear Set',fn:1,color:'#fb923c',cadence:28},
   {key:'fortress',name:'Fortress Defense',short:'Fortress',fn:1,color:'#c8b46b',cadence:14},
-  {key:'deepspace',name:'Deepspace Treasure',short:'Deepspace',fn:0,color:'#a78bfa',cadence:null},
+  {key:'deepspace',name:'Deepspace Treasure',short:'Deepspace',fn:1,color:'#a78bfa',cadence:null},
   {key:'mech',name:'Mech Spirit Event Week',short:'Mech Spirit',fn:1,color:'#5eead4',cadence:28},
   {key:'legionclash',name:'Legion Clash',short:'Legion Clash',fn:1,color:'#f472b6',cadence:null},
   {key:'pilot',name:'Pilot Event Week',short:'Pilot',fn:1,color:'#fde047',cadence:28},
@@ -2094,7 +2118,7 @@ function evRes(pid){
   const d={drone:{rhenites:'',modifiedChips:'',dailyRhenites:'',dailyModifiedChips:''},
     gear:{titanKeys:'',eventKeys:15,diamonds:'',dailyTitanKeys:'',dailyDiamonds:''},
     mech:{tickets:'',dailyTickets:''},pilot:{tickets:'',dailySaving:''},
-    fortress:{att:{}},wormhole:{partner:'',rec:{}},clash:{done:{}}};
+    fortress:{att:{}},wormhole:{partner:'',rec:{}},clash:{done:{}},deepspace:{rec:{}}};
   const r=S.eventPlan.res,c=r[pid]||(r[pid]={});
   Object.keys(d).forEach(k=>{c[k]=Object.assign({},d[k],c[k]||{})});
   return c;
@@ -2105,6 +2129,18 @@ function evFort(pid){
   const key=ev?ev.id:'f-'+n.date;
   if(!Array.isArray(x.att[key]))x.att[key]=[false,false];
   return {key,v:x.att[key]};
+}
+const EV_DS=[19,21,16];
+function evDsRec(pid){
+  const x=evRes(pid).deepspace,ev=evRelevant('deepspace'),key=ev?ev.id:'d-default';
+  if(!x.rec[key])x.rec[key]={};
+  return x.rec[key];
+}
+function evDsDay(){
+  const ep=S.eventPlan;
+  if(ep.dsDay>=1&&ep.dsDay<=3)return +ep.dsDay;
+  const ev=evRelevant('deepspace'),d=ev?evDiff(ev.start,todayStr()):null;
+  return d==null?1:Math.max(1,Math.min(3,d+1));
 }
 function evWRec(pid,day){
   const x=evRes(pid).wormhole,ev=evRelevant('wormhole'),key=ev?ev.id:'w-default';
@@ -2170,6 +2206,10 @@ function evStatus(pid,kind){
     const day=+S.eventPlan.wDay||1,x=evWRec(pid,day),st=Math.max(0,Math.min(12,evN(x.stage)));
     o.ready=st>=12;o.track=!!(x.my&&x.pa);o.label=o.ready?'STAGE 12 REACHED':`STAGE ${st}/12`;
     o.summary=`Day ${day} · You ${x.my?'done':'pending'} · Partner ${x.pa?'done':'pending'}`;return o;
+  }else if(kind==='deepspace'){
+    const r=evDsRec(pid),d=[1,2,3].filter(i=>r[i]).length,miss=[1,2,3].filter(i=>!r[i]);
+    o.ready=d===3;o.track=d>0&&d<3;o.label=d===3?'ALL 3 DAYS DONE':`${d}/3 DAYS DONE`;
+    o.summary=d===3?'56 decrypts completed':'Not done: Day '+miss.join(', ');return o;
   }else if(kind==='clash'||kind==='legionclash'){
     const dt=evClashDate(),done=!!evRes(pid).clash.done[dt];
     o.ready=done;o.label=done?'12/12 ATTACKS DONE':'12 ATTACKS NOT DONE';o.summary=evF(dt)+(done?' quota completed':' quota pending');return o;
@@ -2206,7 +2246,7 @@ function evCalc(pid,kind){
   return h;
 }
 function evCard(pid,kind){
-  const R=evRes(pid),title={drone:'🚁 Drone Event · 8,000 points',gear:'⚙️ Gear Set · 50-spin guarantee',mech:'🤖 Mech Spirit · 400 tickets',pilot:'🧑‍✈️ Pilot Event · 246 tickets',fortress:'🛡 Fortress Defense · 2 attempts',wormhole:'🌀 Wormhole Relic · reach Stage 12',clash:'⚔️ Legion Clash · 12 attacks'}[kind];
+  const R=evRes(pid),title={drone:'🚁 Drone Event · 8,000 points',gear:'⚙️ Gear Set · 50-spin guarantee',mech:'🤖 Mech Spirit · 400 tickets',pilot:'🧑‍✈️ Pilot Event · 246 tickets',fortress:'🛡 Fortress Defense · 2 attempts',wormhole:'🌀 Wormhole Relic · reach Stage 12',deepspace:'💠 Deepspace Treasure · 56 free decrypts',clash:'⚔️ Legion Clash · 12 attacks'}[kind];
   const tg=(done,attr,label)=>`<button type="button" class="evtgl ${done?'on':''}" ${attr}>${done?'✓ DONE':'○ NOT DONE'} · ${label}</button>`;
   let f='',note='';
   if(kind==='drone'){const r=R.drone;
@@ -2227,6 +2267,11 @@ function evCard(pid,kind){
     f=`<label class="evwide">Event day<select id="evWDay">${[1,2,3].map(d=>`<option value="${d}" ${d===day?'selected':''}>Day ${d}</option>`).join('')}</select></label>`+
       evPick(pid,'wormhole','partner','Partner name',w.partner,'text')+evPick(pid,'wormhole','stage'+day,`Stage at end of Day ${day} (0–12)`,x.stage)+
       `<div class="evtgrow">${tg(x.my,`data-ev="wh|${pid}|${day}|my"`,'Your turn')}${tg(x.pa,`data-ev="wh|${pid}|${day}|pa"`,'Partner turn')}</div>`;
+  }else if(kind==='deepspace'){
+    const r=evDsRec(pid),sel=evDsDay();
+    f=`<div class="evwide"><div class="evnote" style="margin:0 0 6px">Tap a day to select it. Green = done, red = not done.</div><div class="evtgrow">${[1,2,3].map(d=>`<button type="button" class="evtgl ${r[d]?'on':''}" style="flex:1;min-width:0;${d===sel?'outline:3px solid #fff;outline-offset:2px':''}" data-ev="dsday|${d}">Day ${d} ${r[d]?'✓':'✕'}</button>`).join('')}</div></div>`+
+      `<div class="evwide" style="display:grid;gap:6px">`+[1,2,3].map(d=>`<div style="display:flex;align-items:center;gap:8px;${d===sel?'border:2px solid #a78bfa;border-radius:12px;padding:4px':'padding:4px 6px'}"><span style="flex:1;min-width:0">Day ${d} · ${EV_DS[d-1]} decrypts</span><button type="button" class="evtgl ${r[d]?'on':''}" style="flex:0 0 auto;min-width:120px" data-ev="ds|${pid}|${d}">${r[d]?'✓ DONE':'○ NOT DONE'}</button></div>`).join('')+`</div>`;
+    note='Free players get 56 decrypts in total (19 + 21 + 16 over 3 days) — tick each day after using that day\'s decrypts so no day is missed. Grand prize can drop early by luck or is guaranteed at 100 decrypts; relic star cores buy the SSR pilots in the Deepspace Shop.';
   }else{const ds=evClashDates(),dt=evClashDate(),done=!!R.clash.done[dt];
     f=`<label class="evwide">Event day<select id="evClashDay">${ds.map(d=>`<option value="${d}" ${d===dt?'selected':''}>${evF(d,{weekday:'short',day:'numeric',month:'short'})}</option>`).join('')}</select></label><div class="evtgrow">${tg(done,`data-ev="clash|${pid}|${dt}"`,'12 attacks quota')}</div>`;
   }
@@ -2234,7 +2279,7 @@ function evCard(pid,kind){
   return `<section class="evc"><h3>${title}</h3><div class="evcalc" data-evk="${kind}" data-evpid="${pid}">${evCalc(pid,calcKind)}</div><div class="evform">${f}</div>${note?`<div class="evnote">${note}</div>`:''}</section>`;
 }
 function evOverview(){
-  const ks=['drone','gear','mech','pilot','fortress','wormhole','legionclash'];
+  const ks=['drone','gear','mech','pilot','fortress','wormhole','deepspace','legionclash'];
   const head=ks.map(k=>`<th>${esc(evDef(k).short)}<br><small>${esc(evCountdown(k))}</small></th>`).join('');
   const rows=S.players.map(p=>`<tr><td class="evpn"><button class="evlinkbtn" data-ev="pick|${p.id}">${esc(p.name)}</button></td>${ks.map(k=>{const s=evStatus(p.id,k);return `<td><span class="evst ${evCls(s)}">${esc(s.label)}</span><div class="evsm">${esc(s.summary)}</div></td>`}).join('')}</tr>`).join('');
   return `<section class="evp"><h3>👥 All players · event readiness</h3><div class="evnote">Tap a player to open their inventory. Each player's stock is separate; “after shops” uses that player's own shop points.</div><div class="evscroll"><table class="evtbl"><thead><tr><th>Player</th>${head}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
@@ -2242,7 +2287,7 @@ function evOverview(){
 function evPlayersHtml(){
   const sel=S.eventPlan.player;
   if(sel==='all'||!P(sel))return evOverview();
-  return `<section class="evp"><h3>📦 ${esc(P(sel).name)} · individual event tracker</h3><div class="evnote">Everything is saved per player. Each event is calculated on its own — shop points are not reserved between events.</div></section><div class="evgrid">${['drone','gear','mech','pilot','fortress','wormhole','clash'].map(k=>evCard(sel,k)).join('')}</div>`;
+  return `<section class="evp"><h3>📦 ${esc(P(sel).name)} · individual event tracker</h3><div class="evnote">Everything is saved per player. Each event is calculated on its own — shop points are not reserved between events.</div></section><div class="evgrid">${['drone','gear','mech','pilot','fortress','wormhole','deepspace','clash'].map(k=>evCard(sel,k)).join('')}</div>`;
 }
 function evMonthLabel(m){const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})}
 function evCalendar(m){
@@ -2263,8 +2308,9 @@ function evNextStrip(){
   return list.map(({d,n})=>{const k=Math.max(0,evDiff(todayStr(),n.date));return `<div class="evnx" style="--c:${d.color}"><b>${esc(d.short)}</b><span>${n.proj?'🔮 ':''}${evF(n.date)}</span><small>${k===0?'today':k+' d'}</small></div>`}).join('')||'<span class="evnote">No dates yet.</span>';
 }
 function evTop(){
-  return `<section class="evp"><h3>⏭ Next events</h3><div class="evnxrow">${evNextStrip()}</div>
-  <div class="evnote">🔮 = forecast: projected from the last known start using each event's usual cycle (Drone/Gear/Mech/Pilot 28 days, Fortress 14 days).</div></section>`;
+  const cur=P(S.eventPlan.player)?S.eventPlan.player:'all';
+  const mk=(id,label)=>`<button type="button" class="evtgl ${cur===id?'on':''}" style="flex:0 0 auto;min-width:0" data-ev="pick|${id}">${esc(label)}</button>`;
+  return `<section class="evp"><h3>👤 Player</h3><div class="evtgrow" style="margin-top:6px">${mk('all','All players')}${S.players.map(p=>mk(p.id,p.name)).join('')}</div></section>`;
 }
 function evLinksHtml(){
   const names=allItemNames();
@@ -2293,7 +2339,6 @@ function vEvents(){
   const e=S.eventPlan,opts='<option value="all">All players</option>'+S.players.map(p=>`<option value="${p.id}" ${e.player===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
   return `<div class="evtab">
   <div id="evTop">${evTop()}</div>
-  <section class="evp"><div class="evhead"><h3 style="margin:0">👤 Player</h3><select id="evPlayerSel">${opts}</select></div></section>
   <div id="evPlayers">${evPlayersHtml()}</div>
   ${evLinksHtml()}
   <section class="evp"><h3>＋ Add or update an event</h3><div class="evnote">Pick a listed event, or choose “Custom” and type a name. If the same event already starts on that date it is updated.</div>
@@ -2386,6 +2431,8 @@ function evAct(a,b){
   if(act==='del'){if(confirm('Delete this event date?')){e.events=e.events.filter(x=>x.id!==p[1]);save();render()}return}
   if(act==='fort'){const f=evFort(p[1]);f.v[+p[2]]=!f.v[+p[2]];save();render();return}
   if(act==='wh'){const r=evWRec(p[1],p[2]);r[p[3]]=!r[p[3]];save();render();return}
+  if(act==='dsday'){e.dsDay=+p[1];save();render();return}
+  if(act==='ds'){const r=evDsRec(p[1]);r[p[2]]=!r[p[2]];save();render();return}
   if(act==='clash'){const c=evRes(p[1]).clash.done;c[p[2]]=!c[p[2]];save();render();return}
   if(act==='pdfimport'){evImportPdf();return}
   if(act==='pdfclear'){e.pdfCand=[];e.pdfStatus='';save();render();return}
