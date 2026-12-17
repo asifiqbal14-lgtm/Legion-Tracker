@@ -623,7 +623,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v43</div>
+<div id="verTag">v45</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1322,8 +1322,8 @@ function pmsRows(m){
 function pmsTop(m){
   const rows=pmsRows(m);
   const mk=(key,title,cls)=>{
-    const l=rows.filter(r=>r[key]).sort((x,y)=>(y[key].ok-x[key].ok)||(y[key].pct-x[key].pct)).slice(0,5);
-    return `<div class="icard" style="--bc:${key==='evo'?'#38bdf8':'#f472b6'}"><h4>${title}</h4>${l.length?l.map(r=>`<button class="r-${r.a[1]}" data-pmssel="${esc(r.a[0])}" style="border-color:var(--bc)"><b>${esc(r.a[0])}</b> <span class="rar">${r.a[1]}</span> <small style="display:inline">${key==='evo'?(r.s.st<0?'🔒 Locked → Unlock':starTxt(r.s.st)+' → next'):'Lv '+r.s.up+' → '+(r.s.up+1)}</small>${pbar(r[key],'',cls)}</button>`).join(''):'<small>No data</small>'}</div>`};
+    let l=rows.filter(r=>r[key]).sort((x,y)=>(y[key].ok-x[key].ok)||(y[key].pct-x[key].pct)||x.a[0].localeCompare(y.a[0]));const rdy=l.filter(r=>r[key].ok);if(rdy.length)l=rdy;else l=l.slice(0,5);
+    return `<div class="icard" style="--bc:${key==='evo'?'#38bdf8':'#f472b6'}"><h4>${title}</h4>${l.length?l.map(r=>`<button class="r-${r.a[1]}" data-pmssel="${esc(r.a[0])}" style="border-color:var(--bc)"><b>${esc(r.a[0])}</b> <span class="rar">${r.a[1]}</span> <small style="display:inline">${key==='evo'?(r.s.st<0?'🔒 Locked → Unlock':starTxt(r.s.st)+' → next'):'Lv '+r.s.up+' → '+(r.s.up+1)}</small><span style="display:block;margin:6px 0 2px;text-align:left"><span class="${key==='evo'?'pms-attr-chip':'pms-skill-chip'}" style="display:inline-block"><b>${key==='evo'?'Basic Attributes · '+esc(r.a[2]):'Passive Skill · '+esc(r.a[3])}</b></span></span>${pbar(r[key],'',cls)}</button>`).join(''):'<small>No data</small>'}</div>`};
   return `<div class="top5">${mk('evo','⭐ Closest to EVOLVE / UNLOCK','')}${mk('upg','⬆ Closest to UPGRADE','up')}</div>`;
 }
 function needList(m,s,need,rarity){
