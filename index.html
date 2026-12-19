@@ -623,7 +623,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v45</div>
+<div id="verTag">v47</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1244,6 +1244,8 @@ const UPG={
 };
 const RESN={badges:'Pilot Badges',gold:'Golden Pieces',purple:'Purple Pieces',blue:'Blue Pieces',shards:'Pilot Shards',gBasic:'Basic Guides',gStd:'Standard Guides',gAdv:'Advanced Guides',gExp:'Expert Guides'};
 let pmsPid='',pmsSel='',pmsFil='ALL',pmsSort='evo',pmsQ='',pmsCriteriaRarity='SSR';
+let pmsTopHide={evo:false,upg:false};
+try{Object.assign(pmsTopHide,JSON.parse(localStorage.getItem(KEY+'_pmsTopHide')||'{}'))}catch(e){}
 let pmsInvHidden=false;
 try{pmsInvHidden=localStorage.getItem(KEY+'_pmsInvHidden')==='1'}catch(e){}
 let pmsShardListOpen=true;
@@ -1252,12 +1254,12 @@ const nz=v=>(+v||0);
 function getPms(pid){
   let m=S.pms[pid];
   if(!m){
-    m=S.pms[pid]={inv:{badges:0,gold:0,purple:0,blue:0,gBasic:0,gStd:0,gAdv:0,gExp:0,srChest:0,selSR:0,selR:0,selN:0,festChest:0,ssrChest:0,selSSR:0},p:{}};
+    m=S.pms[pid]={inv:{badges:0,gold:0,purple:0,blue:0,gBasic:0,gStd:0,gAdv:0,gExp:0,srChest:0,selSR:0,selR:0,selN:0,festChest:0,ssrChest:0,selSSR:0,dsChest:0},p:{}};
     const pl=P(pid);
     if(pl&&/maverick/i.test(pl.name))PILOTS.forEach(a=>{m.p[a[0]]={s:a[4],st:a[1]==='SSR'?-1:a[5],up:a[6]}});
   }
   if(!m.inv)m.inv={};
-  Object.keys({badges:1,gold:1,purple:1,blue:1,gBasic:1,gStd:1,gAdv:1,gExp:1,srChest:1,selSR:1,selR:1,selN:1,festChest:1,ssrChest:1,selSSR:1}).forEach(k=>{if(m.inv[k]==null)m.inv[k]=0});
+  Object.keys({badges:1,gold:1,purple:1,blue:1,gBasic:1,gStd:1,gAdv:1,gExp:1,srChest:1,selSR:1,selR:1,selN:1,festChest:1,ssrChest:1,selSSR:1,dsChest:1}).forEach(k=>{if(m.inv[k]==null)m.inv[k]=0});
   if(!m.p)m.p={};
   return m;
 }
@@ -1286,7 +1288,11 @@ const isFest=a=>!!a&&(a[7]==='F'||FEST_RE.test(String(a[0]).trim().toLowerCase()
    SSR -> SSR chest (5 each), also to unlock
    SR  -> SR chest (5 each), ONLY once unlocked
    R/N -> loose selectable shards */
+const DS_BASE=['st rena','rosalind'];
+const isDsBase=a=>!!a&&DS_BASE.includes(String(a[0]).trim().toLowerCase().replace(/\s+/g,' '));
+const isDs=a=>!!a&&a[1]==='SSR'&&(isDsBase(a)||(Array.isArray(S.dsPilots)&&S.dsPilots.includes(a[0])));
 function chestSrc(a,s){
+  if(isDs(a))return {chest:'dsChest',per:1,loose:null,name:'Deepspace chests'};
   if(isFest(a))return {chest:'festChest',per:1,loose:null,name:'Festival chests'};
   if(a[1]==='SSR')return {chest:'ssrChest',per:5,loose:'selSSR',name:'SSR chests'};
   if(a[1]==='SR')return s.st>=0?{chest:'srChest',per:5,loose:'selSR',name:'SR chests'}:null;
@@ -1323,7 +1329,7 @@ function pmsTop(m){
   const rows=pmsRows(m);
   const mk=(key,title,cls)=>{
     let l=rows.filter(r=>r[key]).sort((x,y)=>(y[key].ok-x[key].ok)||(y[key].pct-x[key].pct)||x.a[0].localeCompare(y.a[0]));const rdy=l.filter(r=>r[key].ok);if(rdy.length)l=rdy;else l=l.slice(0,5);
-    return `<div class="icard" style="--bc:${key==='evo'?'#38bdf8':'#f472b6'}"><h4>${title}</h4>${l.length?l.map(r=>`<button class="r-${r.a[1]}" data-pmssel="${esc(r.a[0])}" style="border-color:var(--bc)"><b>${esc(r.a[0])}</b> <span class="rar">${r.a[1]}</span> <small style="display:inline">${key==='evo'?(r.s.st<0?'🔒 Locked → Unlock':starTxt(r.s.st)+' → next'):'Lv '+r.s.up+' → '+(r.s.up+1)}</small><span style="display:block;margin:6px 0 2px;text-align:left"><span class="${key==='evo'?'pms-attr-chip':'pms-skill-chip'}" style="display:inline-block"><b>${key==='evo'?'Basic Attributes · '+esc(r.a[2]):'Passive Skill · '+esc(r.a[3])}</b></span></span>${pbar(r[key],'',cls)}</button>`).join(''):'<small>No data</small>'}</div>`};
+    return `<div class="icard" style="--bc:${key==='evo'?'#38bdf8':'#f472b6'}"><h4 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${title} <small>(${l.length})</small></span><button type="button" data-pmstophide="${key}" style="padding:4px 12px">${pmsTopHide[key]?'＋ Show':'－ Hide'}</button></h4>${pmsTopHide[key]?'':l.length?l.map(r=>`<button class="r-${r.a[1]}" data-pmssel="${esc(r.a[0])}" style="border-color:var(--bc)"><b>${esc(r.a[0])}</b> <span class="rar">${r.a[1]}</span> <small style="display:inline">${key==='evo'?(r.s.st<0?'🔒 Locked → Unlock':starTxt(r.s.st)+' → next'):'Lv '+r.s.up+' → '+(r.s.up+1)}</small><span style="display:block;margin:6px 0 2px;text-align:left"><span class="${key==='evo'?'pms-attr-chip':'pms-skill-chip'}" style="display:inline-block"><b>${key==='evo'?'Basic Attributes · '+esc(r.a[2]):'Passive Skill · '+esc(r.a[3])}</b></span></span>${pbar(r[key],'',cls)}</button>`).join(''):'<small>No data</small>'}</div>`};
   return `<div class="top5">${mk('evo','⭐ Closest to EVOLVE / UNLOCK','')}${mk('upg','⬆ Closest to UPGRADE','up')}</div>`;
 }
 function needList(m,s,need,rarity){
@@ -1354,10 +1360,16 @@ function pmsSelBlock(m,a,s){
   const box='margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)';
   if(!c)return `<div class="pms-sr-selectable" style="${box}"><b>🧩 SR Selectable Shards</b><div style="margin:4px 0"><small>This SR pilot is locked. SR selectable chests cannot unlock a pilot — unlock it with its own shards first. After unlocking, the chests can be used to evolve it.</small></div></div>`;
   if(!c.chest)return '';
-  const av=selAvail(m,s,a),isF=isFest(a);
-  const title=isF?'🎪 Festival Pilot Shard Chests':a[1]==='SSR'?'🧩 SSR Selectable Shards':'🧩 SR Selectable Shards';
+  const av=selAvail(m,s,a),isF=isFest(a),isD=isDs(a);
+  const title=isF?'🎪 Festival Pilot Shard Chests':isD?'🌌 Deepspace SSR Chests':a[1]==='SSR'?'🧩 SSR Selectable Shards':'🧩 SR Selectable Shards';
   const detail=c.loose&&nz(m.inv[c.loose])?`${nz(m.inv[c.loose])} loose + `:'';
-  return `<div class="pms-sr-selectable" style="${box}"><b>${title}</b><div style="margin:4px 0 8px"><small>Available: <b>${av}</b> shards · ${detail}${nz(m.inv[c.chest])} chests × ${c.per}</small></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="pmsUseQty" data-num="1" type="text" inputmode="decimal" placeholder="shards to use" style="width:120px"><button data-pmsuse="1" ${av>0?'':'disabled'}>Use chest shards → ${esc(a[0])}</button></div><small>${isF?'Carnival pilots use only Festival chests (1 shard each); SR chests do not apply.':a[1]==='SSR'?'Each chest supplies 5 shards and can also be used to unlock.':'Each chest supplies 5 shards. Only for evolving pilots that are already unlocked.'} Unopened chests are counted in readiness automatically.</small></div>`;
+  return `<div class="pms-sr-selectable" style="${box}"><b>${title}</b><div style="margin:4px 0 8px"><small>Available: <b>${av}</b> shards · ${detail}${nz(m.inv[c.chest])} chests × ${c.per}</small></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="pmsUseQty" data-num="1" type="text" inputmode="decimal" placeholder="shards to use" style="width:120px"><button data-pmsuse="1" ${av>0?'':'disabled'}>Use chest shards → ${esc(a[0])}</button></div><small>${isD?'Deepspace pilots use only the Deepspace SSR chest (1 shard each); the general SSR chest does not apply.':isF?'Carnival pilots use only Festival chests (1 shard each); SR chests do not apply.':a[1]==='SSR'?'Each chest supplies 5 shards and can also be used to unlock.':'Each chest supplies 5 shards. Only for evolving pilots that are already unlocked.'} Unopened chests are counted in readiness automatically.</small></div>`;
+}
+function pmsDsToggle(a){
+  if(a[1]!=='SSR')return '';
+  if(isDsBase(a))return '<div class="pms-criteria-pending" style="margin-top:12px">🌌 Deepspace event pilot — uses the Deepspace SSR chest.</div>';
+  const on=isDs(a);
+  return `<div style="margin-top:12px"><button type="button" class="evtgl ${on?'on':''}" style="min-width:0;width:100%" data-pmsds="${esc(a[0])}">${on?'✓ Deepspace event pilot (uses Deepspace chest)':'○ Deepspace event pilot? Tap if this is one of the 2 Deepspace pilots'}</button></div>`;
 }
 function pmsDelBlock(a){
   if(!(S.customPilots||[]).some(x=>x&&x[0]===a[0]))return '';
@@ -1393,6 +1405,7 @@ function pmsDetail(m){
       <div><b>⬆ Upgrade${un?' – next: Lv '+(s.up+1):''}</b><div style="margin:4px 0">Level ${s.up} / 10</div>${upBody}</div>
     </div>
     ${pmsSelBlock(m,a,s)}
+    ${pmsDsToggle(a)}
     ${pmsDelBlock(a)}
    </div>`;
 }
@@ -1458,12 +1471,13 @@ function vPms(){
   let h=`<div class="calc pms-player-filter"><b>Player Filter:</b> <select id="pmsPlayer" style="min-width:170px">${S.players.map((q,i)=>`<option value="${q.id}" ${q.id===pmsPid?'selected':''}>#${i+1} ${esc(q.name)}</option>`).join('')}</select><span style="color:var(--muted);font-size:12.5px">Pilot status and inventory below belong to this player.</span></div>
    ${pmsCriteriaEditorHtml()}
    <section class="pms-focus-shell">
+     <div style="display:flex;gap:10px;margin-bottom:8px"><button type="button" data-pmsnav="-1" style="flex:1;font-size:22px;padding:8px" aria-label="Previous pilot">◀</button><button type="button" data-pmsnav="1" style="flex:1;font-size:22px;padding:8px" aria-label="Next pilot">▶</button></div>
      <div class="pms-focus-heading"><strong>🎯 Pilot Focus</strong><select id="pmsFocus" aria-label="Select pilot by rarity and alphabetical name"><option value="">Select a pilot · SSR → SR → R → N</option>${pmsFocusOptions()}</select></div>
      <div id="pmsDetBox">${pmsDetail(m)}</div>
    </section>
    <div class="pms-inv-toolbar"><strong>📦 Player Resource Inventory</strong><button type="button" data-pms-inv-toggle="1" aria-expanded="${!pmsInvHidden}">${pmsInvHidden?'＋ Show inventory boxes':'－ Hide inventory boxes'}</button></div>
    <div class="pms-inv" ${pmsInvHidden?'hidden':''}>
-    <div class="icard" style="--bc:#38bdf8"><h4>🎖 Pilot Badges & SR Selectable</h4>${I('badges','Pilot Badges')}${I('srChest','SR Selectable Shard Chests (5 shards each · unlocked SR only)')}${I('ssrChest','SSR Selectable Shard Chests (5 shards each)')}${I('festChest','Festival Pilot Shard Chests (1 shard each · Carnival pilots)')}
+    <div class="icard" style="--bc:#38bdf8"><h4>🎖 Pilot Badges & SR Selectable</h4>${I('badges','Pilot Badges')}${I('srChest','SR Selectable Shard Chests (5 shards each · unlocked SR only)')}${I('ssrChest','SSR Selectable Shard Chests (5 shards each · all SSR pilots)')}${I('dsChest','Deepspace SSR Chests (1 shard each · Deepspace pilots only)')}${I('festChest','Festival Pilot Shard Chests (1 shard each · Carnival pilots)')}
      <h4 style="margin-top:14px">💎 Pieces</h4>${I('gold','🟡 Golden')}${I('purple','🟣 Purple')}${I('blue','🔵 Blue')}
      <h4 style="margin-top:14px">📘 Training Guides</h4>${GUIDE.map(g=>I(g[0],g[1])).join('')}</div>
    </div>
@@ -1736,6 +1750,17 @@ document.addEventListener('click',e=>{
       const extra=n*c.per-left;if(extra>0&&c.loose)m.inv[c.loose]=nz(m.inv[c.loose])+extra;
     }
     s.s=nz(s.s)+want;save();render();return}
+  if(t.dataset.pmsds){
+    const nm=t.dataset.pmsds;if(!Array.isArray(S.dsPilots))S.dsPilots=[];
+    const i=S.dsPilots.indexOf(nm);if(i>=0)S.dsPilots.splice(i,1);else S.dsPilots.push(nm);
+    save();render();return}
+  if(t.dataset.pmsnav){
+    const list=['SSR','SR','R','N'].flatMap(r=>PILOTS.filter(a=>a[1]===r).sort((x,y)=>x[0].localeCompare(y[0],undefined,{sensitivity:'base'}))).map(a=>a[0]);
+    if(!list.length)return;
+    const d=+t.dataset.pmsnav,i=list.indexOf(pmsSel);
+    pmsSel=i<0?(d>0?list[0]:list[list.length-1]):list[(i+d+list.length)%list.length];
+    render();return}
+  if(t.dataset.pmstophide){pmsTopHide[t.dataset.pmstophide]=!pmsTopHide[t.dataset.pmstophide];try{localStorage.setItem(KEY+'_pmsTopHide',JSON.stringify(pmsTopHide))}catch(_){}render();return}
   if(t.dataset.pmsdelpilot){
     const nm=t.dataset.pmsdelpilot;
     if(!confirm('Delete pilot "'+nm+'" and its saved shards/stars for all players?'))return;
