@@ -598,6 +598,10 @@ html[data-mode=light] .rk{color:var(--accent)}
 .pms-find-card{background:var(--panel2,var(--panel));border:2px solid var(--bc);border-radius:14px;padding:8px}
 .pms-find-card small{display:block;color:var(--muted);margin-top:3px}
 .pms-find-name{display:block;width:100%;text-align:left;font-weight:900;background:var(--bc);color:#fff;border:0;border-radius:9px;padding:5px 9px}
+/* ready tiles */
+.pms-rdy{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;padding:6px 8px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;text-align:center;line-height:1.15}
+.pms-rdy.ok{background:linear-gradient(180deg,#3fdc78,#12853f)}
+.pms-rdy.no{background:linear-gradient(180deg,#f87171,#b91c1c)}
 /* simple filter list + lock button */
 .pms-find-list{display:flex;flex-wrap:wrap;gap:8px}
 .pms-find-list .pms-find-name{width:auto;display:inline-block;padding:8px 14px;border-radius:12px;background:var(--bc)!important;color:#fff!important;border:0}
@@ -623,7 +627,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v47</div>
+<div id="verTag">v51</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1162,7 +1166,7 @@ function syncCustomPilots(){
 function getPilotCriteria(rarity){
   const saved=S.pilotCriteriaOverrides&&S.pilotCriteriaOverrides[rarity];
   return {
-    evo:saved&&saved.evo?saved.evo:EVO[rarity],
+    evo:saved&&saved.evo?(()=>{const d=EVO[rarity],e=saved.evo;if(d&&Array.isArray(d.steps)&&Array.isArray(e.steps)&&e.steps.length<d.steps.length)return Object.assign({},e,{steps:e.steps.concat(d.steps.slice(e.steps.length))});return e})():EVO[rarity],
     upg:saved&&Array.isArray(saved.upg)?saved.upg:UPG[rarity]
   };
 }
@@ -1234,7 +1238,7 @@ const EVO={
  SR:{unlock:{shards:40},steps:[{badges:40},{badges:80},{badges:160,shards:60},{badges:300,shards:120},{badges:500,shards:180,purple:200},{badges:1200,shards:240,purple:400},{badges:1800,gold:800,purple:800,blue:1200}]},
  R:{unlock:{shards:30},steps:[{badges:30},{badges:60},{badges:120,shards:45},{badges:180,shards:90},{badges:300,shards:135,blue:200},{badges:900,shards:180,blue:400},{badges:1350,purple:900,blue:800}]},
  SSR:{unlock:{shards:50},steps:[{badges:50},{badges:100},{badges:200,shards:75}]},
- N:{steps:[{badges:20},{badges:40},{badges:80,shards:30},{badges:120,shards:60},{badges:200,shards:90},{badges:600,shards:120}]}
+ N:{steps:[{badges:20},{badges:40},{badges:80,shards:30},{badges:120,shards:60},{badges:200,shards:90},{badges:600,shards:120},{badges:900,blue:1060}]}
 };
 const UPG={
  SR:[['gBasic',50],['gBasic',100],['gStd',50],['gStd',100],['gAdv',50],['gAdv',100],['gAdv',200],['gExp',100],['gExp',125],['gExp',150]],
@@ -1244,6 +1248,8 @@ const UPG={
 };
 const RESN={badges:'Pilot Badges',gold:'Golden Pieces',purple:'Purple Pieces',blue:'Blue Pieces',shards:'Pilot Shards',gBasic:'Basic Guides',gStd:'Standard Guides',gAdv:'Advanced Guides',gExp:'Expert Guides'};
 let pmsPid='',pmsSel='',pmsFil='ALL',pmsSort='evo',pmsQ='',pmsCriteriaRarity='SSR';
+let pmsMoreOpen=false;
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='pmsMore')pmsMoreOpen=e.target.open},true);
 let pmsTopHide={evo:false,upg:false};
 try{Object.assign(pmsTopHide,JSON.parse(localStorage.getItem(KEY+'_pmsTopHide')||'{}'))}catch(e){}
 let pmsInvHidden=false;
@@ -1375,6 +1381,7 @@ function pmsDelBlock(a){
   if(!(S.customPilots||[]).some(x=>x&&x[0]===a[0]))return '';
   return `<div style="margin-top:12px"><button type="button" data-pmsdelpilot="${esc(a[0])}" style="background:linear-gradient(180deg,#f87171,#b91c1c);color:#fff">🗑 Delete this pilot (added by me)</button></div>`;
 }
+function pmsRdyTile(ok,yes,no,k){return `<div class="pms-rdy ${ok?'ok':'no'}" data-k="${k}"><b>${ok?'✔':'✖'}</b> ${ok?yes:no}</div>`}
 function pmsDetail(m){
   const a=PILOTS.find(x=>x[0]===pmsSel);
   if(!a)return '<div id="pmsDet" class="pms-focus-empty">Choose a pilot from the category-wise list to view its Stars, Upgrade level, attributes, passive skill and resource requirements.</div>';
@@ -1390,14 +1397,15 @@ function pmsDetail(m){
         <div class="pms-pilot-meta"><span class="pms-attr-chip"><b>Basic Attributes · ${esc(a[2])}</b></span><span class="pms-skill-chip"><b>Passive Skill · ${esc(a[3])}</b></span></div>
       </div>
       <div class="pms-status-controls">
-        <label>Stars<select data-pmsst="${esc(a[0])}">${stOpts}</select></label>
-        <label>Upgrade<select data-pmslv="${esc(a[0])}">${lvOpts}</select></label>
+        <label>Stars<select data-pmsst="${esc(a[0])}">${stOpts}</select>${pmsRdyTile(!!(en&&ep&&ep.ok),s.st<0?'Ready to unlock':'Ready to evolve',s.st>=7?'Fully evolved':s.st<0?'Not ready to unlock':'Not ready to evolve','e')}</label>
+        <label>Upgrade<select data-pmslv="${esc(a[0])}">${lvOpts}</select>${pmsRdyTile(!!(un&&up&&up.ok),'Ready to upgrade',s.st<0?'Locked':s.up>=10?'Max level':'Not ready to upgrade','u')}</label>
          <label class="pms-focus-shards-label">💎 Pilot Shards
            <input id="pmsFocusShards" data-pms="sh|${esc(a[0])}" data-num="1" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${nz(s.s)}" aria-label="${esc(a[0])} pilot shards">
          </label>
         <button data-pmsclose="1">✕ Clear focus</button>
       </div>
     </div>
+    <details class="pms-more" id="pmsMore" ${pmsMoreOpen?'open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">▸ Evolve / Upgrade details &amp; chests</summary>
     <div class="pms-current-status"><span>⭐ Current Stars: ${starTxt(s.st)}</span><span>⬆ Current Upgrade: Lv ${s.up}/10</span><span>💎 Pilot Shards: ${nz(s.s)}</span></div>
     ${a[1]==='SSR'&&s.st===0?`<div class="pms-criteria-pending" style="margin-top:8px">SSR unlock reminder: this record is currently set to 0★ (already unlocked). If this pilot is still locked, change Stars to 🔒 Locked. The unlock requirement is 50 shards of this specific pilot.</div>`:''}
     <div class="cols" style="margin-top:10px">
@@ -1407,6 +1415,7 @@ function pmsDetail(m){
     ${pmsSelBlock(m,a,s)}
     ${pmsDsToggle(a)}
     ${pmsDelBlock(a)}
+    </details>
    </div>`;
 }
 /* B15: one alphabetical shard inventory for every rarity, including custom pilots. */
@@ -1463,12 +1472,261 @@ function pmsFindHtml(m){
     <div id="pmsFindRes">${pmsFindResults(m)}</div>
    </div></details></section>`;
 }
+/* ---- pilot screenshot scanner: card grid + stars (pure functions on RGBA ImageData) ---- */
+function pmsIsBg(d,i){const r=d[i],g=d[i+1],b=d[i+2];return r<80&&b>=r+5&&b>=g-3&&b<125}
+function pmsRuns(flags,minLen,mergeGap){
+  const runs=[];let s=-1;
+  for(let i=0;i<=flags.length;i++){
+    const on=i<flags.length&&flags[i];
+    if(on&&s<0)s=i;
+    if(!on&&s>=0){runs.push([s,i]);s=-1}
+  }
+  const out=[];
+  runs.forEach(r=>{const l=out[out.length-1];if(l&&r[0]-l[1]<=mergeGap)l[1]=r[1];else out.push(r.slice())});
+  return out.filter(r=>r[1]-r[0]>=minLen);
+}
+/* gap runs: thin runs of (almost) pure background; strict first, relaxed fallback */
+function pmsContentRuns(frac,minLen){
+  const n=frac.length,mean=(a,b)=>{a=Math.max(0,a);b=Math.min(n,b);if(b<=a)return 0;let s=0;for(let i=a;i<b;i++)s+=frac[i];return s/(b-a)};
+  const gaps=pmsRuns(Array.from(frac,v=>v>=0.30),1,0).filter(([a,b])=>{
+    if(b-a>40)return false;
+    let pk=0;for(let i=a;i<b;i++)pk=Math.max(pk,frac[i]);
+    return mean(a-28,a-3)<=pk-0.2&&mean(b+3,b+28)<=pk-0.2;
+  });
+  const flags=new Array(n).fill(true);
+  gaps.forEach(([a,b])=>{for(let i=a;i<b;i++)flags[i]=false});
+  return pmsRuns(flags,minLen,0);
+}
+function pmsFindCards(img){
+  const W=img.width,H=img.height,d=img.data;
+  const cw=Math.round(W*0.2204),cx=[0.0287,0.2694,0.5093,0.75].map(f=>Math.round(W*f));
+  const h0=Math.round(cw*2.035),fr=new Float32Array(H);
+  for(let y=0;y<H;y++){let c=0,n=0;cx.forEach(x0=>{for(let x=x0;x<x0+cw;x+=3){n++;if(pmsIsBg(d,(y*W+x)*4))c++}});fr[y]=c/n}
+  const mean=(a,b)=>{a=Math.max(0,a);b=Math.min(H,b);if(b<=a)return 0;let s=0;for(let i=a;i<b;i++)s+=fr[i];return s/(b-a)};
+  const gaps=[];
+  pmsRuns(Array.from(fr,v=>v>=0.40),1,0).forEach(([a0,b0])=>{
+    let pk=0;for(let i=a0;i<b0;i++)pk=Math.max(pk,fr[i]);
+    let a=a0,b=b0;while(a<b&&fr[a]<pk*0.6)a++;while(b>a&&fr[b-1]<pk*0.6)b--;
+    if(b-a>40||pk<0.5)return;
+    if(mean(a-24,a-3)<=pk-0.15&&mean(b+3,b+24)<=pk-0.15)gaps.push([a,b]);
+  });
+  const pitch=Math.round(cw*2.092);
+  if(!gaps.length)return [];
+  let bestPh=0,bestSc=-1;
+  gaps.forEach(([ga,gb])=>{
+    const ph=gb%pitch;let sc=0;
+    gaps.forEach(([ha,hb])=>{let dd=Math.abs((hb%pitch)-ph);dd=Math.min(dd,pitch-dd);if(dd<=8)sc++});
+    if(sc>bestSc){bestSc=sc;bestPh=ph}
+  });
+  const cards=[];let started=false;
+  for(let y=bestPh-pitch*Math.ceil(bestPh/pitch);y+h0<=H+8;y+=pitch){
+    if(y<-8)continue;
+    const yy=Math.max(0,y);
+    if(!started&&(y<=20||gaps.some(g=>Math.abs(g[1]-y)<=10)))started=true;
+    if(!started)continue;
+    cx.forEach(x0=>{
+      let c=0,n=0;for(let yy2=yy;yy2<yy+h0;yy2+=6)for(let x=x0;x<x0+cw;x+=6){n++;if(pmsIsBg(d,(yy2*W+x)*4))c++}
+      if(c/n<0.85)cards.push({x:x0,y:yy,w:cw,h:h0});
+    });
+  }
+  return cards;
+}
+function pmsStarScan(img,c){
+  const W=img.width,d=img.data;
+  const out=[];
+  const y0=Math.round(c.y+c.h*0.80),y1=Math.round(c.y+c.h*0.875);
+  const xs=c.x+c.w*0.12,sw=c.w*0.78/6;
+  for(let i=0;i<6;i++){
+    let gold=0,dark=0,n=0;
+    const a=Math.round(xs+i*sw+sw*0.2),b=Math.round(xs+i*sw+sw*0.8);
+    for(let y=y0;y<y1;y++)for(let x=a;x<b;x++){
+      const p=(y*W+x)*4,r=d[p],g=d[p+1],bl=d[p+2];n++;
+      if(r>215&&g>160&&bl<110&&r-bl>130)gold++;
+      else if(r<95&&g<95&&bl<105)dark++;
+    }
+    out.push({gold:gold/n,dark:dark/n});
+  }
+  return out;
+}
+function pmsCountStars(sc){
+  let lit=0;sc.forEach(s=>{if(s.gold>0.12&&s.gold>s.dark)lit++});
+  return lit;
+}
+
+/* bounding box of the digits inside the dark "+N" badge (the leading "+" blob is dropped) */
+function pmsBadgeBox(img,c){
+  const W=img.width,d=img.data;
+  const x0=Math.round(c.x+c.w*0.745),x1=Math.round(c.x+c.w*0.94),y0=Math.round(c.y+c.h*0.02),y1=Math.round(c.y+c.h*0.092);
+  const cols=[];
+  for(let x=x0;x<x1;x++){let on=false;for(let y=y0;y<y1;y++){const p=(y*W+x)*4;if(d[p]>175&&d[p+1]>175&&d[p+2]>175){on=true;break}}cols.push(on)}
+  const runs=pmsRuns(cols,2,1);
+  if(runs.length<2)return null;
+  const a=runs[1][0],b=runs[runs.length-1][1];
+  return {x:x0+a-3,y:y0,w:b-a+6,h:y1-y0};
+}
+
+/* individual digit glyph boxes inside the badge (after the "+") */
+function pmsBadgeGlyphs(img,c){
+  const W=img.width,d=img.data;
+  const x0=Math.round(c.x+c.w*0.745),x1=Math.round(c.x+c.w*0.94),y0=Math.round(c.y+c.h*0.02),y1=Math.round(c.y+c.h*0.092);
+  const cols=[];
+  for(let x=x0;x<x1;x++){let on=false;for(let y=y0;y<y1;y++){const p=(y*W+x)*4;if(d[p]>175&&d[p+1]>175&&d[p+2]>175){on=true;break}}cols.push(on)}
+  const runs=pmsRuns(cols,2,0);
+  return runs.slice(1).map(([a,b])=>({x:x0+a-3,y:y0,w:b-a+6,h:y1-y0}));
+}
+
+/* name strip -> black text on white (Uint8 gray) */
+function pmsNameMask(img,c){
+  const W=img.width,d=img.data;
+  const x0=Math.round(c.x+c.w*0.05),x1=Math.round(c.x+c.w*0.95),y0=Math.round(c.y+c.h*0.885),y1=Math.round(c.y+c.h*0.972);
+  const w=x1-x0,h=y1-y0,out=new Uint8Array(w*h);
+  const hist=new Array(256).fill(0);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=((y0+y)*W+x0+x)*4;hist[Math.min(d[p],d[p+1],d[p+2])]++}
+  let acc=0,p97=255;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>=w*h*0.03){p97=i;break}}
+  const thr=Math.max(100,Math.min(195,Math.round(p97*0.85)));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=((y0+y)*W+x0+x)*4;out[y*w+x]=(Math.min(d[p],d[p+1],d[p+2])>thr)?0:255}
+  return {w,h,data:out};
+}
+
+
+
+/* shard-progress strip of a locked card ("10/50"): bright text -> black on white (Otsu) */
+function pmsShardStrip(img,c){
+  const W=img.width,d=img.data;
+  const x0=Math.round(c.x+c.w*0.37),x1=Math.round(c.x+c.w*0.88),y0=Math.round(c.y+c.h*0.75),y1=Math.round(c.y+c.h*0.855);
+  const w=x1-x0,h=y1-y0,g=new Uint8Array(w*h),hist=new Array(256).fill(0);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=((y0+y)*W+x0+x)*4,v=Math.round(d[p]*0.299+d[p+1]*0.587+d[p+2]*0.114);g[y*w+x]=v;hist[v]++}
+  const out=new Uint8Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=((y0+y)*W+x0+x)*4,r=d[p],gg=d[p+1],bb=d[p+2];
+    const mx=Math.max(r,gg,bb),mn=Math.min(r,gg,bb);
+    out[y*w+x]=(mx>=165&&mx-mn>=95&&r>=bb+60)?0:255}
+  return {w,h,data:out};
+}
+
+/* ================= PMS: read stars & level from pilot-list screenshots (OCR) ================= */
+let pmsScanFiles=[],pmsScanRows=[],pmsScanMsg='',pmsScanBusy=false,pmsScanOpen=false,pmsTess=null,pmsTessD=null,pmsTessS=null;
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='pmsScanDet')pmsScanOpen=e.target.open},true);
+function pmsLev(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++)d[i]=[i];for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function pmsCardDim(img,c){let s=0,n=0,sat=0;for(let y=Math.round(c.y+c.h*0.1);y<c.y+c.h*0.7;y+=5)for(let x=c.x+8;x<c.x+c.w-8;x+=5){const p=(y*img.width+x)*4,r=img.data[p],g=img.data[p+1],b=img.data[p+2];s+=r*0.299+g*0.587+b*0.114;sat+=Math.max(r,g,b)-Math.min(r,g,b);n++}return [s/n,sat/n]}
+function pmsMatchName(t){
+  const k=x=>String(x).toLowerCase().replace(/[^a-z]/g,''),q=k(t);let best=null,bs=0;
+  if(!q)return [null,0];
+  PILOTS.forEach(a=>{const r=k(a[0]),sc=1-pmsLev(q,r)/Math.max(q.length,r.length,1);if(sc>bs){bs=sc;best=a[0]}});
+  return [best,bs];
+}
+function pmsLoadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  return new Promise((ok,bad)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=()=>bad(new Error('Could not load the OCR engine. Check the internet connection.'));document.head.appendChild(sc)});
+}
+function pmsFileToCanvas(file){
+  return new Promise((ok,bad)=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const sc=1080/im.naturalWidth,cv=document.createElement('canvas');cv.width=1080;cv.height=Math.round(im.naturalHeight*sc);
+      const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);ok(cv)};
+    im.onerror=()=>{URL.revokeObjectURL(url);bad(new Error('Could not open '+file.name))};
+    im.src=url;
+  });
+}
+function pmsGrayCanvas(w,h,fn,scaleH,thr,pad){
+  pad=pad==null?30:pad;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),id=x.createImageData(w,h);
+  for(let i=0;i<w*h;i++){const v=fn(i);id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}
+  x.putImageData(id,0,0);
+  const k=scaleH/h,sw=Math.round(w*k),sh=Math.round(h*k);
+  const t=document.createElement('canvas');t.width=sw;t.height=sh;const tx=t.getContext('2d',{willReadFrequently:true});
+  tx.imageSmoothingEnabled=true;tx.imageSmoothingQuality='high';tx.drawImage(c,0,0,sw,sh);
+  if(thr!=null){const d=tx.getImageData(0,0,sw,sh);for(let i=0;i<sw*sh;i++){const v=d.data[i*4]>thr?0:255;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v}tx.putImageData(d,0,0)}
+  const o=document.createElement('canvas');o.width=sw+pad*2;o.height=sh+pad*2;
+  const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(t,pad,pad);
+  return o;
+}
+async function pmsRunScan(){
+  if(pmsScanBusy)return;
+  if(!pmsScanFiles.length){pmsScanMsg='Choose one or more screenshots first.';pmsScanPaint();return}
+  pmsScanBusy=true;pmsScanRows=[];
+  try{
+    pmsScanMsg='Loading the reader (first time needs internet)…';pmsScanPaint();
+    await pmsLoadTess();
+    if(!pmsTess){pmsTess=await Tesseract.createWorker('eng');await pmsTess.setParameters({tessedit_pageseg_mode:'7'})}
+    if(!pmsTessS){pmsTessS=await Tesseract.createWorker('eng');await pmsTessS.setParameters({tessedit_char_whitelist:'0123456789/',tessedit_pageseg_mode:'7'})}
+    if(!pmsTessD){pmsTessD=await Tesseract.createWorker('eng');await pmsTessD.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'8'})}
+    const cards=[];
+    for(let fi=0;fi<pmsScanFiles.length;fi++){
+      pmsScanMsg='Finding pilot cards in screenshot '+(fi+1)+' of '+pmsScanFiles.length+'…';pmsScanPaint();
+      const cv=await pmsFileToCanvas(pmsScanFiles[fi]),cx=cv.getContext('2d',{willReadFrequently:true});
+      const img=cx.getImageData(0,0,cv.width,cv.height),found=pmsFindCards(img);
+      if(!found.length){pmsScanMsg='No pilot cards were found in "'+pmsScanFiles[fi].name+'". Use the pilot-list screen (cards in 4 columns).';pmsScanPaint()}
+      found.forEach(c=>{
+        const sc=pmsStarScan(img,c),lit=pmsCountStars(sc),dk=sc.filter(x=>x.dark>0.25).length;
+        const th=document.createElement('canvas');th.width=64;th.height=Math.round(64*c.h/c.w);th.getContext('2d').drawImage(cv,c.x,c.y,c.w,c.h,0,0,th.width,th.height);
+        cards.push({img,c,dk,lit,st:(dk===0&&lit>=1&&lit<=2)?7:lit,thumb:th.toDataURL('image/jpeg',0.6)});
+      });
+    }
+    for(let i=0;i<cards.length;i++){
+      pmsScanMsg='Reading names… '+(i+1)+'/'+cards.length;pmsScanPaint();
+      const k=cards[i],mk=pmsNameMask(k.img,k.c),cvn=pmsGrayCanvas(mk.w,mk.h,j=>mk.data[j],mk.h*3);
+      const t=(await pmsTess.recognize(cvn)).data.text.trim(),[nm,sc]=pmsMatchName(t);
+      k.raw=t;k.name=sc>=0.75?nm:'';k.score=sc;
+    }
+    for(let i=0;i<cards.length;i++){
+      pmsScanMsg='Reading levels… '+(i+1)+'/'+cards.length;pmsScanPaint();
+      const k=cards[i],gl=pmsBadgeGlyphs(k.img,k.c);let str='';
+      for(const g of gl){
+        const gc=document.createElement('canvas');gc.width=g.w;gc.height=g.h;
+        gc.getContext('2d').putImageData(pmsCrop(k.img,g),0,0);
+        const id=gc.getContext('2d').getImageData(0,0,g.w,g.h).data;
+        const cvd=pmsGrayCanvas(g.w,g.h,j=>Math.round(id[j*4]*0.299+id[j*4+1]*0.587+id[j*4+2]*0.114),100,160,40);
+        str+=(await pmsTessD.recognize(cvd)).data.text.replace(/\D/g,'');
+      }
+      const n=str===''?null:+str;k.up=(n!=null&&n>=0&&n<=10)?n:null;
+      k.sh=null;k.locked=false;
+      if(gl.length===0){
+        const mk=pmsShardStrip(k.img,k.c),cvs=pmsGrayCanvas(mk.w,mk.h,j=>mk.data[j],mk.h*3,null,20);
+        const txt=(await pmsTessS.recognize(cvs)).data.text,mm=txt.match(/(\d{1,3})\s*\/\s*\d+/);
+        if(mm){k.locked=true;k.sh=+mm[1]}
+        else if(k.lit>=1&&k.lit<=2&&k.dk===0){k.st=7;k.up=null;k.nobadge=true}
+        else if(k.lit>=3){k.st=k.lit;k.up=null;k.nobadge=true}
+        else{const L=pmsCardDim(k.img,k.c);if(L[0]<100&&L[1]<30)k.locked=true;else{k.st=0;k.up=null;k.nobadge=true}}
+      }
+      if(k.locked){k.st=-1;k.up=0}
+    }
+    pmsScanRows=cards.map(k=>({on:!!k.name&&(k.locked||k.up!=null||!!k.nobadge),name:k.name,raw:k.raw,score:k.score,st:k.st,up:k.up==null?-1:k.up,sh:k.sh,thumb:k.thumb}));
+    pmsScanMsg='Found '+pmsScanRows.length+' pilot cards. Check the rows, fix anything wrong, then press Apply.';
+  }catch(err){pmsScanMsg='Scan failed: '+(err&&err.message||err)}
+  pmsScanBusy=false;pmsScanPaint();
+}
+function pmsCrop(img,g){
+  const out=new ImageData(g.w,g.h);
+  for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++){const p=((g.y+y)*img.width+g.x+x)*4,q=(y*g.w+x)*4;out.data[q]=img.data[p];out.data[q+1]=img.data[p+1];out.data[q+2]=img.data[p+2];out.data[q+3]=255}
+  return out;
+}
+function pmsScanHtml(){
+  const pl=P(pmsPid),names=PILOTS.map(a=>a[0]).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+  const rows=pmsScanRows.map((r,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);${r.on?'':'opacity:.75'}">
+    <input type="checkbox" data-pmsscan="${i}|on" ${r.on?'checked':''} style="width:22px;height:22px;flex:0 0 auto">
+    <img src="${r.thumb}" alt="" style="width:40px;border-radius:6px;flex:0 0 auto">
+    <div style="flex:1;min-width:0;display:grid;gap:4px;grid-template-columns:minmax(0,1fr)">
+      <select data-pmsscan="${i}|name" style="width:100%;min-width:0;${r.name&&r.score>=0.8?'':'border-color:#f87171'}"><option value="">— pick pilot (read “${esc(r.raw||'')}”) —</option>${names.map(n=>`<option value="${esc(n)}" ${n===r.name?'selected':''}>${esc(n)}</option>`).join('')}</select>
+      <div style="display:flex;gap:6px"><select data-pmsscan="${i}|st" style="flex:1">${[-1,0,1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===r.st?'selected':''}>${v<0?'🔒 Locked':v>=7?'🌟 Awakened':v+' ★'}</option>`).join('')}</select>
+      ${r.st<0?`<input type="number" min="0" data-pmsscan="${i}|sh" value="${r.sh==null?'':r.sh}" placeholder="shards" style="flex:1;min-width:0">`:''}<select data-pmsscan="${i}|up" style="flex:1"><option value="-1" ${r.up<0?'selected':''}>Lv ?</option>${Array.from({length:11},(_,v)=>`<option value="${v}" ${v===r.up?'selected':''}>Lv ${v}</option>`).join('')}</select></div>
+    </div></div>`).join('');
+  return `<div class="pms-admin-note">Updates <b>${esc(pl?pl.name:'—')}</b> (the player chosen in the Player Filter). Only Stars and Upgrade level are changed — shards and inventory stay as they are. Use the pilot-list screen (4 cards per row).</div>
+   <label style="display:block;margin:8px 0"><input id="pmsScanFile" type="file" accept="image/*" multiple></label>
+   <div class="evrow" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-accent" data-pmsscanrun="1" ${pmsScanBusy?'disabled':''}>🔍 Scan ${pmsScanFiles.length?pmsScanFiles.length+' screenshot'+(pmsScanFiles.length>1?'s':''):'screenshots'}</button>${pmsScanRows.length?'<button type="button" data-pmsscanclear="1">✕ Clear results</button>':''}</div>
+   <div class="evnote" style="margin:8px 0">${esc(pmsScanMsg)}</div>
+   ${pmsScanRows.length?`<div>${rows}</div><div style="margin-top:10px"><button type="button" class="btn-accent" data-pmsscanapply="1">✔ Apply ticked rows to ${esc(pl?pl.name:'player')}</button></div>`:''}`;
+}
+function pmsScanPaint(){const b=document.getElementById('pmsScanBox');if(b)b.innerHTML=pmsScanHtml()}
+function pmsScanSection(){
+  return `<details class="pms-admin" id="pmsScanDet" ${pmsScanOpen?'open':''}><summary>📷 Update Stars &amp; Level from Screenshots</summary><div class="pms-admin-body" id="pmsScanBox">${pmsScanHtml()}</div></details>`;
+}
 function vPms(){
   syncCustomPilots();
   if(!S.players.some(p=>p.id===pmsPid))pmsPid=(S.players[0]||{}).id||'';
   const p=P(pmsPid);if(!p)return '<div class="calc">Add a player first.</div>';
   const m=getPms(pmsPid),I=(k,l)=>`<div class="irow"><span>${l}</span><input data-pms="inv|${k}" data-num="1" type="text" inputmode="decimal" value="${val(m.inv[k]||'')}" placeholder="0"></div>`;
   let h=`<div class="calc pms-player-filter"><b>Player Filter:</b> <select id="pmsPlayer" style="min-width:170px">${S.players.map((q,i)=>`<option value="${q.id}" ${q.id===pmsPid?'selected':''}>#${i+1} ${esc(q.name)}</option>`).join('')}</select><span style="color:var(--muted);font-size:12.5px">Pilot status and inventory below belong to this player.</span></div>
+   ${pmsScanSection()}
    ${pmsCriteriaEditorHtml()}
    <section class="pms-focus-shell">
      <div style="display:flex;gap:10px;margin-bottom:8px"><button type="button" data-pmsnav="-1" style="flex:1;font-size:22px;padding:8px" aria-label="Previous pilot">◀</button><button type="button" data-pmsnav="1" style="flex:1;font-size:22px;padding:8px" aria-label="Next pilot">▶</button></div>
@@ -1501,6 +1759,7 @@ function pmsRefresh(){
       replacement.innerHTML=pmsDetail(m);
       const updated=replacement.querySelector('#pmsDet');
       // Calculated requirements change immediately, but active controls stay mounted:
+      existing.querySelectorAll('.pms-rdy').forEach(o=>{const f=updated&&updated.querySelector('.pms-rdy[data-k="'+o.dataset.k+'"]');if(f)o.replaceWith(f)});
       for(const selector of ['.pms-current-status','.cols','.pms-sr-selectable']){
         const old=existing.querySelector(selector),fresh=updated&&updated.querySelector(selector);
         if(old&&fresh&&!(old.contains(document.activeElement)))old.replaceWith(fresh);
@@ -1750,6 +2009,15 @@ document.addEventListener('click',e=>{
       const extra=n*c.per-left;if(extra>0&&c.loose)m.inv[c.loose]=nz(m.inv[c.loose])+extra;
     }
     s.s=nz(s.s)+want;save();render();return}
+  if(t.dataset.pmsscanrun){pmsRunScan();return}
+  if(t.dataset.pmsscanclear){pmsScanRows=[];pmsScanMsg='';pmsScanPaint();return}
+  if(t.dataset.pmsscanapply){
+    const m=getPms(pmsPid);let n=0;
+    pmsScanRows.forEach(r=>{
+      if(!r.on||!r.name)return;const a=PILOTS.find(x=>x[0]===r.name);if(!a)return;
+      const s=pst(m,a);s.st=r.st;if(r.st<0){s.up=0;if(r.sh!=null)s.s=r.sh}else if(r.up>=0)s.up=r.up;delete s.stBeforeLock;n++;
+    });
+    pmsScanRows=[];pmsScanMsg='Applied to '+n+' pilots.';save();render();toast('Updated '+n+' pilots');return}
   if(t.dataset.pmsds){
     const nm=t.dataset.pmsds;if(!Array.isArray(S.dsPilots))S.dsPilots=[];
     const i=S.dsPilots.indexOf(nm);if(i>=0)S.dsPilots.splice(i,1);else S.dsPilots.push(nm);
@@ -2010,6 +2278,11 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('change',e=>{
   const el=e.target;
+  if(el.id==='pmsScanFile'){pmsScanFiles=Array.from(el.files||[]);pmsScanMsg=pmsScanFiles.length+' screenshot(s) selected. Press Scan.';pmsScanPaint();return}
+  if(el.dataset&&el.dataset.pmsscan){
+    const [i,f]=el.dataset.pmsscan.split('|'),r=pmsScanRows[+i];if(!r)return;
+    if(f==='on')r.on=el.checked;else if(f==='name'){r.name=el.value;r.score=1;if(!el.value)r.on=false}else if(f==='sh')r.sh=el.value===''?null:Math.max(0,Math.floor(+el.value)||0);else{r[f]=+el.value;if(f==='st')pmsScanPaint()}
+    return}
   if(el.id==='tgXlsx'){const f=el.files[0];el.value='';if(f)tgImportFile(f);return}
   if(el.id==='pmsSkillF'){pmsSkillF=el.value;render();return}
   if(el.id==='pmsPlayer'){pmsPid=el.value;pmsSel='';render();return}
