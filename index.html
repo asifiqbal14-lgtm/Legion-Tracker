@@ -604,7 +604,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 .pms-find-name{display:block;width:100%;text-align:left;font-weight:900;background:var(--bc);color:#fff;border:0;border-radius:9px;padding:5px 9px}
 /* ready tiles */
 .pms-rdy{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;padding:6px 8px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;text-align:center;line-height:1.15}
-.pms-rdy.ok{background:linear-gradient(180deg,#3fdc78,#12853f)}
+.pms-rdy.ok{cursor:pointer;box-shadow:0 2px 8px rgba(18,133,63,.45);background:linear-gradient(180deg,#3fdc78,#12853f)}
 .pms-rdy.no{background:linear-gradient(180deg,#f87171,#b91c1c)}
 /* simple filter list + lock button */
 .pms-find-list{display:flex;flex-wrap:wrap;gap:8px}
@@ -631,7 +631,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v54</div>
+<div id="verTag">v55</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1385,7 +1385,7 @@ function pmsDelBlock(a){
   if(!(S.customPilots||[]).some(x=>x&&x[0]===a[0]))return '';
   return `<div style="margin-top:12px"><button type="button" data-pmsdelpilot="${esc(a[0])}" style="background:linear-gradient(180deg,#f87171,#b91c1c);color:#fff">🗑 Delete this pilot (added by me)</button></div>`;
 }
-function pmsRdyTile(ok,yes,no,k){return `<div class="pms-rdy ${ok?'ok':'no'}" data-k="${k}"><b>${ok?'✔':'✖'}</b> ${ok?yes:no}</div>`}
+function pmsRdyTile(ok,yes,no,k){return `<div class="pms-rdy ${ok?'ok':'no'}" data-k="${k}"${ok?` data-pmsdo="${k==='e'?'evo':'upg'}" role="button" style="cursor:pointer"`:''}><b>${ok?'✔':'✖'}</b> ${ok?yes:no}</div>`}
 function pmsDetail(m){
   const a=PILOTS.find(x=>x[0]===pmsSel);
   if(!a)return '<div id="pmsDet" class="pms-focus-empty">Choose a pilot from the category-wise list to view its Stars, Upgrade level, attributes, passive skill and resource requirements.</div>';
@@ -2093,6 +2093,7 @@ function getPath(p,parts){let o=p;for(let i=0;i<parts.length-1;i++)o=o[parts[i]]
 
 /* ============ EVENTS ============ */
 document.addEventListener('click',e=>{
+  const rd=e.target.closest('.pms-rdy[data-pmsdo]');if(rd){e.preventDefault();pmsAct(rd.dataset.pmsdo);return}
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.tab){tab=t.dataset.tab;try{localStorage.setItem(KEY+'_tab',tab)}catch(_){ }render();return}
   if(t.dataset.tg){
@@ -2155,7 +2156,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.pmssel){pmsSel=t.classList.contains('pms-shard-jump')?t.dataset.pmssel:(pmsSel===t.dataset.pmssel?'':t.dataset.pmssel);render();const d=document.getElementById('pmsDet');if(d)d.scrollIntoView({block:'start'});return}
   if(t.dataset.pmsclose){pmsSel='';render();return}
   if(t.dataset.pmsfil){pmsFil=t.dataset.pmsfil;render();return}
-  if(t.dataset.pmsdo){pmsAct(t.dataset.pmsdo);return}
+  if(t.dataset.pmsdo){e.preventDefault();pmsAct(t.dataset.pmsdo);return}
   if(t.dataset.pmsuse){
     const a=PILOTS.find(x=>x[0]===pmsSel);if(!a)return;
     const m=getPms(pmsPid),s=pst(m,a),c=chestSrc(a,s);if(!c||!c.chest){toast('No chests apply to this pilot');return}
