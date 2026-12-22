@@ -604,6 +604,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 .pms-find-name{display:block;width:100%;text-align:left;font-weight:900;background:var(--bc);color:#fff;border:0;border-radius:9px;padding:5px 9px}
 /* ready tiles */
 .pms-rdy{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;padding:6px 8px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;text-align:center;line-height:1.15}
+.pms-via{font-size:12px;font-weight:700;color:#0e7490;margin:2px 0 8px}
 .pms-rdy.ok{cursor:pointer;box-shadow:0 2px 8px rgba(18,133,63,.45);background:linear-gradient(180deg,#3fdc78,#12853f)}
 .pms-rdy.no{background:linear-gradient(180deg,#f87171,#b91c1c)}
 /* simple filter list + lock button */
@@ -631,7 +632,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v55</div>
+<div id="verTag">v56</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1312,7 +1313,30 @@ function selAvail(m,s,a){
   const c=chestSrc(a,s);if(!c)return 0;
   return (c.loose?nz(m.inv[c.loose]):0)+(c.chest?nz(m.inv[c.chest])*c.per:0);
 }
+const GUIDE_CHAIN=['gBasic','gStd','gAdv','gExp'];
+/* guide conversion: 5 Basic = 1 Standard, 5 Standard = 1 Advanced, 5 Advanced = 1 Expert (cascades up, never down) */
+function guideTotal(m,k){const i=GUIDE_CHAIN.indexOf(k);let t=0;for(let j=0;j<=i;j++)t=nz(m.inv[GUIDE_CHAIN[j]])+Math.floor(t/5);return t}
+function spendGuide(m,k,n){const i=GUIDE_CHAIN.indexOf(k),have=nz(m.inv[k]);if(have>=n){m.inv[k]=have-n;return}m.inv[k]=0;if(i>0)spendGuide(m,GUIDE_CHAIN[i-1],(n-have)*5)}
+/* Pilot Badges purchasable from the player's shop points (Shops tab) */
+function pmsBadgeOffers(){
+  const p=P(pmsPid);if(!p)return [];const out=[];
+  S.shops.forEach(sh=>sh.items.forEach(it=>{
+    if(!(+it.cost>0)||!normName(it.name).includes('pilot badge'))return;
+    const c=calc(it,+((p.points||{})[sh.id])||0,boughtOf(p,sh,it));
+    if(c.packs>0&&isFinite(c.packs))out.push({sh,it,q:c.q,cost:c.cost,packs:c.packs});
+  }));
+  return out;
+}
+function pmsBadgeBuyable(){return pmsBadgeOffers().reduce((t,o)=>t+o.packs*o.q,0)}
+function pmsBadgePlan(d){
+  const offs=pmsBadgeOffers().sort((a,b)=>a.cost/a.q-b.cost/b.q),plan=[];let left=d;
+  for(const o of offs){if(left<=0)break;const pk=Math.min(o.packs,Math.ceil(left/o.q));plan.push({sh:o.sh,it:o.it,q:o.q,cost:o.cost,take:pk});left-=pk*o.q}
+  return {plan,short:Math.max(0,left),units:plan.reduce((t,x)=>t+x.take*x.q,0),cost:plan.reduce((t,x)=>t+x.take*x.cost,0)};
+}
+function pmsPlanTxt(pl){return pl.plan.map(x=>x.take*x.q+' from '+x.sh.name.replace(/ Shop$/,'')+' ('+fmt(x.take*x.cost)+' pts)').join(' + ')}
 function resHave(m,s,k,rarity){
+  if(k==='badges')return nz(m.inv.badges)+pmsBadgeBuyable();
+  if(GUIDE_CHAIN.includes(k))return guideTotal(m,k);
   if(k==='shards'&&s&&s._a)return nz(s.s)+selAvail(m,s,s._a);
   if(k!=='shards')return nz(m.inv[k]);
   const own=nz(s.s);
@@ -1344,7 +1368,18 @@ function pmsTop(m){
 }
 function needList(m,s,need,rarity){
   if(!need)return '<small>Nothing further to spend (maxed, or no cost data for this rarity).</small>';
-  return need.map(([k,n])=>{const h=resHave(m,s,k,rarity),label=(k==='shards'&&s&&s._a&&chestSrc(s._a,s)&&chestSrc(s._a,s).chest)?'Pilot Shards (owned + '+chestSrc(s._a,s).name+')':RESN[k];return `<div class="need"><span>${label}</span><b class="${h>=n?'ok':'no'}">${h.toLocaleString()} / ${n.toLocaleString()}</b></div>`+pbar({pct:Math.min(1,h/n),ok:h>=n},'')}).join('');
+  return need.map(([k,n])=>{const h=resHave(m,s,k,rarity),label=(k==='shards'&&s&&s._a&&chestSrc(s._a,s)&&chestSrc(s._a,s).chest)?'Pilot Shards (owned + '+chestSrc(s._a,s).name+')':RESN[k];let extra='';
+    if(k==='badges'&&nz(m.inv.badges)<n){const pl=pmsBadgePlan(n-nz(m.inv.badges));extra=pl.plan.length?`<div class="pms-via">🛒 In bag: ${nz(m.inv.badges)}. Buy ${pl.units} from shops: ${esc(pmsPlanTxt(pl))}${pl.short?' · still short '+pl.short:''}</div>`:`<div class="pms-via">🛒 No Pilot Badges can be bought from the shops right now.</div>`}
+    if(GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n&&h>nz(m.inv[k]))extra=`<div class="pms-via">⇄ ${nz(m.inv[k])} in bag + ${h-nz(m.inv[k])} by converting lower guides (5 → 1)</div>`;
+    return `<div class="need"><span>${label}</span><b class="${h>=n?'ok':'no'}">${h.toLocaleString()} / ${n.toLocaleString()}</b></div>`+pbar({pct:Math.min(1,h/n),ok:h>=n},'')+extra}).join('');
+}
+function pmsVia(m,need){
+  if(!need)return '';const v=[];
+  need.forEach(([k,n])=>{
+    if(k==='badges'&&nz(m.inv.badges)<n)v.push('🛒 buy '+(n-nz(m.inv.badges))+' badges');
+    if(GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n)v.push('⇄ convert guides');
+  });
+  return v.join(' · ');
 }
 function pmsFocusOptions(){
   return ['SSR','SR','R','N'].map(rarity=>{
@@ -1385,7 +1420,7 @@ function pmsDelBlock(a){
   if(!(S.customPilots||[]).some(x=>x&&x[0]===a[0]))return '';
   return `<div style="margin-top:12px"><button type="button" data-pmsdelpilot="${esc(a[0])}" style="background:linear-gradient(180deg,#f87171,#b91c1c);color:#fff">🗑 Delete this pilot (added by me)</button></div>`;
 }
-function pmsRdyTile(ok,yes,no,k){return `<div class="pms-rdy ${ok?'ok':'no'}" data-k="${k}"${ok?` data-pmsdo="${k==='e'?'evo':'upg'}" role="button" style="cursor:pointer"`:''}><b>${ok?'✔':'✖'}</b> ${ok?yes:no}</div>`}
+function pmsRdyTile(ok,yes,no,k,via){return `<div class="pms-rdy ${ok?'ok':'no'}" data-k="${k}"${ok?` data-pmsdo="${k==='e'?'evo':'upg'}" role="button" style="cursor:pointer"`:''}><b>${ok?'✔':'✖'}</b> <span>${ok?yes:no}${ok&&via?`<small style="display:block;font-size:10px;font-weight:600;opacity:.95">${via}</small>`:''}</span></div>`}
 function pmsDetail(m){
   const a=PILOTS.find(x=>x[0]===pmsSel);
   if(!a)return '<div id="pmsDet" class="pms-focus-empty">Choose a pilot from the category-wise list to view its Stars, Upgrade level, attributes, passive skill and resource requirements.</div>';
@@ -1401,8 +1436,8 @@ function pmsDetail(m){
         <div class="pms-pilot-meta"><span class="pms-attr-chip"><b>Basic Attributes · ${esc(a[2])}</b></span><span class="pms-skill-chip"><b>Passive Skill · ${esc(a[3])}</b></span></div>
       </div>
       <div class="pms-status-controls">
-        <label>Stars<select data-pmsst="${esc(a[0])}">${stOpts}</select>${pmsRdyTile(!!(en&&ep&&ep.ok),s.st<0?'Ready to unlock':'Ready to evolve',s.st>=7?'Fully evolved':s.st<0?'Not ready to unlock':'Not ready to evolve','e')}</label>
-        <label>Upgrade<select data-pmslv="${esc(a[0])}">${lvOpts}</select>${pmsRdyTile(!!(un&&up&&up.ok),'Ready to upgrade',s.st<0?'Locked':s.up>=10?'Max level':'Not ready to upgrade','u')}</label>
+        <label>Stars<select data-pmsst="${esc(a[0])}">${stOpts}</select>${pmsRdyTile(!!(en&&ep&&ep.ok),s.st<0?'Ready to unlock':'Ready to evolve',s.st>=7?'Fully evolved':s.st<0?'Not ready to unlock':'Not ready to evolve','e',pmsVia(m,en))}</label>
+        <label>Upgrade<select data-pmslv="${esc(a[0])}">${lvOpts}</select>${pmsRdyTile(!!(un&&up&&up.ok),'Ready to upgrade',s.st<0?'Locked':s.up>=10?'Max level':'Not ready to upgrade','u',pmsVia(m,un))}</label>
          <label class="pms-focus-shards-label">💎 Pilot Shards
            <input id="pmsFocusShards" data-pms="sh|${esc(a[0])}" data-num="1" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${nz(s.s)}" aria-label="${esc(a[0])} pilot shards">
          </label>
@@ -1960,9 +1995,19 @@ function pmsAct(kind){
   const a=PILOTS.find(x=>x[0]===pmsSel);if(!a)return;const m=getPms(pmsPid),s=pst(m,a);
   const need=kind==='evo'?evoNeed(a,s.st):(s.st<0?null:upNeed(a,s.up));const pr=prog(m,s,need,a[1]);
   if(!need||!pr||!pr.ok){toast('Not enough resources');return}
-  const txt=need.map(([k,n])=>n+' '+RESN[k]).join(', ');
+  let txt=need.map(([k,n])=>n+' '+RESN[k]).join(', '),buy=null;
+  const bn=need.find(([k])=>k==='badges');
+  if(bn&&nz(m.inv.badges)<bn[1]){buy=pmsBadgePlan(bn[1]-nz(m.inv.badges));if(buy.short>0){toast('Not enough Pilot Badges in the shops');return}txt+='\n\n🛒 First buy '+buy.units+' Pilot Badges: '+pmsPlanTxt(buy)}
+  const conv=need.filter(([k,n])=>GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n).map(([k])=>RESN[k]);
+  if(conv.length)txt+='\n\n⇄ Lower guides will be converted into '+conv.join(', ');
   if(!confirm((kind==='evo'?'Evolve ':'Upgrade ')+a[0]+'? This spends: '+txt))return;
-  need.forEach(([k,n])=>{if(k==='shards')spendPilotShards(m,s,a,n);else m.inv[k]=nz(m.inv[k])-n});
+  if(buy){const p=P(pmsPid);buy.plan.forEach(x=>{
+    const pts=+((p.points||{})[x.sh.id])||0,units=x.take*x.q,cost=x.take*x.cost;
+    if(!p.points)p.points={};p.points[x.sh.id]=Math.round((pts-cost)*100)/100;
+    if(!p.bought)p.bought={};const bk=bkey(x.sh,x.it);p.bought[bk]=(+p.bought[bk]||0)+units;
+    if(!p.log)p.log=[];p.log.push({shop:x.sh.id,item:x.it.id,name:x.it.name,units,cost,t:Date.now()});if(p.log.length>100)p.log.shift();
+    m.inv.badges=nz(m.inv.badges)+units});}
+  need.forEach(([k,n])=>{if(k==='shards')spendPilotShards(m,s,a,n);else if(GUIDE_CHAIN.includes(k))spendGuide(m,k,n);else m.inv[k]=nz(m.inv[k])-n});
   if(kind==='evo')s.st+=1;else s.up+=1;
   save();render();
 }
