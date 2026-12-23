@@ -632,7 +632,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v56</div>
+<div id="verTag">v58</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1156,7 +1156,16 @@ function vTier(){
 /* ============ PILOT MANAGEMENT SYSTEM ============ */
 let PILOTS=[["Achilles","N","ED+PDB","Attack On Strong Foes Increase",0,6,5],["Ariadne","N","EDB+ED","Damage Against Players Increase",0,6,7],["Axel","N","ED+PD","Damage Cause By Ground And Sea Enemies Increase",0,6,7],["Balder","N","PDB+ED","Wingun Attack Increase",5,6,7],["CuChulainn","N","PD+PDB","Stars Output In Idle Rewards Increse",0,6,7],["Duibhne","N","PDB+EDB","Attack On Strong Foes Increase",5,6,5],["Eir","N","EDB+PDB","Damage Cause By Players Reduce",0,6,7],["Flora","N","PD+ED","Attack On Normal Enemies",5,6,4],["Halen","N","PD+PDB","Maingun Attack Increase",0,7,7],["Haley","N","PD+PDB","Armor Hp Increase",5,6,7],["Hayes","N","EDB+PD","Damage Against Ground And See Enimies Increase",50,6,6],["Indra","N","EDB+ED","Attack On Bosses",25,6,7],["Juliet","N","EDB+ED","Attack On Normal Enemies",0,6,4],["Kaguya","N","EDB+PD","Attack On Bosses",0,6,7],["Pandora","N","EDB+PD","Missile Attack Increasre",0,6,7],["Pudge","N","PD+ED","Stars Output In Bombarding Increase",0,6,5],["Ame-no-Uzume","R","PD+ED","Damage Cause By Aerial Enimies Reduce",240,5,7],["Amun","R","EDB+ED","Attack On Normal Enemies",135,5,5],["Aphrodite","R","EDB+PD","Damage Against Strong Foes Inrease",145,6,6],["Beelphegor","R","EDB+ED","Damage Cause By Bosses Reduced",155,5,7],["Daedalus","R","PDB+EDB","Damage Against Bosses",190,5,7],["Darren","R","ED+PD","Wingun Crit Damage Reduction Increase",260,5,7],["Epona","R","EDB+ED","Damage Cause By Aerial + Players Reduce",156,6,7],["Evelyn","R","EDB+PD","Missile Crit Damage Reduction Increase",30,5,7],["Fiona","R","PDB+ED","Maingun Crit Rate Increase",105,4,7],["Gary","R","PDB+EDB","Wingun Crit Rate Increase",115,5,7],["Grace","R","PD+PDB","Missile Crit Rate Increase",180,5,7],["Guinvere","R","PDB+EDB","Maingun Attack Increase",210,5,7],["Gulveig","R","PDB+EDB","Damage Against Players",130,5,7],["Gunnlod","R","PDB+PD","Wingun Attack Increase",90,6,7],["Hebe","R","EDB+ED","Armor Hp Increase",10,6,7],["Hecate","R","PDB+PD","Damage Against Normal Enimies Increase",134,6,7],["Janus","R","PDB+ED","Damage Against Bosses",170,5,7],["Jason","R","PDB+EDB","Damage Against Aerial + Players Increases",120,7,10],["Jeanne D'Arc","R","ED+PD","Damage Cause By Players Reduce",137,5,7],["Kali","R","PDB+EDB","Damage Against Normal Enimies Increase",230,5,6],["Lora","R","EDB+ED","Maingun Crit Damage Reduction Increase",50,5,7],["Lucifer","R","EDB+ED","Missile Attack Increasre",100,6,7],["Minerva","R","PDB+ED","Damage Against Strong Foes Inrease",120,6,7],["Morgana","R","PDB+ED","Attack On Strong Foes Increase",50,6,7],["Nuada","R","EDB+PD","Attack On Bosses",420,5,7],["Paris","R","PD+EDB","Damage Cause By Strong Foes Reduce",300,5,5],["Tyche","R","PDB+PD","Damage Against Aerial Enimies Increase",260,5,7],["Valkyrie","R","PD+ED","Armor Hp Increase",117,7,8],["Vesta","R","PDB+PD","Stars Output In Bombarding Increase",240,5,4],["Vulcan","R","PD+ED","Damage Caused By Normal Enimies Reduced",190,5,5],["Aiden","SR","EDB+PDB","Maingun Crit Damage Increase",45,4,10],["Artemis","SR","PD+ED","Hit Rate Increase",30,5,10],["Athena","SR","EDB+ED","Crit Resistance Increase",50,3,7],["Bellona","SR","EDB+ED","Missile Attack Increasre",105,3,8],["Beryl","SR","EDB+PD","Maingun Crit Resistance Increase",40,4,8],["Brunhild","SR","PDB+ED","Maingun Base Attack Increase",140,4,7],["Cassius","SR","PDB+ED","Wingun Crit Resistance Increases",50,3,7],["Chloe","SR","ED+PD","Missile Crit Resistance Increase",95,3,8],["Clotho","SR","EDB+ED","Missile Base Attack+",0,5,8],["Damira","SR","EDB+ED","Wingun Crit Damage Increase",70,3,7],["Elise","SR","PDB+PD","Missile Crit Damage Increase",75,4,10],["Freya","SR","PD+PDB","Dodge Rate Increase",35,5,8],["Hanzo","SR","PDB+EDB","Crit Rate Increase",20,6,10],["Hel","SR","PDB+EDB","Damage Against Aerial + Players Increases",55,5,7],["Hephaestus","SR","PDB+EDB","Damage Against Players Increase",270,7,10],["Heracles","SR","PDB+EDB","Maingun Attack Increase",50,4,7],["Hestia","SR","PDB+ED","Crit Damage Increase",110,5,7],["Irene","SR","PDB+EDB","Maingun Damage Increase",20,4,8],["Lancelot","SR","EDB+PD","Crit Damage Reduction Increase",80,5,8],["Morrigan","SR","PDB+PD","Wingun Damage Increase",95,3,7],["Mwindo","SR","PD+ED","Damage Caused By Aerial + Players Reduce",115,4,7],["Nymph","SR","PD+ED","Damage Caused By Missile Reduced",25,5,8],["Oya","SR","ED+PDB","Armor Hp Increase",65,3,8],["Shango","SR","ED+PDB","Damage Caused By Maingun Reduced",10,4,9],["Siegfried","SR","EDB+PD","Wingun Base Attack Increase",65,4,9],["Sif","SR","EDB+PD","Damage Against Ground And See Enimies Increase",90,4,7],["Skuld","SR","PD+ED","Damage Caused By Players Reduced",360,6,0],["Spes","SR","PD+ED","Damage Caused By Ground And See Enimies Increase",20,4,7],["Susanoo","SR","PDB+PD","Armor Base Hp+",60,4,7],["Thetis","SR","EDB+PD","Damage Cause By Wingun Reduced",90,3,7],["Vesna","SR","PDB+PD","Wingun Attack Increase",10,5,7],["Vivian","SR","EDB+ED","Missile Damage Increase",30,4,9],["Lillian Ray","SR","PDB+EDB","Damage Against Aerial + Players Increases",10,2,5],["Viko Dream","SR","PD+ED","Damage Caused By Aerial + Players Reduce",0,2,6],["Dean Laser","SR","PDB+ED","Healing Enhancement",0,2,7],["Auraeon","SSR","PDB+PD","Armor Base Hp+",0,2,3],["Elandir","SSR","PDB+ED","Armor Base Hp+",0,2,6],["Leonalra","SSR","ED+EDB","Armor Base Hp+",0,2,7],["Saraphina","SSR","EDB+PD","Armor Base Hp+",0,0,0],["Rosalind","SSR","PDB+PD","Sentinel Enhancement",20,0,0]]; // [name,rarity,attr,skill,shards(Maverick),star(7=Awakened),upgrade]
 const BUILTIN_PILOTS=PILOTS.slice();
+const PILOT_RENAMES={'fjna star':'Fina Star'};
+function pmsFixNames(){
+  let ch=false;
+  (Array.isArray(S.customPilots)?S.customPilots:[]).forEach(a=>{const r=a&&PILOT_RENAMES[String(a[0]).trim().toLowerCase()];if(r&&a[0]!==r){a[0]=r;ch=true}});
+  Object.keys(S.pms||{}).forEach(pid=>{const mp=S.pms[pid]&&S.pms[pid].p;if(!mp)return;Object.keys(mp).forEach(o=>{const r=PILOT_RENAMES[o.trim().toLowerCase()];if(r&&o!==r){if(!mp[r])mp[r]=mp[o];delete mp[o];ch=true}})});
+  try{if(typeof pmsSel==='string'&&PILOT_RENAMES[pmsSel.toLowerCase()])pmsSel=PILOT_RENAMES[pmsSel.toLowerCase()]}catch(_){}
+  if(ch)try{save()}catch(_){}
+}
 function syncCustomPilots(){
+  pmsFixNames();
   const extras=Array.isArray(S.customPilots)?S.customPilots:[];
   const seen=new Set(BUILTIN_PILOTS.map(a=>String(a[0]).toLowerCase()));
   const valid=extras.filter(a=>{
@@ -1316,6 +1325,14 @@ function selAvail(m,s,a){
 const GUIDE_CHAIN=['gBasic','gStd','gAdv','gExp'];
 /* guide conversion: 5 Basic = 1 Standard, 5 Standard = 1 Advanced, 5 Advanced = 1 Expert (cascades up, never down) */
 function guideTotal(m,k){const i=GUIDE_CHAIN.indexOf(k);let t=0;for(let j=0;j<=i;j++)t=nz(m.inv[GUIDE_CHAIN[j]])+Math.floor(t/5);return t}
+const GUIDE_SHORT={gBasic:'Basic',gStd:'Standard',gAdv:'Advanced',gExp:'Expert'};
+function guideReq(m,i,amt){
+  const have=nz(m.inv[GUIDE_CHAIN[i]]);if(have>=amt||i===0)return [];
+  const d=amt-have,steps=guideReq(m,i-1,d*5);
+  steps.push({from:GUIDE_CHAIN[i-1],to:GUIDE_CHAIN[i],spend:d*5,gain:d});return steps;
+}
+function guideSteps(m,k,n){return guideReq(m,GUIDE_CHAIN.indexOf(k),n)}
+function guideStepTxt(st,full){return full?`Convert ${st.spend.toLocaleString()} ${GUIDE_SHORT[st.from]} Guides → ${st.gain.toLocaleString()} ${GUIDE_SHORT[st.to]} Guides`:`${st.spend.toLocaleString()} ${GUIDE_SHORT[st.from]} → ${st.gain.toLocaleString()} ${GUIDE_SHORT[st.to]}`}
 function spendGuide(m,k,n){const i=GUIDE_CHAIN.indexOf(k),have=nz(m.inv[k]);if(have>=n){m.inv[k]=have-n;return}m.inv[k]=0;if(i>0)spendGuide(m,GUIDE_CHAIN[i-1],(n-have)*5)}
 /* Pilot Badges purchasable from the player's shop points (Shops tab) */
 function pmsBadgeOffers(){
@@ -1370,14 +1387,14 @@ function needList(m,s,need,rarity){
   if(!need)return '<small>Nothing further to spend (maxed, or no cost data for this rarity).</small>';
   return need.map(([k,n])=>{const h=resHave(m,s,k,rarity),label=(k==='shards'&&s&&s._a&&chestSrc(s._a,s)&&chestSrc(s._a,s).chest)?'Pilot Shards (owned + '+chestSrc(s._a,s).name+')':RESN[k];let extra='';
     if(k==='badges'&&nz(m.inv.badges)<n){const pl=pmsBadgePlan(n-nz(m.inv.badges));extra=pl.plan.length?`<div class="pms-via">🛒 In bag: ${nz(m.inv.badges)}. Buy ${pl.units} from shops: ${esc(pmsPlanTxt(pl))}${pl.short?' · still short '+pl.short:''}</div>`:`<div class="pms-via">🛒 No Pilot Badges can be bought from the shops right now.</div>`}
-    if(GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n&&h>nz(m.inv[k]))extra=`<div class="pms-via">⇄ ${nz(m.inv[k])} in bag + ${h-nz(m.inv[k])} by converting lower guides (5 → 1)</div>`;
+    if(GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n&&h>nz(m.inv[k]))extra=`<div class="pms-via">⇄ ${RESN[k]}: ${nz(m.inv[k]).toLocaleString()} in bag, need ${(n-nz(m.inv[k])).toLocaleString()} more. Do in game, in this order:<br>${guideSteps(m,k,n).map((st,i)=>(i+1)+'. '+guideStepTxt(st,true)).join('<br>')}</div>`;
     return `<div class="need"><span>${label}</span><b class="${h>=n?'ok':'no'}">${h.toLocaleString()} / ${n.toLocaleString()}</b></div>`+pbar({pct:Math.min(1,h/n),ok:h>=n},'')+extra}).join('');
 }
 function pmsVia(m,need){
   if(!need)return '';const v=[];
   need.forEach(([k,n])=>{
     if(k==='badges'&&nz(m.inv.badges)<n)v.push('🛒 buy '+(n-nz(m.inv.badges))+' badges');
-    if(GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n)v.push('⇄ convert guides');
+    if(GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n)v.push('⇄ '+guideSteps(m,k,n).map(st=>guideStepTxt(st,false)).join(', '));
   });
   return v.join(' · ');
 }
@@ -1721,15 +1738,15 @@ async function pmsRunScan(){
       k.sh=null;k.locked=false;
       if(gl.length===0){
         const mk=pmsShardStrip(k.img,k.c),cvs=pmsGrayCanvas(mk.w,mk.h,j=>mk.data[j],mk.h*3,null,20);
-        const txt=(await pmsTessS.recognize(cvs)).data.text,mm=txt.match(/(\d{1,3})\s*\/\s*\d+/);
-        if(mm){k.locked=true;k.sh=+mm[1]}
+        const txt=(await pmsTessS.recognize(cvs)).data.text,mm=txt.match(/(\d{1,3})\s*\/\s*(\d+)/);
+        if(mm){k.locked=true;k.sh=+mm[1];k.goal=+mm[2]}
         else if(k.lit>=1&&k.lit<=2&&k.dk===0){k.st=7;k.up=null;k.nobadge=true}
         else if(k.lit>=3){k.st=k.lit;k.up=null;k.nobadge=true}
         else{const L=pmsCardDim(k.img,k.c);if(L[0]<100&&L[1]<30)k.locked=true;else{k.st=0;k.up=null;k.nobadge=true}}
       }
       if(k.locked){k.st=-1;k.up=0}
     }
-    pmsScanRows=cards.map(k=>({on:!!k.name&&(k.locked||k.up!=null||!!k.nobadge),name:k.name,raw:k.raw,score:k.score,st:k.st,up:k.up==null?-1:k.up,sh:k.sh,thumb:k.thumb}));
+    pmsScanRows=cards.map(k=>({on:!!k.name&&(k.locked||k.up!=null||!!k.nobadge),name:k.name,raw:k.raw,score:k.score,st:k.st,up:k.up==null?-1:k.up,sh:k.sh,thumb:k.thumb,goal:k.goal||0,nn:String(k.raw||'').replace(/[^A-Za-z' .-]/g,'').trim(),nr:k.goal===50?'SSR':k.goal===40?'SR':(k.goal===30?'R':(k.goal===20?'N':'SR')),nf:false}));
     pmsScanMsg='Found '+pmsScanRows.length+' pilot cards. Check the rows, fix anything wrong, then press Apply.';
   }catch(err){pmsScanMsg='Scan failed: '+(err&&err.message||err)}
   pmsScanBusy=false;pmsScanPaint();
@@ -1745,7 +1762,8 @@ function pmsScanHtml(){
     <input type="checkbox" data-pmsscan="${i}|on" ${r.on?'checked':''} style="width:22px;height:22px;flex:0 0 auto">
     <img src="${r.thumb}" alt="" style="width:40px;border-radius:6px;flex:0 0 auto">
     <div style="flex:1;min-width:0;display:grid;gap:4px;grid-template-columns:minmax(0,1fr)">
-      <select data-pmsscan="${i}|name" style="width:100%;min-width:0;${r.name&&r.score>=0.8?'':'border-color:#f87171'}"><option value="">— pick pilot (read “${esc(r.raw||'')}”) —</option>${names.map(n=>`<option value="${esc(n)}" ${n===r.name?'selected':''}>${esc(n)}</option>`).join('')}</select>
+      <select data-pmsscan="${i}|name" style="width:100%;min-width:0;${r.name&&r.score>=0.8?'':'border-color:#f87171'}"><option value="">— pick pilot (read “${esc(r.raw||'')}”) —</option><option value="__new__" ${r.name==='__new__'?'selected':''}>➕ Add as NEW pilot…</option>${names.map(n=>`<option value="${esc(n)}" ${n===r.name?'selected':''}>${esc(n)}</option>`).join('')}</select>
+      ${r.name==='__new__'?`<div style="display:grid;gap:4px;padding:6px;border:1px dashed #60a5fa;border-radius:10px"><input type="text" data-pmsscan="${i}|nn" value="${esc(r.nn||'')}" placeholder="New pilot name"><div style="display:flex;gap:6px;align-items:center"><select data-pmsscan="${i}|nr" style="flex:1">${['SSR','SR','R','N'].map(x=>`<option ${x===r.nr?'selected':''}>${x}</option>`).join('')}</select><label style="display:flex;gap:4px;align-items:center;font-size:12px"><input type="checkbox" data-pmsscan="${i}|nf" ${r.nf?'checked':''} style="width:auto"> Festival</label></div><small>Attribute &amp; skill are filled later in “Add New Pilot”. Check the name spelling.</small></div>`:''}
       <div style="display:flex;gap:6px"><select data-pmsscan="${i}|st" style="flex:1">${[-1,0,1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===r.st?'selected':''}>${v<0?'🔒 Locked':v>=7?'🌟 Awakened':v+' ★'}</option>`).join('')}</select>
       ${r.st<0?`<input type="number" min="0" data-pmsscan="${i}|sh" value="${r.sh==null?'':r.sh}" placeholder="shards" style="flex:1;min-width:0">`:''}<select data-pmsscan="${i}|up" style="flex:1"><option value="-1" ${r.up<0?'selected':''}>Lv ?</option>${Array.from({length:11},(_,v)=>`<option value="${v}" ${v===r.up?'selected':''}>Lv ${v}</option>`).join('')}</select></div>
     </div></div>`).join('');
@@ -1998,8 +2016,7 @@ function pmsAct(kind){
   let txt=need.map(([k,n])=>n+' '+RESN[k]).join(', '),buy=null;
   const bn=need.find(([k])=>k==='badges');
   if(bn&&nz(m.inv.badges)<bn[1]){buy=pmsBadgePlan(bn[1]-nz(m.inv.badges));if(buy.short>0){toast('Not enough Pilot Badges in the shops');return}txt+='\n\n🛒 First buy '+buy.units+' Pilot Badges: '+pmsPlanTxt(buy)}
-  const conv=need.filter(([k,n])=>GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n).map(([k])=>RESN[k]);
-  if(conv.length)txt+='\n\n⇄ Lower guides will be converted into '+conv.join(', ');
+  need.forEach(([k,n])=>{if(GUIDE_CHAIN.includes(k)&&nz(m.inv[k])<n)txt+='\n\n⇄ Convert guides first (also do this in the game):\n'+guideSteps(m,k,n).map((st,i)=>(i+1)+'. '+guideStepTxt(st,true)).join('\n')});
   if(!confirm((kind==='evo'?'Evolve ':'Upgrade ')+a[0]+'? This spends: '+txt))return;
   if(buy){const p=P(pmsPid);buy.plan.forEach(x=>{
     const pts=+((p.points||{})[x.sh.id])||0,units=x.take*x.q,cost=x.take*x.cost;
@@ -2234,12 +2251,19 @@ document.addEventListener('click',e=>{
     pmsHeadRows=[];pmsHeadMsg='Applied to '+n+' entries.'+(learned?' Learned '+learned+' new portrait'+(learned>1?'s':'')+'.':'');save();render();toast('Updated '+n+' shard counts');return}
   if(t.dataset.pmsscanclear){pmsScanRows=[];pmsScanMsg='';pmsScanPaint();return}
   if(t.dataset.pmsscanapply){
-    const m=getPms(pmsPid);let n=0;
+    const m=getPms(pmsPid);let n=0,added=0;
     pmsScanRows.forEach(r=>{
-      if(!r.on||!r.name)return;const a=PILOTS.find(x=>x[0]===r.name);if(!a)return;
+      if(!r.on||!r.name)return;
+      if(r.name==='__new__'){
+        const nm=String(r.nn||'').trim().replace(/\|/g,'');if(!nm)return;
+        let ex=PILOTS.find(x=>x[0].toLowerCase()===nm.toLowerCase());
+        if(!ex){const pl=[nm,r.nr||'SR','—','—',0,r.nr==='SSR'?-1:0,0];if(r.nf)pl.push('F');if(!Array.isArray(S.customPilots))S.customPilots=[];S.customPilots.push(pl);syncCustomPilots();ex=PILOTS.find(x=>x[0]===nm);added++}
+        if(!ex)return;r.name=ex[0];
+      }
+      const a=PILOTS.find(x=>x[0]===r.name);if(!a)return;
       const s=pst(m,a);s.st=r.st;if(r.st<0){s.up=0;if(r.sh!=null)s.s=r.sh}else if(r.up>=0)s.up=r.up;delete s.stBeforeLock;n++;
     });
-    pmsScanRows=[];pmsScanMsg='Applied to '+n+' pilots.';save();render();toast('Updated '+n+' pilots');return}
+    pmsScanRows=[];pmsScanMsg='Applied to '+n+' pilots.'+(added?' '+added+' new pilot'+(added>1?'s':'')+' added (set attribute/skill later).':'');save();render();toast('Updated '+n+' pilots');return}
   if(t.dataset.pmsds){
     const nm=t.dataset.pmsds;if(!Array.isArray(S.dsPilots))S.dsPilots=[];
     const i=S.dsPilots.indexOf(nm);if(i>=0)S.dsPilots.splice(i,1);else S.dsPilots.push(nm);
@@ -2508,7 +2532,7 @@ document.addEventListener('change',e=>{
   if(el.id==='pmsScanFile'){pmsScanFiles=Array.from(el.files||[]);pmsScanMsg=pmsScanFiles.length+' screenshot(s) selected. Press Scan.';pmsScanPaint();return}
   if(el.dataset&&el.dataset.pmsscan){
     const [i,f]=el.dataset.pmsscan.split('|'),r=pmsScanRows[+i];if(!r)return;
-    if(f==='on')r.on=el.checked;else if(f==='name'){r.name=el.value;r.score=1;if(!el.value)r.on=false}else if(f==='sh')r.sh=el.value===''?null:Math.max(0,Math.floor(+el.value)||0);else{r[f]=+el.value;if(f==='st')pmsScanPaint()}
+    if(f==='on')r.on=el.checked;else if(f==='nn')r.nn=el.value;else if(f==='nr')r.nr=el.value;else if(f==='nf')r.nf=el.checked;else if(f==='name'){r.name=el.value;r.score=1;if(!el.value)r.on=false;if(el.value==='__new__'){r.on=true;pmsScanPaint()}}else if(f==='sh')r.sh=el.value===''?null:Math.max(0,Math.floor(+el.value)||0);else{r[f]=+el.value;if(f==='st')pmsScanPaint()}
     return}
   if(el.id==='tgXlsx'){const f=el.files[0];el.value='';if(f)tgImportFile(f);return}
   if(el.id==='pmsSkillF'){pmsSkillF=el.value;render();return}
