@@ -632,7 +632,7 @@ html[data-mode=light] .rk{color:var(--accent)}
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
-<div id="verTag">v58</div>
+<div id="verTag">v59</div>
 <div class="toast" id="toast">Saved</div>
 
 <div id="navpad" hidden style="display:none!important"><button data-nv="left" aria-label="Left">◀</button><button data-nv="up" aria-label="Up">▲</button><button data-nv="down" aria-label="Down">▼</button><button data-nv="right" aria-label="Right">▶</button><button data-nv="done" aria-label="Close keyboard">✓</button></div>
@@ -1461,6 +1461,7 @@ function pmsDetail(m){
         <button data-pmsclose="1">✕ Clear focus</button>
       </div>
     </div>
+    ${pmsEditBlock(a)}
     <details class="pms-more" id="pmsMore" ${pmsMoreOpen?'open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">▸ Evolve / Upgrade details &amp; chests</summary>
     <div class="pms-current-status"><span>⭐ Current Stars: ${starTxt(s.st)}</span><span>⬆ Current Upgrade: Lv ${s.up}/10</span><span>💎 Pilot Shards: ${nz(s.s)}</span></div>
     ${a[1]==='SSR'&&s.st===0?`<div class="pms-criteria-pending" style="margin-top:8px">SSR unlock reminder: this record is currently set to 0★ (already unlocked). If this pilot is still locked, change Stars to 🔒 Locked. The unlock requirement is 50 shards of this specific pilot.</div>`:''}
@@ -1756,6 +1757,26 @@ function pmsCrop(img,g){
   for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++){const p=((g.y+y)*img.width+g.x+x)*4,q=(y*g.w+x)*4;out.data[q]=img.data[p];out.data[q+1]=img.data[p+1];out.data[q+2]=img.data[p+2];out.data[q+3]=255}
   return out;
 }
+const PMS_ATTRS=['EDB','ED','PDB','PD'];
+function pmsAttrChecks(dataAttr,cur){
+  const on=String(cur||'').toUpperCase().split('+');
+  return `<div style="display:grid;gap:6px;grid-template-columns:repeat(2,1fr);align-content:start">${PMS_ATTRS.map(k=>`<label style="display:flex;gap:5px;align-items:center;margin:0!important;padding:8px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:800;cursor:pointer"><input type="checkbox" ${dataAttr} value="${k}" ${on.includes(k)?'checked':''} style="width:auto;margin:0">${k}</label>`).join('')}</div>`;
+}
+function pmsSkillDatalist(id){
+  const skills=Array.from(new Set(PILOTS.map(a=>a[3]).filter(k=>k&&k!=='—'))).sort();
+  return `<datalist id="${id}">${skills.map(k=>`<option value="${esc(k)}"></option>`).join('')}</datalist>`;
+}
+function pmsMissingMeta(){
+  return (S.customPilots||[]).filter(x=>x&&(x[2]==='—'||x[3]==='—')&&PILOTS.includes(x));
+}
+function pmsEditBlock(a){
+  if(!(S.customPilots||[]).some(x=>x&&x[0]===a[0]))return '';
+  const miss=a[2]==='—'||a[3]==='—';
+  return `<details class="pms-more" id="pmsEdit" ${miss?'open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">✏️ ${miss?'Add':'Edit'} Basic Attributes &amp; Passive Skill</summary>
+    <div style="display:grid;gap:8px"><small>Basic Attributes (tick all that apply)</small>${pmsAttrChecks('data-pmsedattr="1"',a[2])}
+    <input id="pmsEdSkill" type="text" style="width:100%;box-sizing:border-box" maxlength="140" list="pmsEdSkillDl" autocomplete="off" placeholder="Passive Skill" value="${a[3]==='—'?'':esc(a[3])}">${pmsSkillDatalist('pmsEdSkillDl')}
+    <div><button type="button" class="btn-accent" data-pmsmeta="${esc(a[0])}">✔ Save</button></div></div></details>`;
+}
 function pmsScanHtml(){
   const pl=P(pmsPid),names=PILOTS.map(a=>a[0]).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
   const rows=pmsScanRows.map((r,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);${r.on?'':'opacity:.75'}">
@@ -1763,11 +1784,12 @@ function pmsScanHtml(){
     <img src="${r.thumb}" alt="" style="width:40px;border-radius:6px;flex:0 0 auto">
     <div style="flex:1;min-width:0;display:grid;gap:4px;grid-template-columns:minmax(0,1fr)">
       <select data-pmsscan="${i}|name" style="width:100%;min-width:0;${r.name&&r.score>=0.8?'':'border-color:#f87171'}"><option value="">— pick pilot (read “${esc(r.raw||'')}”) —</option><option value="__new__" ${r.name==='__new__'?'selected':''}>➕ Add as NEW pilot…</option>${names.map(n=>`<option value="${esc(n)}" ${n===r.name?'selected':''}>${esc(n)}</option>`).join('')}</select>
-      ${r.name==='__new__'?`<div style="display:grid;gap:4px;padding:6px;border:1px dashed #60a5fa;border-radius:10px"><input type="text" data-pmsscan="${i}|nn" value="${esc(r.nn||'')}" placeholder="New pilot name"><div style="display:flex;gap:6px;align-items:center"><select data-pmsscan="${i}|nr" style="flex:1">${['SSR','SR','R','N'].map(x=>`<option ${x===r.nr?'selected':''}>${x}</option>`).join('')}</select><label style="display:flex;gap:4px;align-items:center;font-size:12px"><input type="checkbox" data-pmsscan="${i}|nf" ${r.nf?'checked':''} style="width:auto"> Festival</label></div><small>Attribute &amp; skill are filled later in “Add New Pilot”. Check the name spelling.</small></div>`:''}
+      ${r.name==='__new__'?`<div style="display:grid;gap:4px;padding:6px;border:1px dashed #60a5fa;border-radius:10px"><input type="text" data-pmsscan="${i}|nn" style="width:100%;box-sizing:border-box" value="${esc(r.nn||'')}" placeholder="New pilot name"><div style="display:flex;gap:6px;align-items:center"><select data-pmsscan="${i}|nr" style="flex:1">${['SSR','SR','R','N'].map(x=>`<option ${x===r.nr?'selected':''}>${x}</option>`).join('')}</select><label style="display:flex;gap:4px;align-items:center;font-size:12px"><input type="checkbox" data-pmsscan="${i}|nf" ${r.nf?'checked':''} style="width:auto"> Festival</label></div><small>Basic Attributes (tick all that apply)</small>${pmsAttrChecks(`data-pmsscan="${i}|na"`,r.na)}<input type="text" data-pmsscan="${i}|nsk" style="width:100%;box-sizing:border-box" value="${esc(r.nsk||'')}" maxlength="140" list="pmsScanSkillDl" autocomplete="off" placeholder="Passive Skill"><small>Check the name spelling.</small></div>`:''}
       <div style="display:flex;gap:6px"><select data-pmsscan="${i}|st" style="flex:1">${[-1,0,1,2,3,4,5,6,7].map(v=>`<option value="${v}" ${v===r.st?'selected':''}>${v<0?'🔒 Locked':v>=7?'🌟 Awakened':v+' ★'}</option>`).join('')}</select>
       ${r.st<0?`<input type="number" min="0" data-pmsscan="${i}|sh" value="${r.sh==null?'':r.sh}" placeholder="shards" style="flex:1;min-width:0">`:''}<select data-pmsscan="${i}|up" style="flex:1"><option value="-1" ${r.up<0?'selected':''}>Lv ?</option>${Array.from({length:11},(_,v)=>`<option value="${v}" ${v===r.up?'selected':''}>Lv ${v}</option>`).join('')}</select></div>
     </div></div>`).join('');
   return `<div class="pms-admin-note">Updates <b>${esc(pl?pl.name:'—')}</b> (the player chosen in the Player Filter). Only Stars and Upgrade level are changed — shards and inventory stay as they are. Use the pilot-list screen (4 cards per row).</div>
+   ${pmsMissingMeta().length?`<div style="margin:8px 0"><small>Missing attribute / skill — tap to fill in:</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">${pmsMissingMeta().map(x=>`<button type="button" data-pmsfill="${esc(x[0])}">✏️ ${esc(x[0])}</button>`).join('')}</div></div>`:''}${pmsSkillDatalist('pmsScanSkillDl')}
    <label style="display:block;margin:8px 0"><input id="pmsScanFile" type="file" accept="image/*" multiple></label>
    <div class="evrow" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-accent" data-pmsscanrun="1" ${pmsScanBusy?'disabled':''}>🔍 Scan ${pmsScanFiles.length?pmsScanFiles.length+' screenshot'+(pmsScanFiles.length>1?'s':''):'screenshots'}</button>${pmsScanRows.length?'<button type="button" data-pmsscanclear="1">✕ Clear results</button>':''}</div>
    <div class="evnote" style="margin:8px 0">${esc(pmsScanMsg)}</div>
@@ -2235,6 +2257,12 @@ document.addEventListener('click',e=>{
       const extra=n*c.per-left;if(extra>0&&c.loose)m.inv[c.loose]=nz(m.inv[c.loose])+extra;
     }
     s.s=nz(s.s)+want;save();render();return}
+  if(t.dataset.pmsmeta){
+    const x=(S.customPilots||[]).find(p=>p&&p[0]===t.dataset.pmsmeta);if(!x)return;
+    x[2]=Array.from(document.querySelectorAll('[data-pmsedattr]:checked')).map(c=>c.value).join('+')||'—';
+    x[3]=(document.getElementById('pmsEdSkill')?.value||'').trim()||'—';
+    syncCustomPilots();save();render();toast('Saved '+x[0]);return}
+  if(t.dataset.pmsfill){pmsSel=t.dataset.pmsfill;render();document.getElementById('pmsDet')?.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(t.dataset.pmsscanrun){pmsRunScan();return}
   if(t.dataset.pmsheadrun){pmsRunHead();return}
   if(t.dataset.pmsheadclear){pmsHeadRows=[];pmsHeadMsg='';pmsHeadPaint();return}
@@ -2257,13 +2285,15 @@ document.addEventListener('click',e=>{
       if(r.name==='__new__'){
         const nm=String(r.nn||'').trim().replace(/\|/g,'');if(!nm)return;
         let ex=PILOTS.find(x=>x[0].toLowerCase()===nm.toLowerCase());
-        if(!ex){const pl=[nm,r.nr||'SR','—','—',0,r.nr==='SSR'?-1:0,0];if(r.nf)pl.push('F');if(!Array.isArray(S.customPilots))S.customPilots=[];S.customPilots.push(pl);syncCustomPilots();ex=PILOTS.find(x=>x[0]===nm);added++}
+        const na=r.na||'—',nsk=String(r.nsk||'').trim()||'—';
+        if(ex&&(S.customPilots||[]).includes(ex)){if(na!=='—')ex[2]=na;if(nsk!=='—')ex[3]=nsk}
+        if(!ex){const pl=[nm,r.nr||'SR',na,nsk,0,r.nr==='SSR'?-1:0,0];if(r.nf)pl.push('F');if(!Array.isArray(S.customPilots))S.customPilots=[];S.customPilots.push(pl);syncCustomPilots();ex=PILOTS.find(x=>x[0]===nm);added++}
         if(!ex)return;r.name=ex[0];
       }
       const a=PILOTS.find(x=>x[0]===r.name);if(!a)return;
       const s=pst(m,a);s.st=r.st;if(r.st<0){s.up=0;if(r.sh!=null)s.s=r.sh}else if(r.up>=0)s.up=r.up;delete s.stBeforeLock;n++;
     });
-    pmsScanRows=[];pmsScanMsg='Applied to '+n+' pilots.'+(added?' '+added+' new pilot'+(added>1?'s':'')+' added (set attribute/skill later).':'');save();render();toast('Updated '+n+' pilots');return}
+    pmsScanRows=[];pmsScanMsg='Applied to '+n+' pilots.'+(added?' '+added+' new pilot'+(added>1?'s':'')+' added.':'');save();render();toast('Updated '+n+' pilots');return}
   if(t.dataset.pmsds){
     const nm=t.dataset.pmsds;if(!Array.isArray(S.dsPilots))S.dsPilots=[];
     const i=S.dsPilots.indexOf(nm);if(i>=0)S.dsPilots.splice(i,1);else S.dsPilots.push(nm);
@@ -2380,7 +2410,7 @@ document.addEventListener('input',e=>{
 /* keep the field visible when the phone keyboard opens */
 let typT;
 document.addEventListener('focusin',e=>{
-  if(!/^(INPUT|SELECT)$/.test(e.target.tagName))return;
+  if(!/^(INPUT|SELECT)$/.test(e.target.tagName)||e.target.type==='checkbox')return;
   if(e.target.tagName==='INPUT')e.target.setAttribute('enterkeyhint',(e.target.dataset&&e.target.dataset.pms)?'next':'enter');
   clearTimeout(typT);document.body.classList.add('typing');
   const el=e.target;showPad(el);
@@ -2532,7 +2562,7 @@ document.addEventListener('change',e=>{
   if(el.id==='pmsScanFile'){pmsScanFiles=Array.from(el.files||[]);pmsScanMsg=pmsScanFiles.length+' screenshot(s) selected. Press Scan.';pmsScanPaint();return}
   if(el.dataset&&el.dataset.pmsscan){
     const [i,f]=el.dataset.pmsscan.split('|'),r=pmsScanRows[+i];if(!r)return;
-    if(f==='on')r.on=el.checked;else if(f==='nn')r.nn=el.value;else if(f==='nr')r.nr=el.value;else if(f==='nf')r.nf=el.checked;else if(f==='name'){r.name=el.value;r.score=1;if(!el.value)r.on=false;if(el.value==='__new__'){r.on=true;pmsScanPaint()}}else if(f==='sh')r.sh=el.value===''?null:Math.max(0,Math.floor(+el.value)||0);else{r[f]=+el.value;if(f==='st')pmsScanPaint()}
+    if(f==='on')r.on=el.checked;else if(f==='nn')r.nn=el.value;else if(f==='nr')r.nr=el.value;else if(f==='nf')r.nf=el.checked;else if(f==='nsk')r.nsk=el.value;else if(f==='na'){const s=String(r.na||'').split('+').filter(x=>x&&x!==el.value);if(el.checked)s.push(el.value);r.na=s.join('+')}else if(f==='name'){r.name=el.value;r.score=1;if(!el.value)r.on=false;if(el.value==='__new__'){r.on=true;pmsScanPaint()}}else if(f==='sh')r.sh=el.value===''?null:Math.max(0,Math.floor(+el.value)||0);else{r[f]=+el.value;if(f==='st')pmsScanPaint()}
     return}
   if(el.id==='tgXlsx'){const f=el.files[0];el.value='';if(f)tgImportFile(f);return}
   if(el.id==='pmsSkillF'){pmsSkillF=el.value;render();return}
